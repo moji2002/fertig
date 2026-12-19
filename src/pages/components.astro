@@ -11,153 +11,153 @@ const description = "Browse every element, component, and utility fertig styles,
   canonical="components.html"
   active="components"
   pageTitle="Components"
-  pageIntro="Every element, component, and utility fertig styles. No classes required — each pattern is addressed by semantic HTML or ARIA attributes."
+  pageIntro="Explore semantic HTML and optional Sage classes with live previews and copyable markup."
   langs={["javascript"]}
 >
-<main id="main-content" class="band" style="border-top:0">
-  <div class="wrap">
+<main id="main-content" class="sage-page">
+  <div class="sage-component-catalogue">
 
-    <div class="comp-toolbar">
-      <div class="comp-filters" role="group" aria-label="Filter by category">
-        <button class="comp-filter" aria-pressed="true" data-filter="all">All</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="elements">Elements</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="forms">Forms</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="buttons">Buttons</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="data">Data</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="feedback">Feedback</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="navigation">Navigation</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="overlay">Overlay</button>
-        <button class="comp-filter" aria-pressed="false" data-filter="layout">Layout</button>
+    <div class="sage-component-toolbar">
+      <div class="sage-component-filters" role="group" aria-label="Filter by category">
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="true" data-filter="all">All</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="elements">Elements</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="forms">Forms</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="buttons">Buttons</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="data">Data</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="feedback">Feedback</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="navigation">Navigation</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="overlay">Overlay</button>
+        <button class="sage-btn sage-btn--sm sage-component-filter" aria-pressed="false" data-filter="layout">Layout</button>
       </div>
-      <div class="comp-search-wrap">
-        <input type="search" class="comp-search" placeholder="Search components…" aria-label="Search components" autocomplete="off">
+      <div class="sage-field sage-component-search-wrap">
+        <input type="search" class="sage-component-search" placeholder="Search components…" aria-label="Search components" autocomplete="off">
       </div>
     </div>
 
-    <p class="comp-count" role="status" aria-live="polite"><span id="comp-count-num">38</span> components</p>
+    <p class="sage-component-count" role="status" aria-live="polite"><span id="comp-count-num">38</span> components</p>
 
     <h2 class="sr-only">All components</h2>
-    <div class="comp-grid" id="comp-grid">
+    <div class="sage-component-grid" id="comp-grid">
 
       <!-- Typography -->
-      <article class="comp-card" data-category="elements" data-name="typography">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="typography">
+        <div class="sage-component-card__head">
           <h3>Typography</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <p>Body text with <strong>bold</strong>, <em>italic</em>, <a href="#">links</a>, and <code>inline code</code>.</p>
         </div>
-        <p class="comp-card-desc">Semantic inline elements are styled directly — strong, em, a, mark, s, ins, abbr, code, kbd, samp. No classes needed.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;p&gt;Text with &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italic&lt;/em&gt;, &lt;a&gt;links&lt;/a&gt;.&lt;/p&gt;</code></div>
+        <p class="sage-component-card__desc">Semantic inline elements are styled directly — strong, em, a, mark, s, ins, abbr, code, kbd, samp. No classes needed.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;p&gt;Text with &lt;strong&gt;bold&lt;/strong&gt;, &lt;em&gt;italic&lt;/em&gt;, &lt;a&gt;links&lt;/a&gt;.&lt;/p&gt;</code></div>
       </article>
 
       <!-- Headings -->
-      <article class="comp-card" data-category="elements" data-name="headings">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="headings">
+        <div class="sage-component-card__head">
           <h3>Headings</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <h4 style="margin:0">Heading h4</h4>
           <h5 style="margin:0">Heading h5</h5>
         </div>
-        <p class="comp-card-desc">h1–h4 descend in size; h5 and h6 become small uppercase labels, which is how they are usually used in practice.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;h1&gt;…&lt;/h1&gt; through &lt;h6&gt;…&lt;/h6&gt;</code></div>
+        <p class="sage-component-card__desc">h1–h4 descend in size; h5 and h6 become small uppercase labels, which is how they are usually used in practice.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;h1&gt;…&lt;/h1&gt; through &lt;h6&gt;…&lt;/h6&gt;</code></div>
       </article>
 
       <!-- Lists -->
-      <article class="comp-card" data-category="elements" data-name="lists">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="lists">
+        <div class="sage-component-card__head">
           <h3>Lists</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <ul style="margin:0"><li>Unordered list</li><li>Second item</li></ul>
         </div>
-        <p class="comp-card-desc">Ordered, unordered, and definition lists. Description lists become a two-column grid automatically.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;
+        <p class="sage-component-card__desc">Ordered, unordered, and definition lists. Description lists become a two-column grid automatically.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;
 &lt;dl&gt;&lt;dt&gt;Key&lt;/dt&gt;&lt;dd&gt;Value&lt;/dd&gt;&lt;/dl&gt;</code></div>
       </article>
 
       <!-- Blockquote -->
-      <article class="comp-card" data-category="elements" data-name="blockquote">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="blockquote">
+        <div class="sage-component-card__head">
           <h3>Blockquote</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <blockquote style="margin:0">A quoted passage with an accent rule and muted text.</blockquote>
         </div>
-        <p class="comp-card-desc">Block quotes take an accent rule on the start edge and mute their text colour.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;blockquote&gt;…&lt;/blockquote&gt;</code></div>
+        <p class="sage-component-card__desc">Block quotes take an accent rule on the start edge and mute their text colour.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;blockquote&gt;…&lt;/blockquote&gt;</code></div>
       </article>
 
       <!-- Code blocks -->
-      <article class="comp-card" data-category="elements" data-name="code">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="code">
+        <div class="sage-component-card__head">
           <h3>Code</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
-          <pre style="margin:0"><code class="language-css">.card &#123; border-radius: var(--fertig-r) &#125;</code></pre>
+        <div class="sage-component-card__preview">
+          <pre style="margin:0"><code class="language-css">.sage-card &#123; border-radius: var(--sage-r-md) &#125;</code></pre>
         </div>
-        <p class="comp-card-desc">Inline code, keyboard shortcuts, sample output, and code blocks — all with a monospace face and recessed background.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;code&gt;inline&lt;/code&gt;
+        <p class="sage-component-card__desc">Inline code, keyboard shortcuts, sample output, and code blocks — all with a monospace face and recessed background.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;code&gt;inline&lt;/code&gt;
 &lt;pre&gt;&lt;code&gt;block&lt;/code&gt;&lt;/pre&gt;
 &lt;kbd&gt;Enter&lt;/kbd&gt;</code></div>
       </article>
 
       <!-- Links -->
-      <article class="comp-card" data-category="elements" data-name="links">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="elements" data-name="links">
+        <div class="sage-component-card__head">
           <h3>Links</h3>
-          <span class="badge">elements</span>
+          <span class="sage-pill">elements</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <p style="margin:0"><a href="#">A link in the accent colour</a></p>
         </div>
-        <p class="comp-card-desc">Links use the accent colour with an underline offset. Add .primary when a prominent navigation link needs button-like styling.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;a href="#"&gt;Link text&lt;/a&gt;
-&lt;a class="primary" href="/docs"&gt;Read the docs&lt;/a&gt;</code></div>
+        <p class="sage-component-card__desc">Links use the Sage accent colour with an underline offset. Add .sage-btn and .sage-btn--primary for a prominent action.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;a href="#"&gt;Link text&lt;/a&gt;
+&lt;a class="sage-btn sage-btn--primary" href="/docs"&gt;Read the docs&lt;/a&gt;</code></div>
       </article>
 
       <!-- Tables -->
-      <article class="comp-card" data-category="data" data-name="tables">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="data" data-name="tables">
+        <div class="sage-component-card__head">
           <h3>Tables</h3>
-          <span class="badge">data</span>
+          <span class="sage-pill">data</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <table style="margin:0">
             <thead><tr><th>Name</th><th align="right">Size</th></tr></thead>
             <tbody>
-              <tr><td>fertig</td><td align="right">9.5 KB</td></tr>
+              <tr><td>fertig</td><td align="right">8.4 KB</td></tr>
               <tr><td>Other</td><td align="right">12 KB</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="comp-card-desc">Editorial tables with hairline rules, hover tint, and self-scrolling on narrow screens. Numbers right-align with align="right".</p>
-        <div class="comp-card-code"><code class="language-html">&lt;table&gt;
+        <p class="sage-component-card__desc">Editorial tables with hairline rules, hover tint, and self-scrolling on narrow screens. Numbers right-align with align="right".</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;table&gt;
   &lt;thead&gt;&lt;tr&gt;&lt;th&gt;…&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
   &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;…&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
 &lt;/table&gt;</code></div>
       </article>
 
       <!-- Cards -->
-      <article class="comp-card" data-category="data" data-name="cards">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="data" data-name="cards">
+        <div class="sage-component-card__head">
           <h3>Cards</h3>
-          <span class="badge">data</span>
+          <span class="sage-pill">data</span>
         </div>
-        <div class="comp-card-preview">
-          <div class="card" style="margin:0">
+        <div class="sage-component-card__preview">
+          <div class="sage-card" style="margin:0">
             <header>Card title</header>
             <p style="margin:0">Raised panel with optional header and footer.</p>
           </div>
         </div>
-        <p class="comp-card-desc">Raised panels taking optional header and footer that bleed to its edges. Cards are columns — footers align across a row.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;div class="card"&gt;
+        <p class="sage-component-card__desc">Raised panels taking optional header and footer that bleed to its edges. Cards are columns — footers align across a row.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-card"&gt;
   &lt;header&gt;Title&lt;/header&gt;
   &lt;p&gt;Content.&lt;/p&gt;
   &lt;footer&gt;Meta&lt;/footer&gt;
@@ -165,124 +165,128 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Badges -->
-      <article class="comp-card" data-category="data" data-name="badges">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="data" data-name="badges">
+        <div class="sage-component-card__head">
           <h3>Badges</h3>
-          <span class="badge">data</span>
+          <span class="sage-pill">data</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <span class="badge">default</span>
-            <span class="badge" data-tone="ok">passing</span>
-            <span class="badge" data-tone="err">failing</span>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <span class="sage-pill">default</span>
+            <span class="sage-pill sage-pill--pos">passing</span>
+            <span class="sage-pill sage-pill--neg">failing</span>
           </p>
         </div>
-        <p class="comp-card-desc">Small pill labels for status, counts, or categories. Combine with data-tone for ok/warn/err colours.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;span class="badge"&gt;default&lt;/span&gt;
-&lt;span class="badge" data-tone="ok"&gt;pass&lt;/span&gt;
-&lt;span class="badge" data-tone="err"&gt;fail&lt;/span&gt;</code></div>
+        <p class="sage-component-card__desc">Small Sage pill labels for status, counts, or categories. Use the pos, warn, and neg modifiers for status colours.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;span class="sage-pill"&gt;default&lt;/span&gt;
+&lt;span class="sage-pill sage-pill--pos"&gt;pass&lt;/span&gt;
+&lt;span class="sage-pill sage-pill--neg"&gt;fail&lt;/span&gt;</code></div>
       </article>
 
       <!-- Skeleton -->
-      <article class="comp-card" data-category="data" data-name="skeleton">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="data" data-name="skeleton">
+        <div class="sage-component-card__head">
           <h3>Skeleton</h3>
-          <span class="badge">data</span>
+          <span class="sage-pill">data</span>
         </div>
-        <div class="comp-card-preview">
-          <p data-skeleton style="margin:0">This paragraph is a skeleton placeholder.</p>
+        <div class="sage-component-card__preview">
+          <p class="sage-skeleton" style="margin:0">This paragraph is a skeleton placeholder.</p>
         </div>
-        <p class="comp-card-desc">Placeholder shapes that show where content will appear once it finishes loading, reducing perceived wait time.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;p data-skeleton&gt;Loading text…&lt;/p&gt;</code></div>
+        <p class="sage-component-card__desc">Sage skeleton shapes show where content will appear once it finishes loading, reducing perceived wait time.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;p class="sage-skeleton"&gt;Loading text…&lt;/p&gt;</code></div>
       </article>
 
       <!-- Surface -->
-      <article class="comp-card" data-category="layout" data-name="surface panel elevation">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="layout" data-name="surface panel elevation">
+        <div class="sage-component-card__head">
           <h3>Surface</h3>
-          <span class="badge">layout</span>
+          <span class="sage-pill">layout</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <section data-surface style="margin:0">
             <strong>Workspace ready</strong>
-            <p class="muted">A quiet elevated region without card anatomy.</p>
+            <p class="sage-muted">A quiet elevated region without card anatomy.</p>
           </section>
         </div>
-        <p class="comp-card-desc">A general-purpose surface with shared radius and elevation tokens. Use flat or outline when hierarchy should be quieter.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;section data-surface&gt;…&lt;/section&gt;
+        <p class="sage-component-card__desc">A general-purpose surface with shared radius and elevation tokens. Use flat or outline when hierarchy should be quieter.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;section data-surface&gt;…&lt;/section&gt;
 &lt;section data-surface="flat"&gt;…&lt;/section&gt;
 &lt;section data-surface="outline"&gt;…&lt;/section&gt;</code></div>
       </article>
 
       <!-- Item -->
-      <article class="comp-card" data-category="data" data-name="item avatar action list row">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="data" data-name="item avatar action list row">
+        <div class="sage-component-card__head">
           <h3>Item</h3>
-          <span class="badge">data</span>
+          <span class="sage-pill">data</span>
         </div>
-        <div class="comp-card-preview">
-          <div data-surface="flat" style="margin:0;padding:.35rem">
-            <div data-item>
-              <span data-avatar="sm">AM</span>
-              <div><strong>Ada Morris</strong><small class="muted">Product design</small></div>
-              <button data-icon aria-label="More actions">•••</button>
+        <div class="sage-component-card__preview">
+          <div class="sage-card sage-card--flat">
+            <div class="sage-item">
+              <span class="sage-avatar sage-avatar--sm">AM</span>
+              <div><strong>Ada Morris</strong><small class="sage-muted">Product design</small></div>
+              <button class="sage-icon-btn" aria-label="More actions">•••</button>
             </div>
           </div>
         </div>
-        <p class="comp-card-desc">A compound row for an avatar or icon, flexible content, and an optional trailing action. It also works on links and buttons.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;div data-item&gt;
-  &lt;span data-avatar="sm"&gt;AM&lt;/span&gt;
+        <p class="sage-component-card__desc">A Sage item row for an avatar or icon, flexible content, and an optional trailing icon-button action.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-item"&gt;
+  &lt;span class="sage-avatar sage-avatar--sm"&gt;AM&lt;/span&gt;
   &lt;div&gt;&lt;strong&gt;Ada Morris&lt;/strong&gt;&lt;small&gt;Product design&lt;/small&gt;&lt;/div&gt;
-  &lt;button data-icon aria-label="More actions"&gt;•••&lt;/button&gt;
+  &lt;button class="sage-icon-btn" aria-label="More actions"&gt;•••&lt;/button&gt;
 &lt;/div&gt;</code></div>
       </article>
 
       <!-- Empty state -->
-      <article class="comp-card" data-category="feedback" data-name="empty state blank slate">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="empty state blank slate">
+        <div class="sage-component-card__head">
           <h3>Empty State</h3>
-          <span class="badge">feedback</span>
+          <span class="sage-pill">feedback</span>
         </div>
-        <div class="comp-card-preview">
-          <section data-empty style="margin:0">
-            <span data-avatar aria-hidden="true">+</span>
+        <div class="sage-component-card__preview">
+          <section class="sage-empty">
+            <span class="sage-avatar" aria-hidden="true">+</span>
             <h4>No projects yet</h4>
-            <p class="muted">Create a project to start organizing your work.</p>
-            <button class="primary">Create project</button>
+            <p class="sage-muted">Create a project to start organizing your work.</p>
+            <button class="sage-btn sage-btn--primary">Create project</button>
           </section>
         </div>
-        <p class="comp-card-desc">A deliberate endpoint for a collection with no content. Keep one clear explanation and one primary recovery action.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;section data-empty&gt;
+        <p class="sage-component-card__desc">A deliberate endpoint for a collection with no content. Keep one clear explanation and one primary recovery action.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;section class="sage-empty"&gt;
   &lt;h3&gt;No projects yet&lt;/h3&gt;
   &lt;p&gt;Create one to get started.&lt;/p&gt;
-  &lt;button class="primary"&gt;Create project&lt;/button&gt;
+  &lt;button class="sage-btn sage-btn--primary"&gt;Create project&lt;/button&gt;
 &lt;/section&gt;</code></div>
       </article>
 
       <!-- Input -->
-      <article class="comp-card" data-category="forms" data-name="input">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="input">
+        <div class="sage-component-card__head">
           <h3>Input</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
-            <label for="c-email">Email</label>
-            <input id="c-email" type="email" placeholder="you@example.com">
+            <div class="sage-field">
+              <label class="sage-field__label" for="c-email">Email</label>
+              <input id="c-email" type="email" placeholder="you@example.com">
+            </div>
           </form>
         </div>
-        <p class="comp-card-desc">Single-line text fields with labels, placeholders, hints, and validation. Errors fire on :user-invalid after input.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;label for="e"&gt;Email&lt;/label&gt;
-&lt;input id="e" type="email" required&gt;</code></div>
+        <p class="sage-component-card__desc">Single-line text fields with labels, placeholders, hints, and validation. Errors fire on :user-invalid after input.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-field"&gt;
+  &lt;label class="sage-field__label" for="e"&gt;Email&lt;/label&gt;
+  &lt;input id="e" type="email" required&gt;
+&lt;/div&gt;</code></div>
       </article>
 
       <!-- Field and input group -->
-      <article class="comp-card" data-category="forms" data-name="field input group addon validation">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="field input group addon validation">
+        <div class="sage-component-card__head">
           <h3>Field &amp; Input Group</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <div data-field>
             <label for="c-workspace">Workspace URL</label>
             <div data-input-group>
@@ -293,8 +297,8 @@ const description = "Browse every element, component, and utility fertig styles,
             <small id="c-workspace-help">Lowercase letters and numbers work best.</small>
           </div>
         </div>
-        <p class="comp-card-desc">data-field keeps labels, help, and errors together. data-input-group gives fields, addons, and compact actions one focus surface.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;div data-field&gt;
+        <p class="sage-component-card__desc">data-field keeps labels, help, and errors together. data-input-group gives fields, addons, and compact actions one focus surface.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-field&gt;
   &lt;label for="workspace"&gt;Workspace URL&lt;/label&gt;
   &lt;div data-input-group&gt;
     &lt;span&gt;https://&lt;/span&gt;
@@ -306,56 +310,62 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- One-time code -->
-      <article class="comp-card" data-category="forms" data-name="one time code otp verification">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="one time code otp verification">
+        <div class="sage-component-card__head">
           <h3>One-time Code</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
-          <div data-field>
-            <label for="c-code">Verification code</label>
+        <div class="sage-component-card__preview">
+          <div class="sage-field">
+            <label class="sage-field__label" for="c-code">Verification code</label>
             <input id="c-code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" aria-describedby="c-code-help">
-            <small id="c-code-help">Enter the six-digit code.</small>
+            <small class="sage-field__msg sage-field__help" id="c-code-help">Enter the six-digit code.</small>
           </div>
         </div>
-        <p class="comp-card-desc">A single native input styled like a code control, preserving paste, password-manager, autofill, and screen-reader behavior.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;label for="code"&gt;Verification code&lt;/label&gt;
-&lt;input id="code" data-otp inputmode="numeric"
-  autocomplete="one-time-code" maxlength="6"&gt;</code></div>
+        <p class="sage-component-card__desc">A single native input styled like a code control, preserving paste, password-manager, autofill, and screen-reader behavior.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-field"&gt;
+  &lt;label class="sage-field__label" for="code"&gt;Verification code&lt;/label&gt;
+  &lt;input id="code" data-otp inputmode="numeric"
+    autocomplete="one-time-code" maxlength="6"&gt;
+&lt;/div&gt;</code></div>
       </article>
 
       <!-- Select -->
-      <article class="comp-card" data-category="forms" data-name="select">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="select">
+        <div class="sage-component-card__head">
           <h3>Select</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
-            <label for="c-plan">Plan</label>
-            <select id="c-plan"><option>Free</option><option>Pro</option></select>
+            <div class="sage-field">
+              <label class="sage-field__label" for="c-plan">Plan</label>
+              <select id="c-plan"><option>Free</option><option>Pro</option></select>
+            </div>
           </form>
         </div>
-        <p class="comp-card-desc">Native select dropdown with a CSS-drawn chevron. Supports appearance: base-select on Chromium for full styling.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;label for="s"&gt;Plan&lt;/label&gt;
-&lt;select id="s"&gt;&lt;option&gt;Free&lt;/option&gt;&lt;/select&gt;</code></div>
+        <p class="sage-component-card__desc">Native select dropdown with a CSS-drawn chevron. Supports appearance: base-select on Chromium for full styling.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-field"&gt;
+  &lt;label class="sage-field__label" for="s"&gt;Plan&lt;/label&gt;
+  &lt;select id="s"&gt;&lt;option&gt;Free&lt;/option&gt;&lt;/select&gt;
+&lt;/div&gt;</code></div>
       </article>
 
       <!-- Listbox -->
-      <article class="comp-card" data-category="navigation" data-name="listbox option select command menu">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="listbox option select command menu">
+        <div class="sage-component-card__head">
           <h3>Listbox</h3>
-          <span class="badge">navigation</span>
+          <span class="sage-pill">navigation</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <ul role="listbox" tabindex="0" aria-label="Assignee" aria-activedescendant="c-option-ada" style="margin:0">
-            <li role="option" id="c-option-ada" aria-selected="true"><span data-avatar="sm">AM</span>Ada Morris</li>
-            <li role="option" id="c-option-lin" aria-selected="false"><span data-avatar="sm">LK</span>Lin Kim</li>
-            <li role="option" id="c-option-sam" aria-selected="false"><span data-avatar="sm">SR</span>Sam Rivera</li>
+            <li role="option" id="c-option-ada" aria-selected="true"><span class="sage-avatar sage-avatar--sm">AM</span>Ada Morris</li>
+            <li role="option" id="c-option-lin" aria-selected="false"><span class="sage-avatar sage-avatar--sm">LK</span>Lin Kim</li>
+            <li role="option" id="c-option-sam" aria-selected="false"><span class="sage-avatar sage-avatar--sm">SR</span>Sam Rivera</li>
           </ul>
         </div>
-        <p class="comp-card-desc">A selectable collection styled through ARIA. JavaScript must own selection, active-descendant state, typeahead, and arrow keys.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;ul role="listbox" tabindex="0" aria-label="Assignee"
+        <p class="sage-component-card__desc">A selectable collection styled through ARIA. JavaScript must own selection, active-descendant state, typeahead, and arrow keys.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;ul role="listbox" tabindex="0" aria-label="Assignee"
   aria-activedescendant="option-ada"&gt;
   &lt;li id="option-ada" role="option" aria-selected="true"&gt;Ada&lt;/li&gt;
   &lt;li id="option-lin" role="option" aria-selected="false"&gt;Lin&lt;/li&gt;
@@ -363,37 +373,41 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Textarea -->
-      <article class="comp-card" data-category="forms" data-name="textarea">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="textarea">
+        <div class="sage-component-card__head">
           <h3>Textarea</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
-            <label for="c-notes">Notes</label>
-            <textarea id="c-notes" placeholder="Grows as you type…" rows="2"></textarea>
+            <div class="sage-field">
+              <label class="sage-field__label" for="c-notes">Notes</label>
+              <textarea class="sage-textarea" id="c-notes" placeholder="Grows as you type…" rows="2"></textarea>
+            </div>
           </form>
         </div>
-        <p class="comp-card-desc">Multi-line text input with optional resizing and field-sizing: content for auto-grow.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;label for="t"&gt;Notes&lt;/label&gt;
-&lt;textarea id="t" placeholder="Type here…"&gt;&lt;/textarea&gt;</code></div>
+        <p class="sage-component-card__desc">Multi-line text input with optional resizing and field-sizing: content for auto-grow.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-field"&gt;
+  &lt;label class="sage-field__label" for="t"&gt;Notes&lt;/label&gt;
+  &lt;textarea class="sage-textarea" id="t" placeholder="Type here…"&gt;&lt;/textarea&gt;
+&lt;/div&gt;</code></div>
       </article>
 
       <!-- Checkbox, Radio & Switch -->
-      <article class="comp-card" data-category="forms" data-name="checkbox radio switch toggle">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="checkbox radio switch toggle">
+        <div class="sage-component-card__head">
           <h3>Checkbox, Radio &amp; Switch</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
             <p><label><input type="checkbox" checked> Checkbox</label></p>
             <p><label><input type="radio" name="cr" checked> Radio</label></p>
             <p><label><input type="checkbox" role="switch" checked> Email updates</label></p>
           </form>
         </div>
-        <p class="comp-card-desc">Check options, select one choice, or expose a clear on/off setting. Every control inherits the active accent.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;label&gt;&lt;input type="checkbox"&gt; Check&lt;/label&gt;
+        <p class="sage-component-card__desc">Check options, select one choice, or expose a clear on/off setting. Every control inherits the active accent.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;label&gt;&lt;input type="checkbox"&gt; Check&lt;/label&gt;
 &lt;label&gt;&lt;input type="radio" name="r"&gt; Radio&lt;/label&gt;
 &lt;label&gt;
   &lt;input type="checkbox" role="switch" checked&gt;
@@ -402,30 +416,30 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Range & Progress -->
-      <article class="comp-card" data-category="forms" data-name="range progress">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="range progress">
+        <div class="sage-component-card__head">
           <h3>Range &amp; Progress</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
             <label for="c-range">Volume</label>
             <input id="c-range" type="range" value="60">
             <progress value="0.6"></progress>
           </form>
         </div>
-        <p class="comp-card-desc">Range sliders for numeric values within a range. Progress bars show determinate fill for ongoing operations.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;input type="range" value="60"&gt;
+        <p class="sage-component-card__desc">Range sliders for numeric values within a range. Progress bars show determinate fill for ongoing operations.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;input type="range" value="60"&gt;
 &lt;progress value="0.6"&gt;&lt;/progress&gt;</code></div>
       </article>
 
       <!-- Fieldset -->
-      <article class="comp-card" data-category="forms" data-name="fieldset">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="forms" data-name="fieldset">
+        <div class="sage-component-card__head">
           <h3>Fieldset</h3>
-          <span class="badge">forms</span>
+          <span class="sage-pill">forms</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <form style="margin:0">
             <fieldset>
               <legend>Account</legend>
@@ -434,8 +448,8 @@ const description = "Browse every element, component, and utility fertig styles,
             </fieldset>
           </form>
         </div>
-        <p class="comp-card-desc">Groups related form controls. The legend is styled as a panel title rather than notching the border.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;fieldset&gt;
+        <p class="sage-component-card__desc">Groups related form controls. The legend is styled as a panel title rather than notching the border.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;fieldset&gt;
   &lt;legend&gt;Account&lt;/legend&gt;
   &lt;label for="n"&gt;Name&lt;/label&gt;
   &lt;input id="n" type="text"&gt;
@@ -443,117 +457,117 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Default button -->
-      <article class="comp-card" data-category="buttons" data-name="button">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="buttons" data-name="button">
+        <div class="sage-component-card__head">
           <h3>Button</h3>
-          <span class="badge">buttons</span>
+          <span class="sage-pill">buttons</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <button>Default</button>
-            <button class="primary">Primary</button>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <button class="sage-btn sage-btn--secondary">Default</button>
+            <button class="sage-btn sage-btn--primary">Primary</button>
           </p>
         </div>
-        <p class="comp-card-desc">A plain button is already styled. type="submit" gets the filled treatment automatically — most forms need no attributes.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button&gt;Default&lt;/button&gt;
-&lt;button class="primary"&gt;Primary&lt;/button&gt;</code></div>
+        <p class="sage-component-card__desc">Semantic buttons are styled by default. Sage button classes add secondary and primary variants without changing native behavior.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-btn--secondary"&gt;Default&lt;/button&gt;
+&lt;button class="sage-btn sage-btn--primary"&gt;Primary&lt;/button&gt;</code></div>
       </article>
 
       <!-- Button variants -->
-      <article class="comp-card" data-category="buttons" data-name="soft outline ghost link button variants">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="buttons" data-name="soft outline ghost link button variants">
+        <div class="sage-component-card__head">
           <h3>Button Variants</h3>
-          <span class="badge">buttons</span>
+          <span class="sage-pill">buttons</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <button data-variant="soft">Soft</button>
-            <button data-variant="outline">Outline</button>
-            <button data-variant="ghost">Ghost</button>
-            <button data-variant="link">Link</button>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <button class="sage-btn sage-btn--secondary">Secondary</button>
+            <button class="sage-btn sage-btn--outline">Outline</button>
+            <button class="sage-btn sage-btn--ghost">Ghost</button>
+            <a class="sage-btn sage-btn--ghost" href="#">Link</a>
           </p>
         </div>
-        <p class="comp-card-desc">Soft and outline add hierarchy without another filled action. Ghost and link variants step down further.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button data-variant="soft"&gt;Soft&lt;/button&gt;
-&lt;button data-variant="outline"&gt;Outline&lt;/button&gt;
-&lt;button data-variant="ghost"&gt;Ghost&lt;/button&gt;
-&lt;button data-variant="link"&gt;Link&lt;/button&gt;</code></div>
+        <p class="sage-component-card__desc">Secondary, outline, and ghost classes add hierarchy while native links and buttons keep their semantics.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-btn--secondary"&gt;Secondary&lt;/button&gt;
+&lt;button class="sage-btn sage-btn--outline"&gt;Outline&lt;/button&gt;
+&lt;button class="sage-btn sage-btn--ghost"&gt;Ghost&lt;/button&gt;
+&lt;a class="sage-btn sage-btn--ghost" href="#"&gt;Link&lt;/a&gt;</code></div>
       </article>
 
       <!-- Button sizes -->
-      <article class="comp-card" data-category="buttons" data-name="button size">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="buttons" data-name="button size">
+        <div class="sage-component-card__head">
           <h3>Button Sizes</h3>
-          <span class="badge">buttons</span>
+          <span class="sage-pill">buttons</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <button data-size="sm">Small</button>
-            <button>Medium</button>
-            <button data-size="lg">Large</button>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <button class="sage-btn sage-btn--sm">Small</button>
+            <button class="sage-btn">Medium</button>
+            <button class="sage-btn sage-btn--lg">Large</button>
           </p>
         </div>
-        <p class="comp-card-desc">Three sizes via data-size: sm, default, lg. Also supports data-block for full width and data-icon for icon-only.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button data-size="sm"&gt;Small&lt;/button&gt;
-&lt;button data-size="lg"&gt;Large&lt;/button&gt;
-&lt;button data-block&gt;Full width&lt;/button&gt;</code></div>
+        <p class="sage-component-card__desc">Use .sage-btn--sm, the default size, and .sage-btn--lg. .sage-btn--block and .sage-icon-btn cover full-width and icon-only actions.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-btn--sm"&gt;Small&lt;/button&gt;
+&lt;button class="sage-btn sage-btn--lg"&gt;Large&lt;/button&gt;
+&lt;button class="sage-btn sage-btn--block"&gt;Full width&lt;/button&gt;</code></div>
       </article>
 
       <!-- Toned button -->
-      <article class="comp-card" data-category="buttons" data-name="tone button">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="buttons" data-name="tone button">
+        <div class="sage-component-card__head">
           <h3>Toned Button</h3>
-          <span class="badge">buttons</span>
+          <span class="sage-pill">buttons</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <button data-variant="soft" data-tone="ok">Confirm</button>
-            <button data-variant="soft" data-tone="warn">Caution</button>
-            <button data-variant="soft" data-tone="err">Delete</button>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <button class="sage-btn sage-btn--primary">Confirm</button>
+            <button class="sage-btn sage-btn--outline">Caution</button>
+            <button class="sage-btn sage-btn--destructive">Delete</button>
           </p>
         </div>
-        <p class="comp-card-desc">Combine data-tone with a filled or soft variant to retint the button for ok, warn, or err states.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button data-variant="soft" data-tone="err"&gt;
+        <p class="sage-component-card__desc">Use primary, outline, and destructive Sage button classes for confirmation, caution, and deletion actions.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-btn--destructive"&gt;
   Delete
 &lt;/button&gt;</code></div>
       </article>
 
       <!-- Segmented control -->
-      <article class="comp-card" data-category="navigation" data-name="segmented">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="segmented">
+        <div class="sage-component-card__head">
           <h3>Segmented Control</h3>
-          <span class="badge">navigation</span>
+          <span class="sage-pill">navigation</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <span role="group">
-              <button aria-pressed="true">Day</button>
-              <button aria-pressed="false">Week</button>
-              <button aria-pressed="false">Month</button>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <span role="group" aria-label="View">
+              <button class="sage-btn sage-btn--sm" aria-pressed="true">Day</button>
+              <button class="sage-btn sage-btn--sm" aria-pressed="false">Week</button>
+              <button class="sage-btn sage-btn--sm" aria-pressed="false">Month</button>
             </span>
           </p>
         </div>
-        <p class="comp-card-desc">Mutually exclusive options styled through role="group" and aria-pressed. No classes needed.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;span role="group"&gt;
-  &lt;button aria-pressed="true"&gt;Day&lt;/button&gt;
-  &lt;button aria-pressed="false"&gt;Week&lt;/button&gt;
+        <p class="sage-component-card__desc">Mutually exclusive options use role="group", aria-pressed, and optional Sage button classes.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;span role="group" aria-label="View"&gt;
+  &lt;button class="sage-btn sage-btn--sm" aria-pressed="true"&gt;Day&lt;/button&gt;
+  &lt;button class="sage-btn sage-btn--sm" aria-pressed="false"&gt;Week&lt;/button&gt;
 &lt;/span&gt;</code></div>
       </article>
 
       <!-- Tabs -->
-      <article class="comp-card" data-category="navigation" data-name="tabs tablist">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="tabs tablist">
+        <div class="sage-component-card__head">
           <h3>Tabs</h3>
-          <span class="badge">navigation</span>
+          <span class="sage-pill">navigation</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <TabDemo prefix="catalogue-tabs" labels={["Preview", "Code", "Notes"]} label="Component example" />
         </div>
-        <p class="comp-card-desc">Styled through ARIA. JavaScript owns selected state, panel visibility and arrow-key navigation.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;div role="tablist" aria-label="View"&gt;
-  &lt;button id="tab-preview" role="tab" aria-controls="panel-preview"
+        <p class="sage-component-card__desc">Sage tab classes and ARIA provide the visual and semantic contract. JavaScript owns selected state, panel visibility, and arrow-key navigation.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-tabs" role="tablist" aria-label="View"&gt;
+  &lt;button class="sage-tab" id="tab-preview" role="tab" aria-controls="panel-preview"
     aria-selected="true" tabindex="0"&gt;Preview&lt;/button&gt;
-  &lt;button id="tab-code" role="tab" aria-controls="panel-code"
+  &lt;button class="sage-tab" id="tab-code" role="tab" aria-controls="panel-code"
     aria-selected="false" tabindex="-1"&gt;Code&lt;/button&gt;
 &lt;/div&gt;
 &lt;section id="panel-preview" role="tabpanel" aria-labelledby="tab-preview"&gt;…&lt;/section&gt;
@@ -561,196 +575,196 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Breadcrumb -->
-      <article class="comp-card" data-category="navigation" data-name="breadcrumb">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="breadcrumb">
+        <div class="sage-component-card__head">
           <h3>Breadcrumb</h3>
-          <span class="badge">navigation</span>
+          <span class="sage-pill">navigation</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <nav aria-label="Breadcrumb" style="margin:0">
             <ol><li><a href="#">Home</a></li><li><a href="#">Docs</a></li><li>Here</li></ol>
           </nav>
         </div>
-        <p class="comp-card-desc">Trail of links showing hierarchy position. Separator and current-page styling are automatic.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;nav aria-label="Breadcrumb"&gt;
+        <p class="sage-component-card__desc">Trail of links showing hierarchy position. Separator and current-page styling are automatic.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;nav aria-label="Breadcrumb"&gt;
   &lt;ol&gt;&lt;li&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;
 &lt;/nav&gt;</code></div>
       </article>
 
       <!-- Menu / Popover -->
-      <article class="comp-card" data-category="overlay" data-name="menu popover">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="overlay" data-name="menu popover">
+        <div class="sage-component-card__head">
           <h3>Menu / Popover</h3>
-          <span class="badge">overlay</span>
+          <span class="sage-pill">overlay</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <div style="margin:0">
-            <button popovertarget="cc-menu">Menu ▾</button>
-            <div popover id="cc-menu">
-              <menu>
+            <button class="sage-btn sage-btn--outline" popovertarget="cc-menu">Menu ▾</button>
+            <div class="sage-popover" popover id="cc-menu">
+              <menu class="sage-menu">
                 <li><button>New file</button></li>
                 <li><button>Duplicate</button></li>
               </menu>
             </div>
           </div>
         </div>
-        <p class="comp-card-desc">Native popover API, anchored to the button with CSS anchor positioning. No JavaScript, no positioning library.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button popovertarget="menu"&gt;Menu ▾&lt;/button&gt;
-&lt;div popover id="menu"&gt;
-  &lt;menu&gt;&lt;li&gt;&lt;button&gt;New&lt;/button&gt;&lt;/li&gt;&lt;/menu&gt;
+        <p class="sage-component-card__desc">Native popover API, anchored to the button with CSS anchor positioning. No JavaScript, no positioning library.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-btn--outline" popovertarget="menu"&gt;Menu ▾&lt;/button&gt;
+&lt;div class="sage-popover" popover id="menu"&gt;
+  &lt;menu class="sage-menu"&gt;&lt;li&gt;&lt;button&gt;New&lt;/button&gt;&lt;/li&gt;&lt;/menu&gt;
 &lt;/div&gt;</code></div>
       </article>
 
       <!-- Tooltip -->
-      <article class="comp-card" data-category="feedback" data-name="tooltip">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="tooltip">
+        <div class="sage-component-card__head">
           <h3>Tooltip</h3>
-          <span class="badge">feedback</span>
+          <span class="sage-pill">feedback</span>
         </div>
-        <div class="comp-card-preview">
-          <p style="margin:0"><button data-tooltip="One attribute, no JavaScript">Hover me</button></p>
+        <div class="sage-component-card__preview">
+          <p style="margin:0"><button class="sage-btn sage-tooltip" data-tooltip="One attribute, no JavaScript">Hover me</button></p>
         </div>
-        <p class="comp-card-desc">Pure CSS tooltips via data-tooltip. Decorative only — put the same text in aria-label for assistive tech.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button data-tooltip="Helpful tip"&gt;
+        <p class="sage-component-card__desc">The Sage tooltip class uses data-tooltip for a CSS-only hint. Keep equivalent accessible text for assistive tech.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn sage-tooltip" data-tooltip="Helpful tip"&gt;
   Hover me
 &lt;/button&gt;</code></div>
       </article>
 
       <!-- Dialog -->
-      <article class="comp-card" data-category="overlay" data-name="dialog drawer">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="overlay" data-name="dialog drawer">
+        <div class="sage-component-card__head">
           <h3>Dialog</h3>
-          <span class="badge">overlay</span>
+          <span class="sage-pill">overlay</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <div style="margin:0">
-            <button commandfor="cc-dlg" command="show-modal">Open dialog</button>
-            <dialog id="cc-dlg" closedby="any" aria-labelledby="cc-dlg-title">
+            <button class="sage-btn sage-btn--outline" commandfor="cc-dlg" command="show-modal">Open dialog</button>
+            <dialog class="sage-dialog" id="cc-dlg" closedby="any" aria-labelledby="cc-dlg-title">
               <header><h3 id="cc-dlg-title">Confirm?</h3></header>
               <p>This cannot be undone.</p>
               <footer>
-                <button commandfor="cc-dlg" command="close">Cancel</button>
-                <button class="primary" commandfor="cc-dlg" command="close">OK</button>
+                <button class="sage-btn sage-btn--outline" commandfor="cc-dlg" command="close">Cancel</button>
+                <button class="sage-btn sage-btn--primary" commandfor="cc-dlg" command="close">OK</button>
               </footer>
             </dialog>
           </div>
         </div>
-        <p class="comp-card-desc">Opens and closes with command/commandfor attributes — no JavaScript. closedby="any" gives light dismiss. Drawer uses the same element docked to an edge via data-side.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;dialog id="d" closedby="any" aria-labelledby="d-title"&gt;
+        <p class="sage-component-card__desc">Opens and closes with command/commandfor attributes — no JavaScript. closedby="any" gives light dismiss. Drawer uses the same element docked to an edge via data-side.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;dialog class="sage-dialog" id="d" closedby="any" aria-labelledby="d-title"&gt;
   &lt;header&gt;&lt;h3 id="d-title"&gt;Title&lt;/h3&gt;&lt;/header&gt;
   &lt;p&gt;Content.&lt;/p&gt;
   &lt;footer&gt;
-    &lt;button commandfor="d" command="close"&gt;Close&lt;/button&gt;
+    &lt;button class="sage-btn sage-btn--outline" commandfor="d" command="close"&gt;Close&lt;/button&gt;
   &lt;/footer&gt;
 &lt;/dialog&gt;
-&lt;button commandfor="d" command="show-modal"&gt;Open&lt;/button&gt;</code></div>
+&lt;button class="sage-btn sage-btn--outline" commandfor="d" command="show-modal"&gt;Open&lt;/button&gt;</code></div>
       </article>
 
       <!-- Alerts / Callouts -->
-      <article class="comp-card" data-category="feedback" data-name="alert callout aside">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="alert callout aside">
+        <div class="sage-component-card__head">
           <h3>Alerts</h3>
-          <span class="badge">feedback</span>
+          <span class="sage-pill">feedback</span>
         </div>
-        <div class="comp-card-preview">
-          <aside data-tone="ok" style="margin:0"><strong>Done.</strong> Payment received.</aside>
+        <div class="sage-component-card__preview">
+          <aside class="sage-banner sage-banner--pos" style="margin:0"><strong>Done.</strong> Payment received.</aside>
         </div>
-        <p class="comp-card-desc">Callouts and asides retinted with data-tone. One attribute changes the accent for the whole element.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;aside data-tone="ok"&gt;
+        <p class="sage-component-card__desc">Sage banner classes retint callouts with the pos, warn, neg, and info status tokens.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;aside class="sage-banner sage-banner--pos"&gt;
   &lt;strong&gt;Done.&lt;/strong&gt; Payment received.
 &lt;/aside&gt;</code></div>
       </article>
 
       <!-- Loading / Spinner -->
-      <article class="comp-card" data-category="feedback" data-name="loading spinner busy">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="loading spinner busy">
+        <div class="sage-component-card__head">
           <h3>Loading</h3>
-          <span class="badge">feedback</span>
+          <span class="sage-pill">feedback</span>
         </div>
-        <div class="comp-card-preview">
-          <p style="margin:0"><button aria-busy="true">Saving</button></p>
+        <div class="sage-component-card__preview">
+          <p style="margin:0"><button class="sage-btn" aria-busy="true">Saving</button></p>
         </div>
-        <p class="comp-card-desc">Add aria-busy="true" to any button for a spinner. Works with any element — the spinner is drawn with CSS.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;button aria-busy="true"&gt;Saving&lt;/button&gt;</code></div>
+        <p class="sage-component-card__desc">Add aria-busy="true" to any button for a spinner. Works with any element — the spinner is drawn with CSS.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;button class="sage-btn" aria-busy="true"&gt;Saving&lt;/button&gt;</code></div>
       </article>
 
       <!-- Tones -->
-      <article class="comp-card" data-category="feedback" data-name="tones data-tone">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="tones data-tone">
+        <div class="sage-component-card__head">
           <h3>Tones</h3>
-          <span class="badge">feedback</span>
+          <span class="sage-pill">feedback</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <span class="badge" data-tone="ok">ok</span>
-            <span class="badge" data-tone="warn">warn</span>
-            <span class="badge" data-tone="err">err</span>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <span class="sage-pill sage-pill--pos">ok</span>
+            <span class="sage-pill sage-pill--warn">warn</span>
+            <span class="sage-pill sage-pill--neg">err</span>
           </p>
         </div>
-        <p class="comp-card-desc">data-tone redefines --fertig-ac on the element. Anything inside it — buttons, links, badges — follows automatically.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;span class="badge" data-tone="ok"&gt;pass&lt;/span&gt;
-&lt;div class="card" data-tone="err"&gt;…&lt;/div&gt;</code></div>
+        <p class="sage-component-card__desc">Use the --sage-pos-*, --sage-warn-*, and --sage-neg-* tokens with Sage pill and banner modifiers.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;span class="sage-pill sage-pill--pos"&gt;pass&lt;/span&gt;
+&lt;div class="sage-banner sage-banner--neg"&gt;…&lt;/div&gt;</code></div>
       </article>
 
       <!-- Disclosure -->
-      <article class="comp-card" data-category="navigation" data-name="disclosure details summary">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="disclosure details summary">
+        <div class="sage-component-card__head">
           <h3>Disclosure</h3>
-          <span class="badge">navigation</span>
+          <span class="sage-pill">navigation</span>
         </div>
-        <div class="comp-card-preview">
+        <div class="sage-component-card__preview">
           <details style="margin:0">
             <summary>What counts?</summary>
             <p>Anything styled through ARIA or a native element, with no class required.</p>
           </details>
         </div>
-        <p class="comp-card-desc">Native details/summary with a rotating caret. Animates open and closed where ::details-content is supported.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;details&gt;
+        <p class="sage-component-card__desc">Native details/summary with a rotating caret. Animates open and closed where ::details-content is supported.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;details&gt;
   &lt;summary&gt;Title&lt;/summary&gt;
   &lt;p&gt;Body.&lt;/p&gt;
 &lt;/details&gt;</code></div>
       </article>
 
       <!-- Layout utilities -->
-      <article class="comp-card" data-category="layout" data-name="flex grid gap layout utilities">
-        <div class="comp-card-head">
+      <article class="sage-card sage-component-card" data-category="layout" data-name="flex grid gap layout utilities">
+        <div class="sage-component-card__head">
           <h3>Layout Utilities</h3>
-          <span class="badge">layout</span>
+          <span class="sage-pill">layout</span>
         </div>
-        <div class="comp-card-preview">
-          <div class="grid" style="margin:0">
-            <div class="card" style="margin:0"><header>A</header></div>
-            <div class="card" style="margin:0"><header>B</header></div>
+        <div class="sage-component-card__preview">
+          <div class="sage-grid sage-grid-cols-2 sage-gap-4" style="margin:0">
+            <div class="sage-card" style="margin:0"><header>A</header></div>
+            <div class="sage-card" style="margin:0"><header>B</header></div>
           </div>
         </div>
-        <p class="comp-card-desc">Layout utilities: .flex, .grid, .gap-*, .mx-auto, .ms-auto, .me-auto, .w-full and .hidden. All flow-relative.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;div class="grid grid-cols-3 gap-4"&gt;…&lt;/div&gt;
-&lt;p class="row justify-end"&gt;…&lt;/p&gt;</code></div>
+        <p class="sage-component-card__desc">Sage layout utilities include .sage-flex, .sage-grid, .sage-gap-*, .sage-mx-auto, .sage-ms-auto, .sage-me-auto, .sage-w-full, and .sage-hidden.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-grid sage-grid-cols-2 sage-gap-4"&gt;…&lt;/div&gt;
+&lt;p class="sage-row sage-justify-end"&gt;…&lt;/p&gt;</code></div>
       </article>
 
-      <!-- Named accents -->
-      <article class="comp-card" data-category="layout" data-name="accent data-accent">
-        <div class="comp-card-head">
-          <h3>Named Accents</h3>
-          <span class="badge">layout</span>
+      <!-- Sage themes -->
+      <article class="sage-card sage-component-card" data-category="layout" data-name="sage themes light dark tokens">
+        <div class="sage-component-card__head">
+          <h3>Sage Themes</h3>
+          <span class="sage-pill">layout</span>
         </div>
-        <div class="comp-card-preview">
-          <p class="row" style="margin:0">
-            <span data-accent="green"><button class="primary">green</button></span>
-            <span data-accent="violet"><button class="primary">violet</button></span>
+        <div class="sage-component-card__preview">
+          <p class="sage-row" style="margin:0">
+            <span class="sage-pill sage-pill--outline">sage-light</span>
+            <span class="sage-pill sage-pill--outline">sage-dark</span>
           </p>
         </div>
-        <p class="comp-card-desc">Seven named accents (blue, cyan, green, amber, red, violet, gray). Put data-accent on any element and everything inside follows.</p>
-        <div class="comp-card-code"><code class="language-html">&lt;section data-accent="green"&gt;
-  &lt;button class="primary"&gt;Save&lt;/button&gt;
-&lt;/section&gt;</code></div>
+        <p class="sage-component-card__desc">Set data-theme="sage-light" or data-theme="sage-dark" on the root element to choose an explicit Sage scheme.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;html data-theme="sage-dark"&gt;
+  &lt;main class="sage-card"&gt;Sage dark&lt;/main&gt;
+&lt;/html&gt;</code></div>
       </article>
 
     </div>
 
-    <div class="comp-empty" hidden>
+    <div class="sage-empty sage-component-empty" hidden>
       <p>No components match your search.</p>
-      <button class="comp-clear">Clear filters</button>
+      <button class="sage-btn sage-btn--outline sage-component-clear">Clear filters</button>
     </div>
 
   </div>
@@ -759,11 +773,11 @@ const description = "Browse every element, component, and utility fertig styles,
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.getElementById("comp-grid");
-  const cards = [...grid.querySelectorAll(".comp-card")];
+  const cards = [...grid.querySelectorAll(".sage-component-card")];
   const countEl = document.getElementById("comp-count-num");
   const emptyEl = grid.nextElementSibling;
-  const search = document.querySelector(".comp-search");
-  const filters = [...document.querySelectorAll(".comp-filter")];
+  const search = document.querySelector(".sage-component-search");
+  const filters = [...document.querySelectorAll(".sage-component-filter")];
   let active = "all";
 
   const update = () => {
@@ -792,7 +806,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   search.addEventListener("input", update);
 
-  document.querySelector(".comp-clear").addEventListener("click", () => {
+  document.querySelector(".sage-component-clear").addEventListener("click", () => {
     search.value = "";
     active = "all";
     filters.forEach(b => b.setAttribute("aria-pressed", b.dataset.filter === "all" ? "true" : "false"));

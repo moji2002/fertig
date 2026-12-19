@@ -2,6 +2,7 @@
 import PageHeader from "../components/PageHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
+import SiteTopbar from "../components/SiteTopbar.astro";
 import { site } from "../lib/site";
 
 interface Props {
@@ -41,7 +42,7 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta id="theme-color" name="theme-color" content="#0b0e14" />
+    <meta id="theme-color" name="theme-color" content="#1a1c19" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="fertig" />
@@ -61,25 +62,34 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem("fertig-theme") || "dark";
+        const savedTheme = localStorage.getItem("sage-theme");
+        document.documentElement.dataset.theme =
+          savedTheme === "sage-light" || savedTheme === "sage-dark" ? savedTheme : "sage-dark";
       } catch {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "sage-dark";
       }
       document.getElementById("theme-color").content =
-        document.documentElement.dataset.theme === "dark" ? "#0b0e14" : "#f4f6f9";
+        document.documentElement.dataset.theme === "sage-light" ? "#f4f4f3" : "#1a1c19";
     </script>
     <link rel="stylesheet" href={`fertig.css?v=${site.hashes.fertig}`} />
+    <link rel="stylesheet" href={`fertig-classes.css?v=${site.hashes.classes}`} />
     <link rel="stylesheet" href={`fertig-themes.css?v=${site.hashes.themes}`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href={`site.css?v=${site.hashes.site}`} />
   </head>
   <body>
-    <SiteNav active={active} />
-    {pageTitle && pageIntro && <PageHeader title={pageTitle} intro={pageIntro} />}
-    <slot />
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <div class="sage-app">
+      <SiteNav active={active} />
+      <div class="sage-app__main">
+        <SiteTopbar />
+        {pageTitle && pageIntro && <PageHeader title={pageTitle} intro={pageIntro} />}
+        <slot />
+      </div>
+    </div>
     <SiteFooter />
 
     <script is:inline src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>

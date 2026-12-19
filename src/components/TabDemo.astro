@@ -8,11 +8,12 @@ interface Props {
 const { prefix, labels, label } = Astro.props;
 ---
 
-<div class="tab-demo">
-  <div role="tablist" aria-label={label}>
+<div>
+  <div class="sage-tabs" role="tablist" aria-label={label}>
     {labels.map((text, index) => (
       <button
         type="button"
+        class="sage-tab"
         role="tab"
         id={`${prefix}-tab-${index + 1}`}
         aria-controls={`${prefix}-panel-${index + 1}`}

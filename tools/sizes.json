@@ -1,26 +1,26 @@
 {
   "fertig.css": {
-    "raw": "69.7 KB",
-    "gzip": "19.7 KB"
+    "raw": "42.7 KB",
+    "gzip": "9.0 KB"
   },
   "fertig.min.css": {
-    "raw": "42.2 KB",
-    "gzip": "9.5 KB"
+    "raw": "36.7 KB",
+    "gzip": "8.4 KB"
   },
   "fertig-classes.css": {
-    "raw": "18.2 KB",
-    "gzip": "4.0 KB"
+    "raw": "12.1 KB",
+    "gzip": "2.6 KB"
   },
   "fertig-classes.min.css": {
-    "raw": "14.1 KB",
-    "gzip": "3.2 KB"
+    "raw": "10.2 KB",
+    "gzip": "2.3 KB"
   },
   "fertig-themes.css": {
-    "raw": "7.1 KB",
-    "gzip": "1.7 KB"
+    "raw": "0.3 KB",
+    "gzip": "0.2 KB"
   },
   "fertig-themes.min.css": {
-    "raw": "4.4 KB",
-    "gzip": "0.8 KB"
+    "raw": "0.2 KB",
+    "gzip": "0.1 KB"
   }
 }

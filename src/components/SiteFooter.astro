@@ -2,39 +2,37 @@
 import { site } from "../lib/site";
 ---
 
-<footer>
-  <div class="wrap">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <img src="favicon.svg" alt="fertig" class="foot-mark" width="64" height="64" />
-        <p>Write HTML.<br />It comes out finished.</p>
+<footer class="sage-footer">
+  <div class="sage-footer__main">
+    <div class="sage-footer__brand">
+      <img src="favicon.svg" alt="fertig" class="sage-footer__mark" width="48" height="48" />
+      <p>Write HTML.<br />It comes out finished.</p>
+    </div>
+    <div class="sage-footer__cols">
+      <div>
+        <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#book-open"></use></svg>Documentation</strong>
+        <ul>
+          <li><a href="docs.html#install">Install</a></li>
+          <li><a href="docs.html#layout">Layout</a></li>
+          <li><a href="components.html">Components</a></li>
+          <li><a href="docs.html#tokens">Tokens</a></li>
+        </ul>
       </div>
-      <div class="foot-cols">
-        <div>
-          <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#book-open"></use></svg>Documentation</strong>
-          <ul>
-            <li><a href="docs.html#install">Install</a></li>
-            <li><a href="docs.html#layout">Layout</a></li>
-            <li><a href="components.html">Components</a></li>
-            <li><a href="docs.html#tokens">Tokens</a></li>
-          </ul>
-        </div>
-        <div>
-          <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#blocks"></use></svg>Examples</strong>
-          <ul><li><a href="blocks.html">Blocks</a></li></ul>
-        </div>
-        <div>
-          <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#package"></use></svg>Project</strong>
-          <ul>
-            <li><a href="https://github.com/moji2002/fertig">Source</a></li>
-            <li><a href="https://www.npmjs.com/package/fertig">npm</a></li>
-            <li><a href="llms.txt">llms.txt</a></li>
-          </ul>
-        </div>
+      <div>
+        <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#blocks"></use></svg>Examples</strong>
+        <ul><li><a href="blocks.html">Blocks</a></li></ul>
+      </div>
+      <div>
+        <strong><svg class="icon" aria-hidden="true"><use href="icons.svg#package"></use></svg>Project</strong>
+        <ul>
+          <li><a href="https://github.com/moji2002/fertig">Source</a></li>
+          <li><a href="https://www.npmjs.com/package/fertig">npm</a></li>
+          <li><a href="llms.txt">llms.txt</a></li>
+        </ul>
       </div>
     </div>
-    <p class="foot-note">
-      <span>MIT licensed</span><span>v{site.version}</span><span>9.5 KB gzipped</span><span>No dependencies</span>
-    </p>
   </div>
+  <p class="sage-footer__note">
+    <span>MIT licensed</span><span>v{site.version}</span><span>8.4 KB gzipped</span><span>No dependencies</span>
+  </p>
 </footer>

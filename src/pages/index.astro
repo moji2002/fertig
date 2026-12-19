@@ -2,8 +2,8 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { site } from "../lib/site";
 
-const title = "fertig — classless CSS framework, no JavaScript, 9.5 KB";
-const description = "fertig styles semantic HTML as a finished interface: dialogs, popovers, forms, and data views in 9.5 KB gzipped, with no runtime or build step.";
+const title = "fertig — classless CSS framework, no JavaScript, 8.4 KB";
+const description = "fertig styles semantic HTML as a finished interface: dialogs, popovers, forms, and data views in 8.4 KB gzipped, with no runtime or build step.";
 const heroMarkup = `<main>
   <hgroup>
     <p><small>ACME / BILLING</small></p>
@@ -24,7 +24,7 @@ const heroMarkup = `<main>
     <button commandfor="new" command="show-modal">
       New invoice
     </button>
-    <span class="badge" data-tone="ok">
+    <span data-badge data-tone="ok">
       On track
     </span>
   </p>
@@ -40,13 +40,13 @@ const heroMarkup = `<main>
     <tbody>
       <tr>
         <td>INV-0232</td>
-        <td><span class="badge"
+        <td><span data-badge
           data-tone="ok">Paid</span></td>
         <td align="right">$12,850</td>
       </tr>
       <tr>
         <td>INV-0233</td>
-        <td><span class="badge">Sent</span></td>
+        <td><span data-badge>Sent</span></td>
         <td align="right">$4,200</td>
       </tr>
     </tbody>
@@ -72,7 +72,7 @@ const heroMarkup = `<main>
         commandfor="new" command="close">
         Cancel
       </button>
-      <button class="primary"
+      <button type="submit"
         form="invoice-form" value="create">
         Create invoice
       </button>
@@ -99,52 +99,50 @@ const schema = {
   title={title}
   description={description}
   ogTitle="fertig — classless CSS framework, no JavaScript"
-  ogDescription="Link one stylesheet and semantic HTML comes out designed. 9.5 KB gzipped, no build step, no runtime."
+  ogDescription="Link one stylesheet and semantic HTML comes out designed. 8.4 KB gzipped, no build step, no runtime."
   active="index"
   langs={["bash"]}
   schema={schema}
 >
-<main id="main-content">
-<header class="hero home-hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-grid wrap">
-    <div class="hero-copy">
-      <a class="release-link" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
-        <span aria-hidden="true"></span>Version {site.version} is out
+<main id="main-content" class="sage-page">
+<header class="sage-hero">
+  <div class="sage-hero__grid">
+    <div class="sage-hero__copy">
+      <a class="sage-btn sage-btn--ghost sage-btn--sm sage-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
+        Version {site.version} is out
       </a>
-      <h1>Write HTML.<br><span>It comes out <em>finished.</em></span></h1>
-      <p class="lede">fertig turns semantic HTML into polished interfaces.
-        Forms, data views, dialogs, and popovers arrive themed and responsive
-        from one 9.3 KB CSS file — no runtime.</p>
-      <p class="row cta-row">
-        <a class="primary" data-size="lg" href="docs.html">Start building
-          <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a>
-        <a class="button-link" data-size="lg" href="components.html"><span class="cta-wide">See every component</span><span class="cta-compact">Components</span></a>
+      <p class="sage-sc">FERTIG / PLAIN CSS</p>
+      <h1>Write HTML. It comes out finished.</h1>
+      <p class="sage-lede">A clean Sage-inspired interface system for semantic HTML.
+        Forms, data views, dialogs, and popovers arrive finished from one
+        stylesheet — no runtime, no build step.</p>
+      <p class="sage-actions">
+        <a class="sage-btn sage-btn--primary" href="docs.html">Start building</a>
+        <a class="sage-btn sage-btn--outline" href="components.html">Browse components</a>
       </p>
-      <div class="hero-install" aria-label="Install from npm">
+      <div class="sage-hero__install" aria-label="Install from npm">
         <span>Terminal</span>
         <code>npm install fertig</code>
       </div>
     </div>
 
-    <div class="hero-workbench" aria-label="Plain HTML transformed into a finished interface">
-      <div class="workbench-chrome">
-        <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <div class="sage-workbench" aria-label="Plain HTML transformed into a finished interface">
+      <div class="sage-workbench__chrome">
         <span>invoice.html</span>
-        <b><i aria-hidden="true"></i>Live preview</b>
+        <span>Live preview</span>
       </div>
-      <div class="workbench-screen">
-        <div class="workbench-code">
-          <div class="workbench-codebar">
+      <div class="sage-workbench__screen">
+        <div class="sage-workbench__editor">
+          <div class="sage-workbench__bar">
             <label for="hero-editor">HTML in</label>
             <button type="button" data-hero-reset>Reset</button>
           </div>
           <span id="hero-editor-help" class="sr-only">Edit the HTML to update the preview beside it.</span>
-          <div class="workbench-editor-stack" data-hero-editor-stack>
-            <pre class="workbench-highlight" aria-hidden="true"><code class="language-html" data-hero-highlight data-highlighted></code></pre>
+          <div class="sage-workbench__editor-stack" data-hero-editor-stack>
+            <pre class="sage-workbench__highlight" aria-hidden="true"><code class="language-html" data-hero-highlight data-highlighted></code></pre>
             <textarea
               id="hero-editor"
-              class="workbench-editor"
+              class="sage-workbench__input"
               data-hero-editor
               aria-describedby="hero-editor-help"
               autocomplete="off"
@@ -154,10 +152,10 @@ const schema = {
             >{heroMarkup}</textarea>
           </div>
         </div>
-        <div class="workbench-output">
-          <div class="output-toolbar"><strong>Preview</strong><span>fertig.css</span></div>
+        <div>
+          <div class="sage-workbench__bar"><strong>Preview</strong><span>fertig.css</span></div>
           <iframe
-            class="workbench-preview"
+            class="sage-workbench__preview"
             data-hero-preview
             data-stylesheet={`fertig.css?v=${site.hashes.fertig}`}
             data-themesheet={`fertig-themes.css?v=${site.hashes.themes}`}
@@ -167,400 +165,347 @@ const schema = {
           ></iframe>
         </div>
       </div>
-      <p class="workbench-caption"><span>Edit HTML</span><span aria-hidden="true">→</span><span>Preview instantly</span></p>
+      <p class="sage-workbench__caption"><span>Edit HTML</span><span aria-hidden="true">→</span><span>Preview instantly</span></p>
     </div>
-
-    <dl class="proof">
-      <div><dt>9.5 KB</dt><dd>gzipped</dd></div>
-      <div><dt>0</dt><dd>JavaScript</dd></div>
-      <div><dt>0</dt><dd>dependencies</dd></div>
-      <div><dt>0</dt><dd>required classes</dd></div>
-    </dl>
   </div>
+
+  <dl class="sage-proof">
+    <div><dt>8.4 KB</dt><dd>gzipped</dd></div>
+    <div><dt>0</dt><dd>JavaScript</dd></div>
+    <div><dt>0</dt><dd>dependencies</dd></div>
+    <div><dt>0</dt><dd>required classes</dd></div>
+  </dl>
 </header>
 
-<section class="band showcase" style="border-top:0">
-  <div class="wrap">
-    <div class="showcase-intro head">
-      <div>
-        <p class="section-kicker">01 — Live system</p>
-        <h2>A finished UI, from one file.</h2>
+<section>
+  <p class="sage-sc">01 — Live system</p>
+  <h2>A finished UI, from one file.</h2>
+  <p>Try a category. Every control is real semantic HTML styled
+    by the same file you came here to download.</p>
+  <div role="tablist" aria-label="Showcase">
+    <button type="button" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
+  </div>
+
+  <div id="stage">
+    <div id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
+      <div data-card>
+        <header>Sign in</header>
+        <form>
+          <label for="s-email">Email</label>
+          <input id="s-email" type="email" placeholder="you@example.com" required>
+          <label for="s-pw">Password</label>
+          <input id="s-pw" type="password" required>
+          <p><label><input type="checkbox" checked> Remember me</label></p>
+          <button type="submit" data-block>Sign in</button>
+        </form>
       </div>
-      <p>Try a category or accent. Every control is real semantic HTML styled
-        by the same file you came here to download.</p>
+      <div data-card>
+        <header>Settings</header>
+        <p><label><input type="checkbox" role="switch" checked> Email digests</label></p>
+        <p><label><input type="checkbox" role="switch"> Push notifications</label></p>
+        <label for="s-freq">Frequency</label>
+        <select id="s-freq"><option>Daily</option><option>Weekly</option></select>
+        <label for="s-rng">Threshold</label>
+        <input id="s-rng" type="range" value="60">
+        <footer>Switches read as switches to assistive tech.</footer>
+      </div>
+      <div data-card>
+        <header>Controls</header>
+        <p data-row>
+          <span role="group">
+            <button type="button" aria-pressed="true">Day</button>
+            <button type="button" aria-pressed="false">Week</button>
+          </span>
+        </p>
+        <p data-row>
+          <button type="button" data-variant="primary">Primary</button>
+          <button type="button">Default</button>
+        </p>
+        <p data-row>
+          <button type="button" data-variant="ghost">Ghost</button>
+          <button type="button" popovertarget="s-menu">Menu ▾</button>
+        </p>
+        <div popover id="s-menu">
+          <menu>
+            <li><button type="button">New file</button></li>
+            <li><button type="button">Duplicate</button></li>
+          </menu>
+        </div>
+        <p data-row>
+          <span data-badge>default</span>
+          <span data-badge data-tone="ok">paid</span>
+          <span data-badge data-tone="err">overdue</span>
+        </p>
+        <footer>No classes on any of it.</footer>
+      </div>
     </div>
-    <div class="showcase-bar">
-      <div role="tablist" aria-label="Showcase">
-        <button role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
-        <button role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
-        <button role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
+
+    <div id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
+      <div data-card><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
+      <aside data-tone="err" style="margin:0"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></aside>
+      <aside data-tone="ok" style="margin:0"><header>Collected</header><h3>94%</h3><footer>up from 91%</footer></aside>
+      <div data-card style="grid-column:1/-1">
+        <header>Invoices</header>
+        <table>
+          <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>INV-0231</td><td>Acme Corp</td><td align="right">$4,200.00</td><td><span data-badge data-tone="err">overdue</span></td></tr>
+            <tr><td>INV-0232</td><td>Globex</td><td align="right">$12,850.00</td><td><span data-badge data-tone="ok">paid</span></td></tr>
+            <tr><td>INV-0233</td><td>Initech</td><td align="right">$980.00</td><td><span data-badge>sent</span></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">Total</td><td align="right">$18,030.00</td><td></td></tr></tfoot>
+        </table>
+        <footer>A plain <code>&lt;table&gt;</code>, scrolling itself on a narrow screen.</footer>
       </div>
-      <p class="dots" id="accent-dots" aria-label="Accent colour">
-        <button type="button" aria-pressed="true" data-accent="blue" aria-label="Blue"></button>
-        <button type="button" aria-pressed="false" data-accent="cyan" aria-label="Cyan"></button>
-        <button type="button" aria-pressed="false" data-accent="green" aria-label="Green"></button>
-        <button type="button" aria-pressed="false" data-accent="amber" aria-label="Amber"></button>
-        <button type="button" aria-pressed="false" data-accent="red" aria-label="Red"></button>
-        <button type="button" aria-pressed="false" data-accent="violet" aria-label="Violet"></button>
-        <button type="button" aria-pressed="false" data-accent="gray" aria-label="Gray"></button>
-      </p>
     </div>
 
-    <div class="stage" id="stage">
-      <div class="stage-grid" id="s-form" role="tabpanel" aria-labelledby="tab-form">
-        <div class="card">
-          <header>Sign in</header>
-          <form>
-            <label for="s-email">Email</label>
-            <input id="s-email" type="email" placeholder="you@example.com" required>
-            <label for="s-pw">Password</label>
-            <input id="s-pw" type="password" required>
-            <p><label><input type="checkbox" checked> Remember me</label></p>
-            <button class="primary" data-block>Sign in</button>
-          </form>
-        </div>
-        <div class="card">
-          <header>Settings</header>
-          <p><label><input type="checkbox" role="switch" checked> Email digests</label></p>
-          <p><label><input type="checkbox" role="switch"> Push notifications</label></p>
-          <label for="s-freq">Frequency</label>
-          <select id="s-freq"><option>Daily</option><option>Weekly</option></select>
-          <label for="s-rng">Threshold</label>
-          <input id="s-rng" type="range" value="60">
-          <footer>Switches read as switches to assistive tech.</footer>
-        </div>
-        <div class="card">
-          <header>Controls</header>
-          <p class="row">
-            <span role="group">
-              <button aria-pressed="true">Day</button>
-              <button aria-pressed="false">Week</button>
-            </span>
-          </p>
-          <p class="row">
-            <button class="primary">Primary</button>
-            <button>Default</button>
-          </p>
-          <p class="row">
-            <button data-variant="ghost">Ghost</button>
-            <button popovertarget="s-menu">Menu ▾</button>
-          </p>
-          <div popover id="s-menu">
-            <menu>
-              <li><button>New file</button></li>
-              <li><button>Duplicate</button></li>
-            </menu>
-          </div>
-          <p class="row">
-            <span class="badge">default</span>
-            <span class="badge" data-tone="ok">paid</span>
-            <span class="badge" data-tone="err">overdue</span>
-          </p>
-          <footer>No classes on any of it.</footer>
-        </div>
+    <div id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
+      <div data-card>
+        <header>Alerts</header>
+        <aside data-tone="ok" style="margin:0"><strong>Payment received.</strong> INV-0232 is settled.</aside>
+        <aside data-tone="warn" style="margin:0"><strong>Three invoices overdue.</strong> Send reminders.</aside>
+        <aside data-tone="err" style="margin:0"><strong>Sync failed.</strong> Check your connection.</aside>
+        <footer>One attribute retints the whole callout.</footer>
       </div>
-
-      <div class="stage-grid" id="s-data" role="tabpanel" aria-labelledby="tab-data" hidden>
-        <div class="card"><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
-        <div class="card" data-tone="err"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></div>
-        <div class="card" data-tone="ok"><header>Collected</header><h3>94%</h3><footer>up from 91%</footer></div>
-        <div class="card" style="grid-column:1/-1">
-          <header>Invoices</header>
-          <table>
-            <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td>INV-0231</td><td>Acme Corp</td><td align="right">$4,200.00</td><td><span class="badge" data-tone="err">overdue</span></td></tr>
-              <tr><td>INV-0232</td><td>Globex</td><td align="right">$12,850.00</td><td><span class="badge" data-tone="ok">paid</span></td></tr>
-              <tr><td>INV-0233</td><td>Initech</td><td align="right">$980.00</td><td><span class="badge">sent</span></td></tr>
-            </tbody>
-            <tfoot><tr><td colspan="2">Total</td><td align="right">$18,030.00</td><td></td></tr></tfoot>
-          </table>
-          <footer>A plain <code>&lt;table&gt;</code>, scrolling itself on a narrow screen.</footer>
-        </div>
-      </div>
-
-      <div class="stage-grid stage-grid-two" id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" hidden>
-        <div class="card">
-          <header>Alerts</header>
-          <aside data-tone="ok"><strong>Payment received.</strong> INV-0232 is settled.</aside>
-          <aside data-tone="warn"><strong>Three invoices overdue.</strong> Send reminders.</aside>
-          <aside data-tone="err"><strong>Sync failed.</strong> Check your connection.</aside>
-          <footer>One attribute retints the whole callout.</footer>
-        </div>
-        <div class="card">
-          <header>Progress</header>
-          <p class="row"><button aria-busy="true">Saving</button>
-            <button data-tooltip="One attribute, no JavaScript">Tooltip</button></p>
-          <label for="s-up">Uploading</label>
-          <progress id="s-up" value="0.6"></progress>
-          <p data-skeleton>This paragraph is a skeleton placeholder.</p>
-          <footer>Spinners, tooltips and skeletons, no library.</footer>
-        </div>
+      <div data-card>
+        <header>Progress</header>
+        <p data-row><button type="button" aria-busy="true">Saving</button>
+          <button type="button" data-tooltip="One attribute, no JavaScript">Tooltip</button></p>
+        <label for="s-up">Uploading</label>
+        <progress id="s-up" value="0.6"></progress>
+        <p data-skeleton>This paragraph is a skeleton placeholder.</p>
+        <footer>Spinners, tooltips and skeletons, no library.</footer>
       </div>
     </div>
   </div>
 </section>
 
-  <section class="band" id="nojs">
-    <div class="wrap">
-      <div class="head">
-        <p class="section-kicker">02 — Native behaviour</p>
-        <h2>No runtime. Real behaviour.</h2>
-        <p>fertig uses the browser features you already ship —
-          <code>popover</code>, <code>command</code>, anchor positioning — so
-          menus, dialogs, drawers, and disclosures work without a JavaScript
-          controller. The table records an audit with scripting disabled.</p>
-      </div>
-      <div class="panel">
-      <table class="spec">
-        <tbody>
-          <tr><th>Popover menu</th><td>works <span>— anchored to its button</span></td></tr>
-          <tr><th>Dialog</th><td>works <span>— opens and closes through <code>command</code></span></td></tr>
-          <tr><th>Drawer</th><td>works <span>— the same dialog, docked to an edge</span></td></tr>
-          <tr><th>Toast</th><td>works <span>— a non-modal popover in the corner</span></td></tr>
-          <tr><th>Tooltip</th><td>works <span>— one attribute, pure CSS</span></td></tr>
-          <tr><th>Disclosure</th><td>works <span>— native <code>&lt;details&gt;</code>, animated to auto height</span></td></tr>
-          <tr><th>Tabs</th><td>styled only <span>— honest selection and keyboard behavior need a controller</span></td></tr>
-        </tbody>
-      </table>
-      </div>
-      <p class="spaced"><small class="muted">Tabs are the deliberate exception:
-        CSS cannot update <code>aria-selected</code>, manage roving focus or
-        implement arrow-key navigation. The short controller is in
-        <a href="docs.html#tabs">the docs</a>.</small></p>
-    </div>
+  <section id="nojs">
+    <p class="sage-sc">02 — Native behaviour</p>
+    <h2>No runtime. Real behaviour.</h2>
+    <p>fertig uses the browser features you already ship —
+      <code>popover</code>, <code>command</code>, anchor positioning — so
+      menus, dialogs, drawers, and disclosures work without a JavaScript
+      controller. The table records an audit with scripting disabled.</p>
+    <table>
+      <tbody>
+        <tr><th>Popover menu</th><td>works <span>— anchored to its button</span></td></tr>
+        <tr><th>Dialog</th><td>works <span>— opens and closes through <code>command</code></span></td></tr>
+        <tr><th>Drawer</th><td>works <span>— the same dialog, docked to an edge</span></td></tr>
+        <tr><th>Toast</th><td>works <span>— a non-modal popover in the corner</span></td></tr>
+        <tr><th>Tooltip</th><td>works <span>— one attribute, pure CSS</span></td></tr>
+        <tr><th>Disclosure</th><td>works <span>— native <code>&lt;details&gt;</code>, animated to auto height</span></td></tr>
+        <tr><th>Tabs</th><td>styled only <span>— honest selection and keyboard behavior need a controller</span></td></tr>
+      </tbody>
+    </table>
+    <p><small>Tabs are the deliberate exception:
+      CSS cannot update <code>aria-selected</code>, manage roving focus or
+      implement arrow-key navigation. The short controller is in
+      <a href="docs.html#tabs">the docs</a>.</small></p>
   </section>
 
-  <section class="band band-quiet" id="why">
-    <div class="wrap">
-      <div class="head">
-        <p class="section-kicker">03 — Design principles</p>
-        <h2>Small enough to forget. Finished enough to ship.</h2>
-        <p>Most are either too plain to ship or too heavy to justify. fertig
-          sits between them: opinionated enough to look finished, small enough
-          that you never think about it again.</p>
+  <section id="why">
+    <p class="sage-sc">03 — Design principles</p>
+    <h2>Small enough to forget. Finished enough to ship.</h2>
+    <p>Most are either too plain to ship or too heavy to justify. fertig
+      sits between them: opinionated enough to look finished, small enough
+      that you never think about it again.</p>
+    <div data-grid>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#languages"></use></svg>Bidirectional</h3>
+        <p>Written in logical properties throughout, so <code>dir="rtl"</code>
+          mirrors the whole sheet — Persian and Arabic get the same layout,
+          not a patched one. Verified by rendering a Persian page in both
+          directions.</p>
       </div>
-      <div class="rows">
-        <div>
-          <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#languages"></use></svg>Bidirectional</h3>
-          <p>Written in logical properties throughout, so <code>dir="rtl"</code>
-            mirrors the whole sheet — Persian and Arabic get the same layout,
-            not a patched one. Verified by rendering a Persian page in both
-            directions.</p>
-        </div>
-        <div>
-          <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Classless</h3>
-          <p>Semantic tags are styled directly. Seven optional classes and a
-            compact set of layout utilities exist if you want them — you can
-            ignore every one and the page still looks finished.</p>
-        </div>
-        <div>
-          <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#zap"></use></svg>Modern only</h3>
-          <p>OKLCH, <code>light-dark()</code>, cascade layers, anchor
-            positioning, container queries, <code>@property</code>. No vendor
-            prefixes except the three no engine has replaced.</p>
-        </div>
-        <div>
-          <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#accessibility"></use></svg>Accessible</h3>
-          <p>Every colour pair the sheet uses clears WCAG AA in both themes,
-            at rest and on hover — measured, not assumed. The tightest pairing
-            is text on the amber fill in light mode at 5.41:1.</p>
-        </div>
-        <div>
-          <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#layers"></use></svg>Overridable</h3>
-          <p>The sheet is wrapped in <code>@layer fertig</code>, so your own
-            unlayered CSS wins at any specificity. There is no
-            <code>!important</code> anywhere in it.</p>
-        </div>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Classless</h3>
+        <p>Semantic tags are styled directly. Optional <code>.sage-*</code>
+          classes and a compact set of layout utilities exist if you want
+          them — you can ignore every one and the page still looks finished.</p>
+      </div>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#zap"></use></svg>Modern only</h3>
+        <p><code>light-dark()</code>, <code>color-mix()</code>, cascade
+          layers, anchor positioning, <code>:has()</code>. No vendor
+          prefixes except the three no engine has replaced.</p>
+      </div>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#accessibility"></use></svg>Accessible</h3>
+        <p>Every semantic colour pair the sheet uses clears WCAG AA in both
+          schemes, at rest and on hover — measured against the token values,
+          not assumed. The tightest pairing is muted text on the page ground
+          in light mode at 4.57:1.</p>
+      </div>
+      <div>
+        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#layers"></use></svg>Overridable</h3>
+        <p>The sheet is wrapped in <code>@layer fertig</code>, so your own
+          unlayered CSS wins at any specificity. There is no
+          <code>!important</code> anywhere in it.</p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="components">
-    <div class="wrap">
-      <div class="head">
-        <p class="section-kicker">04 — Component layer</p>
-        <h2>Modern primitives. Still just HTML.</h2>
-        <p>Compound fields, selectable lists, surfaces, items, and avatars use
-          native elements and ARIA as their API. The result feels like a UI kit
-          without adding a component runtime.</p>
+  <section id="components">
+    <p class="sage-sc">04 — Component layer</p>
+    <h2>Modern primitives. Still just HTML.</h2>
+    <p>Compound fields, selectable lists, surfaces, items, and avatars use
+      native elements and ARIA as their API. The result feels like a UI kit
+      without adding a component runtime.</p>
+    <div data-grid>
+      <div data-card>
+        <header>Compound fields</header>
+        <div data-field>
+          <label for="home-workspace">Workspace URL</label>
+          <div data-input-group>
+            <span>https://</span>
+            <input id="home-workspace" placeholder="acme" aria-describedby="home-workspace-help">
+            <span>.com</span>
+          </div>
+          <small id="home-workspace-help">One focus surface, no wrapper library.</small>
+        </div>
+        <div data-field>
+          <label for="home-code">Verification code</label>
+          <input id="home-code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
+        </div>
+        <footer><code>data-input-group</code> · <code>data-otp</code></footer>
       </div>
-      <div class="cols-3 component-trio">
-        <article class="card">
-          <header>Compound fields</header>
-          <div data-field>
-            <label for="home-workspace">Workspace URL</label>
-            <div data-input-group>
-              <span>https://</span>
-              <input id="home-workspace" placeholder="acme" aria-describedby="home-workspace-help">
-              <span>.com</span>
-            </div>
-            <small id="home-workspace-help">One focus surface, no wrapper library.</small>
-          </div>
-          <div data-field>
-            <label for="home-code">Verification code</label>
-            <input id="home-code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-          </div>
-          <footer><code>data-input-group</code> · <code>data-otp</code></footer>
-        </article>
 
-        <article class="card">
-          <header>Items &amp; surfaces</header>
-          <div data-surface="flat" class="home-item-list">
-            <div data-item>
-              <span data-avatar="sm">AM</span>
-              <div><strong>Ada Morris</strong><small class="muted">Product design</small></div>
-              <span class="badge" data-tone="ok">online</span>
-            </div>
-            <div data-item>
-              <span data-avatar="sm">LK</span>
-              <div><strong>Lin Kim</strong><small class="muted">Engineering</small></div>
-              <button data-icon aria-label="More actions">•••</button>
-            </div>
+      <div data-card>
+        <header>Items &amp; surfaces</header>
+        <div data-surface="flat">
+          <div data-item>
+            <span data-avatar="sm">AM</span>
+            <div><strong>Ada Morris</strong><small>Product design</small></div>
+            <span data-badge data-tone="ok">online</span>
           </div>
-          <footer><code>data-surface</code> · <code>data-item</code></footer>
-        </article>
-
-        <article class="card">
-          <header>Selectable lists</header>
-          <ul role="listbox" tabindex="0" aria-label="Assign owner" aria-activedescendant="home-option-ada">
-            <li id="home-option-ada" role="option" aria-selected="true"><span data-avatar="sm">AM</span>Ada Morris</li>
-            <li id="home-option-lin" role="option" aria-selected="false"><span data-avatar="sm">LK</span>Lin Kim</li>
-            <li id="home-option-sam" role="option" aria-selected="false"><span data-avatar="sm">SR</span>Sam Rivera</li>
-          </ul>
-          <footer><code>role="listbox"</code> · <code>aria-selected</code></footer>
-        </article>
+          <div data-item>
+            <span data-avatar="sm">LK</span>
+            <div><strong>Lin Kim</strong><small>Engineering</small></div>
+            <button type="button" data-icon aria-label="More actions">•••</button>
+          </div>
+        </div>
+        <footer><code>data-surface</code> · <code>data-item</code></footer>
       </div>
-      <p class="spaced"><a href="components.html">Explore the full component catalogue →</a></p>
+
+      <div data-card>
+        <header>Selectable lists</header>
+        <ul role="listbox" tabindex="0" aria-label="Assign owner" aria-activedescendant="home-option-ada">
+          <li id="home-option-ada" role="option" aria-selected="true"><span data-avatar="sm">AM</span>Ada Morris</li>
+          <li id="home-option-lin" role="option" aria-selected="false"><span data-avatar="sm">LK</span>Lin Kim</li>
+          <li id="home-option-sam" role="option" aria-selected="false"><span data-avatar="sm">SR</span>Sam Rivera</li>
+        </ul>
+        <footer><code>role="listbox"</code> · <code>aria-selected</code></footer>
+      </div>
     </div>
+    <p><a href="components.html">Explore the full component catalogue →</a></p>
   </section>
 
-  <section class="band band-quiet" id="customize">
-    <div class="wrap">
-      <div class="head">
-        <p class="section-kicker">05 — Your system</p>
-        <h2>Tune the system, not every component.</h2>
-        <p>Move a few tokens and the live panel follows. Accent contrast is
-          measured as you go, so the result stays usable in both themes.</p>
-      </div>
+  <section id="customize">
+    <p class="sage-sc">05 — Your system</p>
+    <h2>Tune the system, not every component.</h2>
+    <p>Move a few tokens and the live panel follows. Contrast is
+      measured as you go, so the result stays usable in both schemes.</p>
 
-      <div class="cols-2">
-        <form id="tune" aria-label="Theme controls">
-          <p class="eyebrow">Accent · oklch</p>
-          <label for="t-l">Lightness <output for="t-l" id="o-l">48%</output></label>
-          <input id="t-l" type="range" min="20" max="90" step="1" value="47">
+    <div data-grid>
+      <form id="tune" aria-label="Token controls">
+        <p class="sage-sc">Accent</p>
+        <label for="t-accent">Solid accent <output for="t-accent" id="o-accent">#5b6a3e</output></label>
+        <input id="t-accent" type="color" value="#5b6a3e">
 
-          <label for="t-c">Chroma <output for="t-c" id="o-c">0.095</output></label>
-          <input id="t-c" type="range" min="0" max="0.3" step="0.005" value="0.15">
+        <p class="sage-sc">Shape</p>
+        <label for="t-r">Control radius <output for="t-r" id="o-r">8px</output></label>
+        <input id="t-r" type="range" min="0" max="16" step="1" value="8">
 
-          <label for="t-h">Hue <output for="t-h" id="o-h">250</output></label>
-          <input id="t-h" type="range" min="0" max="360" step="1" value="255">
+        <p data-row>
+          <button type="button" id="t-reset" data-variant="ghost">Reset</button>
+          <button type="button" id="t-copy" class="sage-btn sage-btn--primary">Copy the CSS</button>
+        </p>
+      </form>
 
-          <p class="eyebrow spaced">Shape and measure</p>
-          <label for="t-r">Control radius <output for="t-r" id="o-r">10px</output></label>
-          <input id="t-r" type="range" min="0" max="16" step="1" value="10">
-
-          <label for="t-w">Page width <output for="t-w" id="o-w">72rem</output></label>
-          <input id="t-w" type="range" min="28" max="80" step="1" value="72">
-
-          <label for="t-f">Text font</label>
-          <select id="t-f">
-            <option value="">System stack (default)</option>
-            <option value="&quot;Inter&quot;, sans-serif">Inter</option>
-            <option value="Georgia, serif">Georgia</option>
-            <option value="&quot;IBM Plex Mono&quot;, monospace">IBM Plex Mono</option>
-          </select>
-
-          <p class="row spaced">
-            <button type="button" id="t-reset" data-variant="ghost">Reset</button>
-            <button type="button" id="t-copy" class="primary">Copy the CSS</button>
+      <div class="sage-token-preview" id="t-preview">
+        <div class="sage-token-preview__controls">
+          <hgroup>
+            <h3>Invoices</h3>
+            <p>Three overdue, two awaiting approval.</p>
+          </hgroup>
+          <p data-row>
+            <button type="button" data-variant="primary">New invoice</button>
+            <button type="button" data-variant="outline">Import</button>
+            <span data-badge data-tone="ok">paid</span>
           </p>
-        </form>
-
-        <div>
-          <div class="mock" id="t-preview">
-            <div class="mock-bar">Preview</div>
-            <div class="mock-body">
-              <hgroup>
-                <h3>Invoices</h3>
-                <p>Three overdue, two awaiting approval.</p>
-              </hgroup>
-              <p class="row">
-                <button class="primary">New invoice</button>
-                <button>Import</button>
-                <span class="badge" data-tone="ok">paid</span>
-              </p>
-              <p><label><input type="checkbox" role="switch" checked> Send reminders</label></p>
-              <label for="t-demo">Client</label>
-              <input id="t-demo" type="text" value="Acme Corp">
-              <p><a href="#customize">A link, in the accent</a></p>
-              <progress value="0.4"></progress>
-            </div>
-          </div>
-
-          <p id="t-contrast" class="spaced" role="status" aria-live="polite"></p>
+          <p><label><input type="checkbox" role="switch" checked> Send reminders</label></p>
+          <label for="t-demo">Client</label>
+          <input id="t-demo" type="text" value="Acme Corp">
+          <p><a href="#customize">A link, in the accent</a></p>
+          <progress value="0.4"></progress>
+        </div>
+        <div class="sage-token-preview__output">
           <pre><code id="t-css" class="language-css"></code></pre>
         </div>
+        <p class="sage-token-preview__verdict" id="t-contrast" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
-  <section class="band" id="questions">
-    <div class="wrap rail">
-      <p class="tag">06 — Questions</p>
-      <div>
-        <details>
-          <summary>Does it really need no classes?</summary>
-          <p>None. Every element in the semantic set is styled by its tag. The
-            seven classes and the layout utilities are there for the cases
-            where HTML has no element for what you mean — a row of buttons, a
-            card — and you can build a whole site without touching them.</p>
-        </details>
-        <details>
-          <summary>How do I override something?</summary>
-          <p>Write ordinary CSS. The sheet lives in <code>@layer fertig</code>,
-            so any unlayered rule of yours wins regardless of specificity. Most
-            customisation is a token: set <code>--fertig-ac</code> for the accent,
-            <code>--fertig-w</code> for the toolbar column, <code>--fertig-f</code> for the type.</p>
-        </details>
-        <details>
-          <summary>What about older browsers?</summary>
-          <p>They get plain but readable HTML. The sheet runs in any browser
-            released since August 2024 — Chrome 123, Safari 17.5, Firefox 129 —
-            and the only thing it carries for the ones before them is a flat
-            sRGB palette, so a missing <code>light-dark()</code> cannot leave a
-            page unreadable. No polyfills, no fallback build. That policy is the
-            reason it is 9.5 KB rather than 20.</p>
-        </details>
-        <details>
-          <summary>Can I change the colours?</summary>
-          <p>Yes. The palette is seven OKLCH ramps of five steps, and the
-            semantic tokens are built from them with <code>light-dark()</code>.
-            Override <code>--fertig-ac</code> alone and the buttons, focus rings,
-            links, selection and caret all follow.</p>
-        </details>
-      </div>
+  <section id="questions">
+    <p class="sage-sc">06 — Questions</p>
+    <div>
+      <details>
+        <summary>Does it really need no classes?</summary>
+        <p>None. Every element in the semantic set is styled by its tag. The
+          optional <code>.sage-*</code> classes and the layout utilities are
+          there for the cases where HTML has no element for what you mean — a
+          row of buttons, a card — and you can build a whole site without
+          touching them.</p>
+      </details>
+      <details>
+        <summary>How do I override something?</summary>
+        <p>Write ordinary CSS. The sheet lives in <code>@layer fertig</code>,
+          so any unlayered rule of yours wins regardless of specificity. Most
+          customisation is a token: set <code>--sage-accent-solid</code> for
+          the accent, <code>--sage-content-width</code> for the content
+          column, <code>--sage-font-sans</code> for the type.</p>
+      </details>
+      <details>
+        <summary>What about older browsers?</summary>
+        <p>They get plain but readable HTML. The sheet runs in any browser
+          released since August 2024 — Chrome 123, Safari 17.5, Firefox 129 —
+          and the only thing it carries for the ones before them is a flat
+          sRGB palette, so a missing <code>light-dark()</code> cannot leave a
+          page unreadable. No polyfills, no fallback build. That policy is the
+          reason it is 8.4 KB rather than 20.</p>
+      </details>
+      <details>
+        <summary>Can I change the colours?</summary>
+        <p>Yes. Every colour is a Sage token built with
+          <code>light-dark()</code>, so one override follows the active
+          scheme. Set <code>--sage-accent-solid</code> alone and the links,
+          focus rings, caret, checkboxes and progress all follow; set
+          <code>--sage-accent</code> and <code>--sage-accent-ink</code> with
+          it to retint the selection and soft buttons too.</p>
+      </details>
     </div>
   </section>
 
-  <section class="band" id="install">
-    <div class="wrap rail">
-      <p class="tag">07 — Install</p>
-      <div>
-        <h2>One stylesheet. Start shipping.</h2>
-        <div class="cols-2 spaced">
-          <div>
-            <p class="eyebrow">Package</p>
-            <pre><code class="language-bash">npm install fertig</code></pre>
-          </div>
-          <div>
-            <p class="eyebrow">CDN</p>
-            <pre><code class="language-html">&lt;link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css"&gt;</code></pre>
-          </div>
+  <section id="install">
+    <p class="sage-sc">07 — Install</p>
+    <div>
+      <h2>One stylesheet. Start shipping.</h2>
+      <div data-grid>
+        <div>
+          <p class="sage-sc">Package</p>
+          <pre><code class="language-bash">npm install fertig</code></pre>
         </div>
-        <p class="spaced"><a class="primary" href="docs.html">Read the documentation<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a></p>
+        <div>
+          <p class="sage-sc">CDN</p>
+          <pre><code class="language-html">&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css"&gt;</code></pre>
+        </div>
       </div>
+      <p><a class="sage-btn sage-btn--primary" href="docs.html">Read the documentation<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a></p>
     </div>
   </section>
 </main>

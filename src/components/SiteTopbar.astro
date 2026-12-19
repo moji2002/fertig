@@ -1,0 +1,36 @@
+---
+const themes = [
+  ["sage-light", "Sage light"],
+  ["sage-dark", "Sage dark"],
+] as const;
+---
+
+<header class="sage-topbar">
+  <div class="sage-topbar__context">
+    <span class="sage-sc">PLAIN CSS / SAGE</span>
+  </div>
+  <div class="sage-theme-control">
+    <button
+      type="button"
+      class="sage-btn sage-btn--outline sage-theme-toggle"
+      data-theme-toggle
+      popovertarget="theme-menu"
+      aria-haspopup="menu"
+      aria-expanded="false"
+      aria-label="Choose a colour theme"
+    >
+      <svg class="icon" aria-hidden="true"><use href="icons.svg#palette"></use></svg>
+      <span>Theme</span>
+      <i class="sage-theme-swatch" aria-hidden="true"></i>
+    </button>
+    <div id="theme-menu" class="sage-theme-menu" popover="auto" role="menu" aria-label="Colour themes">
+      {themes.map(([value, label]) => (
+        <button type="button" class="sage-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={value}>
+          <i class={`sage-theme-swatch sage-theme-swatch--${value}`} aria-hidden="true"></i>
+          <span>{label}</span>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
+        </button>
+      ))}
+    </div>
+  </div>
+</header>

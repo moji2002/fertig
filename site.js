@@ -3,19 +3,18 @@
    Everything here is delegated from the document, so the markup stays free of
    event attributes and the pages work with a strict Content-Security-Policy. */
 
-/* The name on <html data-theme>. "dark" and "light" are the base pair built
-   into fertig.css; any other value is one of the named themes from
-   fertig-themes.css. The chrome follows what the sheet actually does, so the
-   swatch in the toolbar and every preview inherit it without restating it. */
-const BASE_THEMES = ["dark", "light"];
+/* The only public schemes are the two explicit Sage color schemes. */
+const BASE_THEMES = ["sage-light", "sage-dark"];
 const THEME_LABELS = {
-  dark: "Base dark", light: "Base light", forest: "Forest", aqua: "Aqua",
-  retro: "Retro", coffee: "Coffee", night: "Night", cyberpunk: "Cyberpunk",
-  synthwave: "Synthwave", blossom: "Blossom",
+  "sage-light": "Sage light",
+  "sage-dark": "Sage dark",
 };
-const currentTheme = () => document.documentElement.dataset.theme || "dark";
-const isNamedTheme = () => !BASE_THEMES.includes(currentTheme());
-const isDarkTheme = () => currentTheme() === "dark";
+const STORAGE_KEY = "sage-theme";
+const currentTheme = () => {
+  const theme = document.documentElement.dataset.theme;
+  return BASE_THEMES.includes(theme) ? theme : "sage-dark";
+};
+const isDarkTheme = () => currentTheme() === "sage-dark";
 const themeButton = document.querySelector("[data-theme-toggle]");
 
 const syncThemeMenu = () => {
@@ -24,7 +23,7 @@ const syncThemeMenu = () => {
     button.setAttribute("aria-checked", String(button.dataset.themePick === theme));
   });
   const themeColor = document.getElementById("theme-color");
-  if (themeColor) themeColor.content = theme === "light" ? "#fafbfc" : "#23262b";
+  if (themeColor) themeColor.content = theme === "sage-light" ? "#f4f4f3" : "#1a1c19";
   if (themeButton) {
     const label = THEME_LABELS[theme];
     themeButton.setAttribute("aria-label", label
@@ -43,10 +42,11 @@ addEventListener("click", e => {
   if (!pick) return;
   const root = document.documentElement;
   const next = pick.dataset.themePick;
+  if (!BASE_THEMES.includes(next)) return;
   if (next !== root.dataset.theme) {
     root.dataset.themeSwitching = "";
     root.dataset.theme = next;
-    try { localStorage.setItem("fertig-theme", next); } catch {}
+    try { localStorage.setItem(STORAGE_KEY, next); } catch {}
     requestAnimationFrame(() => requestAnimationFrame(() => {
       delete root.dataset.themeSwitching;
     }));
@@ -85,7 +85,7 @@ const highlightCode = (code, source = code.textContent, language = codeLanguage(
 
 addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(
-    "pre > code:not([data-highlighted]), .comp-card-code > code:not([data-highlighted])",
+    "pre > code:not([data-highlighted]), .sage-component-card__code > code:not([data-highlighted])",
   ).forEach(code => highlightCode(code));
 });
 
@@ -93,16 +93,16 @@ addEventListener("DOMContentLoaded", () => {
    button lives in the card header while its source remains a plain code block,
    so the catalogue is still useful if Clipboard access is unavailable. */
 addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".comp-card-code").forEach(block => {
-    const card = block.closest(".comp-card");
-    const head = card?.querySelector(".comp-card-head");
+  document.querySelectorAll(".sage-component-card__code").forEach(block => {
+    const card = block.closest(".sage-component-card");
+    const head = card?.querySelector(".sage-component-card__head");
     const code = block.querySelector(":scope > code");
     if (!head || !code || head.querySelector("[data-copy-component]")) return;
 
     const name = head.querySelector("h3")?.textContent.trim() || "component";
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "comp-copy";
+    button.className = "sage-btn sage-btn--sm sage-component-copy";
     button.dataset.copyComponent = "";
     button.textContent = "Copy";
     button.setAttribute("aria-label", `Copy ${name} markup`);
@@ -170,7 +170,7 @@ addEventListener("DOMContentLoaded", () => {
   const render = () => {
     const theme = currentTheme();
     const sheets = [new URL(preview.dataset.stylesheet || "fertig.css", document.baseURI)];
-    if (isNamedTheme() && preview.dataset.themesheet) {
+    if (preview.dataset.themesheet) {
       sheets.push(new URL(preview.dataset.themesheet, document.baseURI));
     }
     const origins = [...new Set(sheets.map(sheet => sheet.origin))].join(" ");
@@ -206,7 +206,7 @@ addEventListener("DOMContentLoaded", () => {
   const idleStages = ["</hgroup>", "</section>", "</table>"]
     .map(stageThrough)
     .concat(initialMarkup);
-  const workbench = editor.closest(".hero-workbench");
+  const workbench = editor.closest(".sage-workbench");
   let idleTimer = 0;
   let idleObserver;
   let idleStopped = false;
@@ -352,137 +352,78 @@ addEventListener("DOMContentLoaded", () => {
   byId.forEach((_, el) => io.observe(el));
 });
 
-/* ---------------------------------------------------------------------------
-   The customiser on the homepage. It sets fertig's own tokens on a preview
-   element, so what you see is the real sheet reacting to a real override —
-   the same three lines you would paste into your own :root.
-
-   The contrast readout exists because an accent is the one token people
-   actually change, and it is the one that can quietly break the page for
-   somebody. Chrome hands back oklch() verbatim from getComputedStyle and does
-   not convert it, so the colour maths is done here rather than read off.
-   --------------------------------------------------------------------------- */
+/* The homepage token preview edits the same Sage tokens consumers use. */
 addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("tune");
   if (!form) return;
 
   const $ = id => document.getElementById(id);
   const preview = $("t-preview"), out = $("t-css"), verdict = $("t-contrast");
-
-  /* OKLCH -> OKLab -> linear sRGB -> gamma-encoded sRGB */
-  const srgb = (L, C, H) => {
-    const h = H * Math.PI / 180, a = C * Math.cos(h), b = C * Math.sin(h);
-    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-    const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
-    const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
-    return [
-      +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-      -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s,
-    ].map(v => {
-      v = Math.min(1, Math.max(0, v));
-      return 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
-    });
-  };
-  const lum = ([r, g, b]) => {
-    const f = c => (c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-  };
-  const ratio = (a, b) => {
-    const [hi, lo] = [lum(a), lum(b)].sort((m, n) => n - m);
-    return (hi + 0.05) / (lo + 0.05);
-  };
-
-  /* fertig ships a different accent per theme, so the controls have to start
-     from the one actually in force — otherwise the panel opens in dark mode
-     showing the light accent, which genuinely does fail on dark paper. */
-  const DEFAULTS = { light: { l: 47, c: 0.15, h: 255 },
-                     dark:  { l: 80, c: 0.095, h: 255 } };
+  const accent = $("t-accent"), radius = $("t-r");
   let touched = false;
 
+  const rgb = hex => {
+    const value = Number.parseInt(hex.slice(1), 16);
+    return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
+      .map(channel => channel / 255);
+  };
+  const luminance = color => {
+    const [r, g, b] = rgb(color).map(channel =>
+      channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a, b) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
   const seed = () => {
-    const d = DEFAULTS[isDarkTheme() ? "dark" : "light"];
-    $("t-l").value = d.l; $("t-c").value = d.c; $("t-h").value = d.h;
+    accent.value = isDarkTheme() ? "#8aa05a" : "#5b6a3e";
+    radius.value = 8;
   };
 
-  const read = () => ({
-    l: +$("t-l").value, c: +$("t-c").value, h: +$("t-h").value,
-    r: +$("t-r").value, w: +$("t-w").value, f: $("t-f").value,
-  });
-
   const apply = () => {
-    const v = read();
-    const ac = `oklch(${v.l}% ${v.c} ${v.h})`;
+    const accentValue = accent.value;
+    const radiusValue = Number(radius.value);
+    const dark = isDarkTheme();
+    const page = dark ? "#1a1c19" : "#f4f4f3";
+    const surface = dark ? "#232620" : "#ffffff";
 
-    /* the token names carry the fertig- prefix since 2.0.0; the short aliases
-       these once set are gone, and setting them changed nothing at all. */
-    preview.style.setProperty("--fertig-ac", ac);
-    /* --fertig-rs and --fertig-rw are calc()ed off --fertig-r where the sheet
-       declares them, on :root. This preview overrides the token halfway down
-       the tree, where that derivation has already resolved, so the cards would
-       keep the default radius while the fields moved. Set all three. */
-    preview.style.setProperty("--fertig-r", v.r + "px");
-    preview.style.setProperty("--fertig-rs", (v.r * 0.6) + "px");
-    preview.style.setProperty("--fertig-rw", (v.r * 1.6) + "px");
-    preview.style.setProperty("--fertig-rp", (v.r * 1000) + "px");
-    preview.style.setProperty("--fertig-w", v.w + "rem");
-    v.f ? preview.style.setProperty("--fertig-f", v.f)
-        : preview.style.removeProperty("--fertig-f");
+    preview.style.setProperty("--sage-accent-solid", accentValue);
+    preview.style.setProperty("--sage-r-sm", `${radiusValue}px`);
+    $("o-accent").textContent = accentValue;
+    $("o-r").textContent = `${radiusValue}px`;
 
-    $("o-l").textContent = v.l + "%";
-    $("o-c").textContent = v.c.toFixed(3);
-    $("o-h").textContent = v.h;
-    $("o-r").textContent = v.r + "px";
-    $("o-w").textContent = v.w + "rem";
+    const css = `:root {\n  --sage-accent-solid: ${accentValue};\n  --sage-r-sm: ${radiusValue}px;\n}`;
+    out.textContent = css;
+    highlightCode(out, css, "css");
 
-    const lines = [`  --fertig-ac: ${ac};`];
-    if (v.r !== 10) lines.push(`  --fertig-r: ${v.r}px;`);
-    if (v.w !== 72) lines.push(`  --fertig-w: ${v.w}rem;`);
-    if (v.f)        lines.push(`  --fertig-f: ${v.f};`);
-    out.textContent = `:root {\n${lines.join("\n")}\n}`;
-    highlightCode(out, out.textContent, "css");
-
-    /* the accent has two jobs: it is link text on the paper, and it is the
-       fill under button text. Both have to hold. */
-    const dark  = isDarkTheme();
-    const paper = dark ? srgb(0.21, 0.016, 260) : srgb(0.99, 0.004, 260);
-    /* Mirrors the relative-colour fallback in fertig.css: near-black or
-       near-white, never the absolute endpoints. */
-    const onAc  = dark ? srgb(0.06, 0, 0) : srgb(0.96, 0, 0);
-    const accent = srgb(v.l / 100, v.c, v.h);
-
-    const onPaper = ratio(accent, paper), onFill = ratio(onAc, accent);
-    const worst = Math.min(onPaper, onFill);
-    const ok = worst >= 4.5;
+    const linkRatio = contrast(accentValue, page);
+    const surfaceRatio = contrast(accentValue, surface);
+    const ok = Math.min(linkRatio, surfaceRatio) >= 4.5;
     verdict.innerHTML =
-      `<span class="badge" data-tone="${ok ? "ok" : "err"}">${ok ? "AA" : "fails AA"}</span> ` +
-      `<small class="muted">link on paper ${onPaper.toFixed(2)}:1 · ` +
-      `label on the fill ${onFill.toFixed(2)}:1</small>`;
+      `<span data-badge data-tone="${ok ? "ok" : "err"}">${ok ? "AA" : "fails AA"}</span> ` +
+      `<small class="sage-muted">link on page ${linkRatio.toFixed(2)}:1 · ` +
+      `accent on surface ${surfaceRatio.toFixed(2)}:1</small>`;
   };
 
   form.addEventListener("input", () => { touched = true; apply(); });
-
-  /* follow the toggle, but never overwrite an accent someone chose */
   addEventListener("themechange", () => { if (!touched) seed(); apply(); });
-
   $("t-reset").addEventListener("click", () => {
-    form.reset();
     touched = false;
+    form.reset();
     seed();
     apply();
   });
-
-  $("t-copy").addEventListener("click", async e => {
-    const btn = e.currentTarget;
+  $("t-copy").addEventListener("click", async event => {
+    const button = event.currentTarget;
     try {
       await navigator.clipboard.writeText(out.textContent);
-      btn.textContent = "Copied";
+      button.textContent = "Copied";
     } catch {
       getSelection().selectAllChildren(out);
-      btn.textContent = "Selected — copy";
+      button.textContent = "Selected — copy";
     }
-    setTimeout(() => (btn.textContent = "Copy the CSS"), 1400);
+    setTimeout(() => (button.textContent = "Copy the CSS"), 1400);
   });
 
   seed();
@@ -534,27 +475,6 @@ addEventListener("DOMContentLoaded", () => {
       });
     });
   });
-});
-
-/* The showcase under the hero: real components, restyled live.
-   The shared tab controller swaps which set is on stage; the colour dots set
-   data-accent on the stage, so you are looking at the actual sheet reacting to
-   the one token people change, not at a picture of it. */
-addEventListener("DOMContentLoaded", () => {
-  const stage = document.getElementById("stage");
-  if (!stage) return;
-
-  /* The dots carry data-accent themselves, so CSS paints each one with the
-     accent it represents — no colour is restated in JavaScript, and the swatch
-     cannot drift from what the sheet actually does. Clicking copies that
-     attribute onto the stage, which is exactly what you would write by hand. */
-  const dots = [...document.querySelectorAll("#accent-dots button")];
-  dots.forEach(d => d.addEventListener("click", () => {
-    dots.forEach(o => o.setAttribute("aria-pressed", String(o === d)));
-    stage.dataset.accent = d.dataset.accent;
-  }));
-  stage.dataset.accent = dots[0].dataset.accent;
-
 });
 
 /* The playground: two editors and a live preview in its own iframe. The layer
@@ -616,7 +536,7 @@ addEventListener("DOMContentLoaded", () => {
     const origins = [...new Set(sheets.map(sheet => sheet.origin))].join(" ");
     const policy = `default-src 'none'; style-src 'unsafe-inline' ${origins}; form-action 'none'; base-uri 'none'`;
     preview.srcdoc = `<!doctype html>
-<html data-theme="${themeSelect?.value || "dark"}">
+<html data-theme="${themeSelect?.value || "sage-dark"}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -647,7 +567,7 @@ addEventListener("DOMContentLoaded", () => {
     cssEditor.value = initialCss;
     if (classesToggle) classesToggle.checked = false;
     if (themesToggle) themesToggle.checked = false;
-    if (themeSelect) themeSelect.value = "dark";
+    if (themeSelect) themeSelect.value = "sage-dark";
     update();
   });
 

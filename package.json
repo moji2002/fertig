@@ -1,6 +1,6 @@
 {
   "name": "fertig",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "description": "A classless CSS stylesheet with no legacy: link one file, write ordinary HTML, done. No build step, no dependencies.",
   "keywords": [
     "fertig",

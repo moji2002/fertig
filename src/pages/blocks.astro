@@ -2,8 +2,8 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import TabDemo from "../components/TabDemo.astro";
 
-const title = "fertig blocks — copy-paste HTML blocks with no classes";
-const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing, forms, tables, empty states, and more.";
+const title = "fertig blocks — copy-paste Sage HTML blocks";
+const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pricing, forms, tables, empty states, and more.";
 ---
 <SiteLayout
   title={title}
@@ -11,10 +11,10 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
   canonical="blocks.html"
   active="blocks"
   pageTitle="Blocks"
-  pageIntro="Ready-to-use markup for the things every product needs. Every preview is generated from plain HTML and the code cannot drift from what you see."
+  pageIntro="Ready-to-use semantic HTML and Sage markup. Every preview is generated from the same DOM and the code cannot drift from what you see."
 >
-<main id="main-content" class="band" style="border-top:0">
-  <div class="wrap blocks-layout">
+<main id="main-content" class="sage-page">
+  <div class="sage-blocks-layout">
 
     <nav class="sidebar" aria-label="Block categories">
       <details open>
@@ -34,15 +34,15 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
       </details>
     </nav>
 
-    <div class="doc-body">
+    <div class="sage-blocks-content doc-body">
 
   <section class="block-group">
   <h2 id="layout">Layout</h2>
   <p>The containers a page is made of, and the controls that sit at the top of one.</p>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">01</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">01</p>
         <div>
           <h3>Page shell</h3>
           <p>The four containers. Everything else sits inside them.</p>
@@ -54,32 +54,32 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
           <h3>Invoices</h3>
           <p>Three overdue, two awaiting approval.</p>
         </hgroup>
-        <p class="row">
-          <button class="primary">New invoice</button>
-          <button>Import</button>
+        <p class="sage-row">
+          <button class="sage-btn sage-btn--primary">New invoice</button>
+          <button class="sage-btn sage-btn--secondary">Import</button>
         </p>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">02</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">02</p>
         <div>
           <h3>Filter toolbar</h3>
-          <p>Controls inside <code>.row</code> lay out horizontally.</p>
+          <p>Controls inside <code>.sage-row</code> lay out horizontally.</p>
         </div>
       </div>
       <div class="block-preview">
         <search>
-          <div class="row">
-            <span role="group">
-              <button aria-pressed="true">All</button>
-              <button aria-pressed="false">Open</button>
-              <button aria-pressed="false">Paid</button>
+          <div class="sage-row">
+            <span role="group" aria-label="Invoice status">
+              <button class="sage-btn sage-btn--sm" aria-pressed="true">All</button>
+              <button class="sage-btn sage-btn--sm" aria-pressed="false">Open</button>
+              <button class="sage-btn sage-btn--sm" aria-pressed="false">Paid</button>
             </span>
             <input type="search" placeholder="Search…" aria-label="Search" autocomplete="off">
-            <button type="submit">Filter</button>
+            <button type="submit" class="sage-btn sage-btn--primary">Filter</button>
           </div>
         </search>
       </div>
@@ -92,38 +92,38 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
   <p>Numbers, tables, and the empty states a table falls into with nothing to show.</p>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">03</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">03</p>
         <div>
           <h3>Stat row</h3>
           <p>Cards with a header and footer. Footers align across the row.</p>
         </div>
       </div>
       <div class="block-preview">
-        <div class="grid">
-          <div class="card"><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
-          <div class="card" data-tone="err"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></div>
+        <div class="sage-grid">
+          <div class="sage-card"><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
+          <div class="sage-card sage-card--flat"><header>Overdue <span class="sage-pill sage-pill--neg">err</span></header><h3>$9,400</h3><footer>3 invoices</footer></div>
         </div>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">04</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">04</p>
         <div>
           <h3>Table with statuses</h3>
           <p>Right-align numbers with <code>align</code>; totals go in <code>tfoot</code>.</p>
         </div>
       </div>
       <div class="block-preview">
-        <table>
+        <table class="sage-table">
           <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td><a href="#">INV-0231</a></td><td>Acme</td><td align="right">$4,200.00</td>
-                <td><span class="badge" data-tone="err">overdue</span></td></tr>
+                <td><span class="sage-pill sage-pill--neg">overdue</span></td></tr>
             <tr><td><a href="#">INV-0232</a></td><td>Globex</td><td align="right">$12,850.00</td>
-                <td><span class="badge" data-tone="ok">paid</span></td></tr>
+                <td><span class="sage-pill sage-pill--pos">paid</span></td></tr>
           </tbody>
           <tfoot><tr><td colspan="2">Total</td><td align="right">$17,050.00</td><td></td></tr></tfoot>
         </table>
@@ -132,18 +132,18 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">05</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">05</p>
         <div>
           <h3>Pagination</h3>
           <p>Buttons and a progress bar, inline in a row.</p>
         </div>
       </div>
       <div class="block-preview">
-        <p class="row">
-          <button data-size="sm">← Previous</button>
-          <span class="muted">Page 1 of 3</span>
-          <button data-size="sm">Next →</button>
+        <p class="sage-row">
+          <button class="sage-btn sage-btn--sm">← Previous</button>
+          <span class="sage-muted">Page 1 of 3</span>
+          <button class="sage-btn sage-btn--sm">Next →</button>
           <progress value="0.33" aria-label="Page 1 of 3"></progress>
         </p>
       </div>
@@ -151,20 +151,20 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">06</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">06</p>
         <div>
           <h3>Empty state</h3>
           <p>A focused endpoint with the action that resolves it.</p>
         </div>
       </div>
       <div class="block-preview">
-        <section data-empty>
+        <section class="sage-empty">
           <h3>No invoices yet</h3>
-          <p class="muted">Create one, or import from a CSV to get started.</p>
-          <p class="row justify-center">
-            <button class="primary">New invoice</button>
-            <button data-variant="ghost">Import</button>
+          <p class="sage-muted">Create one, or import from a CSV to get started.</p>
+          <p class="sage-row sage-justify-center">
+            <button class="sage-btn sage-btn--primary">New invoice</button>
+            <button class="sage-btn sage-btn--ghost">Import</button>
           </p>
         </section>
       </div>
@@ -177,23 +177,23 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
   <p>Inputs with their labels, their required marks and their assistive-tech wiring intact.</p>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">07</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">07</p>
         <div>
           <h3>Sign in</h3>
           <p>Required fields mark themselves.</p>
         </div>
       </div>
       <div class="block-preview">
-        <form>
+        <form class="sage-field">
           <fieldset>
             <legend>Sign in</legend>
-            <label for="bem">Email</label>
+            <label class="sage-field__label" for="bem">Email</label>
             <input id="bem" type="email" required autocomplete="email" placeholder="you@example.com">
-            <label for="bpw">Password</label>
+            <label class="sage-field__label" for="bpw">Password</label>
             <input id="bpw" type="password" required autocomplete="current-password">
             <p><label><input type="checkbox"> Remember me</label></p>
-            <p class="row"><button type="submit" data-block>Sign in</button></p>
+            <p class="sage-row"><button type="submit" class="sage-btn sage-btn--primary sage-btn--block">Sign in</button></p>
           </fieldset>
         </form>
       </div>
@@ -201,8 +201,8 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">08</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">08</p>
         <div>
           <h3>Settings</h3>
           <p>Switches read as switches to assistive tech.</p>
@@ -213,7 +213,7 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
           <legend>Notifications</legend>
           <p><label><input type="checkbox" role="switch" checked> Email digests</label></p>
           <p><label><input type="checkbox" role="switch"> Push notifications</label></p>
-          <label for="bfreq">Frequency</label>
+          <label class="sage-field__label" for="bfreq">Frequency</label>
           <select id="bfreq"><option>Daily</option><option>Weekly</option></select>
         </fieldset>
       </div>
@@ -226,37 +226,37 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
   <p>Telling someone what happened, what is happening, and what is about to happen.</p>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">09</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">09</p>
         <div>
           <h3>Alerts</h3>
-          <p>One attribute retints the whole callout.</p>
+          <p>Sage banner modifiers retint each callout with a status token.</p>
         </div>
       </div>
       <div class="block-preview">
-        <aside data-tone="ok"><strong>Payment received.</strong> INV-0232 is settled.</aside>
-        <aside data-tone="warn"><strong>Three invoices overdue.</strong> Send reminders in bulk.</aside>
-        <aside data-tone="err"><strong>Sync failed.</strong> Check your bank connection.</aside>
+        <aside class="sage-banner sage-banner--pos"><strong>Payment received.</strong> INV-0232 is settled.</aside>
+        <aside class="sage-banner sage-banner--warn"><strong>Three invoices overdue.</strong> Send reminders in bulk.</aside>
+        <aside class="sage-banner sage-banner--neg"><strong>Sync failed.</strong> Check your bank connection.</aside>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">10</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">10</p>
         <div>
           <h3>Confirm dialog</h3>
           <p>Opens and closes with no JavaScript at all.</p>
         </div>
       </div>
       <div class="block-preview">
-        <button commandfor="bdlg" command="show-modal">Delete invoice</button>
-        <dialog id="bdlg" closedby="any" aria-labelledby="bdlg-title">
+        <button class="sage-btn sage-btn--destructive" commandfor="bdlg" command="show-modal">Delete invoice</button>
+        <dialog class="sage-dialog" id="bdlg" closedby="any" aria-labelledby="bdlg-title">
           <header><h3 id="bdlg-title">Delete INV-0231?</h3></header>
-          <p class="muted">This cannot be undone.</p>
+          <p class="sage-muted">This cannot be undone.</p>
           <footer>
-            <button commandfor="bdlg" command="close">Cancel</button>
-            <button class="primary" data-tone="err" commandfor="bdlg" command="close">Delete</button>
+            <button class="sage-btn sage-btn--outline" commandfor="bdlg" command="close">Cancel</button>
+            <button class="sage-btn sage-btn--destructive" commandfor="bdlg" command="close">Delete</button>
           </footer>
         </dialog>
       </div>
@@ -264,24 +264,24 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">11</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">11</p>
         <div>
           <h3>Loading and progress</h3>
           <p><code>aria-busy</code> spins; <code>progress</code> fills.</p>
         </div>
       </div>
       <div class="block-preview">
-        <p class="row"><button aria-busy="true">Saving</button><button disabled>Disabled</button></p>
-        <label for="bup">Uploading</label>
+        <p class="sage-row"><button class="sage-btn" aria-busy="true">Saving</button><button class="sage-btn" disabled>Disabled</button></p>
+        <label class="sage-field__label" for="bup">Uploading</label>
         <progress id="bup" value="0.6"></progress>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">12</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">12</p>
         <div>
           <h3>Activity timeline</h3>
           <p>An ordered list and <code>&lt;time&gt;</code>.</p>
@@ -303,8 +303,8 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
   <p>Moving between views, and the menus and shortcuts that get you there faster.</p>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">13</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">13</p>
         <div>
           <h3>Tabs</h3>
           <p>ARIA supplies the semantics; a small controller supplies selection and arrow keys.</p>
@@ -317,17 +317,17 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">14</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">14</p>
         <div>
           <h3>Account menu</h3>
           <p>A native popover, anchored to its button.</p>
         </div>
       </div>
       <div class="block-preview">
-        <button popovertarget="bmenu">Account ▾</button>
-        <div popover id="bmenu">
-          <menu>
+        <button class="sage-btn sage-btn--outline" popovertarget="bmenu">Account ▾</button>
+        <div class="sage-popover" popover id="bmenu">
+          <menu class="sage-menu">
             <li><button>Profile</button></li>
             <li><button>Billing</button></li>
             <li><hr></li>
@@ -339,8 +339,8 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">15</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">15</p>
         <div>
           <h3>Keyboard shortcuts</h3>
           <p>A description list and <code>&lt;kbd&gt;</code>.</p>
@@ -357,26 +357,26 @@ const description = "Ready-to-use HTML blocks built with fertig: heroes, pricing
     </article>
 
     <article class="block">
-      <div class="rail">
-        <p class="tag">16</p>
+      <div class="sage-block__rail sage-row">
+        <p class="sage-pill sage-block__tag">16</p>
         <div>
           <h3>Pricing</h3>
-          <p>Cards, one toned to mark the recommended plan.</p>
+          <p>Sage cards, with an accent surface marking the recommended plan.</p>
         </div>
       </div>
       <div class="block-preview">
-        <div class="grid">
-          <div class="card">
+        <div class="sage-grid">
+          <div class="sage-card">
             <header>Free</header>
             <h3>$0</h3>
             <ul><li>5 invoices</li><li>1 user</li></ul>
-            <footer><button data-block>Choose</button></footer>
+            <footer><button class="sage-btn sage-btn--secondary sage-btn--block">Choose</button></footer>
           </div>
-          <div class="card" data-tone="ok">
-            <header>Pro <span class="badge" data-tone="ok">popular</span></header>
+          <div class="sage-card sage-card--accent">
+            <header>Pro <span class="sage-pill sage-pill--pos">popular</span></header>
             <h3>$19</h3>
             <ul><li>Unlimited</li><li>5 users</li></ul>
-            <footer><button class="primary" data-block>Choose</button></footer>
+            <footer><button class="sage-btn sage-btn--primary sage-btn--block">Choose</button></footer>
           </div>
         </div>
       </div>
@@ -446,7 +446,8 @@ document.querySelectorAll('.block').forEach(block => {
   code.textContent = previewHTML(preview);
   const copy = document.createElement('button');
   copy.type = 'button';
-  copy.dataset.size = 'sm';
+  copy.className = 'sage-btn sage-btn--sm';
+  copy.dataset.copyBlock = '';
   copy.innerHTML = '<svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg>Copy';
   copy.addEventListener('click', async () => {
     try {

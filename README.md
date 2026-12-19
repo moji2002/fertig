@@ -3,11 +3,11 @@
 [![minified size](https://img.shields.io/bundlephobia/min/fertig?label=minified&cacheSeconds=86400)](https://bundlephobia.com/package/fertig)
 [![min+gzip size](https://img.shields.io/bundlephobia/minzip/fertig?label=min%2Bgzip&cacheSeconds=86400)](https://bundlephobia.com/package/fertig)
 
-A classless CSS framework for finished interfaces. Link one file and write
-semantic HTML; fertig styles the page, forms, tables, dialogs, popovers,
-navigation, feedback, and common layout patterns.
+A Sage-inspired plain-CSS interface system for semantic HTML. Link one file and
+write ordinary markup; fertig styles typography, forms, tables, dialogs,
+popovers, navigation, feedback, and common layout patterns.
 
-**42.2 KB raw · 9.5 KB gzipped · no build step · no dependencies · no JavaScript.**
+**36.7 KB raw · 8.4 KB gzipped · no build step · no dependencies · no JavaScript.**
 
 ## Use
 
@@ -22,55 +22,83 @@ npm install fertig
 Or use the CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig@5/fertig.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css">
 ```
 
-That is the complete setup. See the [documentation](https://moji2002.github.io/fertig/docs.html),
-[component catalogue](https://moji2002.github.io/fertig/components.html), and
-[copy-paste blocks](https://moji2002.github.io/fertig/blocks.html).
+The optional class and explicit-scheme layers are separate files:
 
-## What it includes
+```css
+@import "fertig-classes";
+@import "fertig-themes";
+```
 
-- Light and dark themes through `light-dark()`
-- Accessible forms, input groups, one-time codes, listboxes, surfaces, cards,
-  items, empty states, tabs, menus, dialogs, tooltips, and more
-- Native no-JavaScript behavior for popovers, dialogs, drawers, disclosures,
-  toasts, and tooltips
-- Logical properties for RTL layouts
-- OKLCH color ramps and WCAG AA semantic pairs
-- A cascade layer, so unlayered project CSS overrides fertig cleanly
+## Semantic markup
 
-Seven component classes are optional: `.row`, `.grid`, `.card`, `.badge`,
-`.muted`, `.center`, and `.wide`. Layout utilities are available when semantic
-HTML alone cannot express the layout.
+The base stylesheet works without classes. Use native elements and these hooks
+when a component needs additional behavior or anatomy:
 
-## Customize
+- `[data-card]` and `[data-surface]` for panels; use `flat` or `outline` for quieter surfaces.
+- `[data-badge]` for pill labels and `data-tone="ok|warn|err|info"` for status colors.
+- `[data-field]` and `[data-input-group]` for compound fields.
+- `[data-row]` and `[data-grid]` for layout when semantic HTML is not enough.
+- `[data-item]`, `[data-empty]`, `[data-avatar]`, and `[data-skeleton]` for common feedback patterns.
+- ARIA hooks for tabs, listboxes, segmented controls, menus, dialogs, and switches.
 
-Override tokens in your own CSS:
+```html
+<section data-card>
+  <header>Invoices</header>
+  <p>Three invoices need attention.</p>
+  <span data-badge data-tone="warn">pending</span>
+  <button type="submit">Review</button>
+</section>
+```
+
+## Optional Sage classes
+
+Load `fertig-classes.css` when class-based markup is more convenient. The layer
+includes `.sage-btn`, `.sage-icon-btn`, `.sage-pill`, `.sage-input`,
+`.sage-field`, `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`,
+`.sage-tabs`, `.sage-table`, and Sage-prefixed layout utilities.
+
+```html
+<button class="sage-btn sage-btn--primary">Save</button>
+<span class="sage-pill sage-pill--pos">Active</span>
+<div class="sage-card">Content</div>
+```
+
+## Themes and tokens
+
+The base follows the operating system color scheme. Load `fertig-themes.css`
+and set `data-theme="sage-light"` or `data-theme="sage-dark"` on `<html>` for an
+explicit choice. No legacy named themes or token aliases are included.
+
+Override Sage tokens in your own unlayered CSS:
 
 ```css
 :root {
-  --fertig-ac: oklch(52% 0.18 270);
-  --fertig-r: 10px;
-  --fertig-w: 72rem;
+  --sage-accent-solid: #5b6a3e;
+  --sage-r-sm: 8px;
+  --sage-content-width: 72rem;
 }
 ```
+
+The main tokens are `--sage-bg`, `--sage-surface`, `--sage-ink`, `--sage-muted`,
+`--sage-accent-solid`, `--sage-focus-ring`, `--sage-r-sm`, `--sage-r-md`,
+`--sage-r-lg`, and `--sage-r-pill`.
 
 ## Development
 
 ```sh
 npm install
-npm run hooks:install # enable automatic patch versioning for commits
-npm run build       # regenerate fertig.min.css
+npm run build       # regenerate all minified CSS files
 npm test            # library and site tests
-npm run site        # Astro production build
-npm run site:serve  # Astro development server
-npm run check       # complete release check
+npm run check:sizes # verify managed size claims
+npm run check:package
 ```
 
-The package publishes only `fertig.css`, `fertig.min.css`, this README, and the
-MIT license. The Astro site lives in `src/pages`, with its shared shell in
-`src/layouts` and `src/components`.
+The package publishes all six CSS outputs, this README, and the MIT license.
+The Astro documentation site uses the same Sage tokens, semantic hooks, and
+optional classes as the published package.
 
 ## License
 
