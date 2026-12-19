@@ -112,7 +112,7 @@ const schema = {
         Version {site.version} is out
       </a>
       <p class="sage-sc">FERTIG / PLAIN CSS</p>
-      <h1>Write HTML. It comes out finished.</h1>
+      <h1>Write HTML.<br />It comes out <span class="sage-hero__accent">finished.</span></h1>
       <p class="sage-lede">A clean Sage-inspired interface system for semantic HTML.
         Forms, data views, dialogs, and popovers arrive finished from one
         stylesheet — no runtime, no build step.</p>
@@ -128,8 +128,9 @@ const schema = {
 
     <div class="sage-workbench" aria-label="Plain HTML transformed into a finished interface">
       <div class="sage-workbench__chrome">
-        <span>invoice.html</span>
-        <span>Live preview</span>
+        <span class="sage-workbench__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="sage-workbench__filename">invoice.html</span>
+        <span class="sage-workbench__status"><i aria-hidden="true"></i>Live preview</span>
       </div>
       <div class="sage-workbench__screen">
         <div class="sage-workbench__editor">
@@ -177,19 +178,19 @@ const schema = {
   </dl>
 </header>
 
-<section>
+<section class="sage-landing-section sage-landing-section--showcase">
   <p class="sage-sc">01 — Live system</p>
   <h2>A finished UI, from one file.</h2>
   <p>Try a category. Every control is real semantic HTML styled
     by the same file you came here to download.</p>
-  <div role="tablist" aria-label="Showcase">
-    <button type="button" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
+  <div class="sage-tabs sage-showcase__tabs" role="tablist" aria-label="Showcase">
+    <button type="button" class="sage-tab" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
+    <button type="button" class="sage-tab" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
+    <button type="button" class="sage-tab" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
   </div>
 
-  <div id="stage">
-    <div id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
+  <div class="sage-stage" id="stage">
+    <div class="sage-stage__panel" id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
       <div data-card>
         <header>Sign in</header>
         <form>
@@ -242,7 +243,7 @@ const schema = {
       </div>
     </div>
 
-    <div id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
+    <div class="sage-stage__panel" id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
       <div data-card><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
       <aside data-tone="err" style="margin:0"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></aside>
       <aside data-tone="ok" style="margin:0"><header>Collected</header><h3>94%</h3><footer>up from 91%</footer></aside>
@@ -261,7 +262,7 @@ const schema = {
       </div>
     </div>
 
-    <div id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
+    <div class="sage-stage__panel" id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
       <div data-card>
         <header>Alerts</header>
         <aside data-tone="ok" style="margin:0"><strong>Payment received.</strong> INV-0232 is settled.</aside>
@@ -282,7 +283,7 @@ const schema = {
   </div>
 </section>
 
-  <section id="nojs">
+  <section class="sage-landing-section" id="nojs">
     <p class="sage-sc">02 — Native behaviour</p>
     <h2>No runtime. Real behaviour.</h2>
     <p>fertig uses the browser features you already ship —
@@ -306,7 +307,7 @@ const schema = {
       <a href="docs.html#tabs">the docs</a>.</small></p>
   </section>
 
-  <section id="why">
+  <section class="sage-landing-section sage-landing-section--quiet" id="why">
     <p class="sage-sc">03 — Design principles</p>
     <h2>Small enough to forget. Finished enough to ship.</h2>
     <p>Most are either too plain to ship or too heavy to justify. fertig
@@ -348,7 +349,7 @@ const schema = {
     </div>
   </section>
 
-  <section id="components">
+  <section class="sage-landing-section" id="components">
     <p class="sage-sc">04 — Component layer</p>
     <h2>Modern primitives. Still just HTML.</h2>
     <p>Compound fields, selectable lists, surfaces, items, and avatars use
@@ -403,14 +404,14 @@ const schema = {
     <p><a href="components.html">Explore the full component catalogue →</a></p>
   </section>
 
-  <section id="customize">
+  <section class="sage-landing-section sage-landing-section--quiet" id="customize">
     <p class="sage-sc">05 — Your system</p>
     <h2>Tune the system, not every component.</h2>
     <p>Move a few tokens and the live panel follows. Contrast is
       measured as you go, so the result stays usable in both schemes.</p>
 
     <div data-grid>
-      <form id="tune" aria-label="Token controls">
+      <form class="sage-token-controls" id="tune" aria-label="Token controls">
         <p class="sage-sc">Accent</p>
         <label for="t-accent">Solid accent <output for="t-accent" id="o-accent">#5b6a3e</output></label>
         <input id="t-accent" type="color" value="#5b6a3e">
@@ -426,6 +427,7 @@ const schema = {
       </form>
 
       <div class="sage-token-preview" id="t-preview">
+        <div class="sage-token-preview__bar"><span>Live tokens</span><span class="sage-pill">Sage</span></div>
         <div class="sage-token-preview__controls">
           <hgroup>
             <h3>Invoices</h3>
@@ -450,7 +452,7 @@ const schema = {
     </div>
   </section>
 
-  <section id="questions">
+  <section class="sage-landing-section" id="questions">
     <p class="sage-sc">06 — Questions</p>
     <div>
       <details>
@@ -490,7 +492,7 @@ const schema = {
     </div>
   </section>
 
-  <section id="install">
+  <section class="sage-landing-section sage-landing-section--install" id="install">
     <p class="sage-sc">07 — Install</p>
     <div>
       <h2>One stylesheet. Start shipping.</h2>
