@@ -41,7 +41,6 @@ const setVersion = (directory, version) => {
 
   for (const name of [
     'fertig.css', 'fertig.min.css',
-    'fertig-classes.css', 'fertig-classes.min.css',
     'fertig-themes.css', 'fertig-themes.min.css',
   ]) {
     const file = path.join(directory, name);
@@ -63,7 +62,6 @@ const makeFixture = t => {
   for (const relative of new Set([
     ...tracked,
     'tools/sync-release.js',
-    'fertig-classes.css', 'fertig-classes.min.css',
     'fertig-themes.css', 'fertig-themes.min.css',
   ])) {
     const source = path.join(root, relative);

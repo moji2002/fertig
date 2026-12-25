@@ -33,7 +33,7 @@ test('every generated page uses the shared fertig shell and footer', () => {
   }
 
   const layout = read('src/layouts/SiteLayout.astro');
-  assert.match(layout, /fertig-classes\.css/);
+  assert.doesNotMatch(layout, /fertig-classes\.css/);
   assert.match(layout, /fertig-theme/);
   assert.match(layout, /fertig-dark/);
 });
@@ -46,7 +46,7 @@ test('documentation links to the visual catalogue instead of repeating it', () =
 test('catalogue filters hide cards and the initial count is accurate', () => {
   assert.equal(build.status, 0, build.stderr || build.stdout);
   const source = html('components.html');
-  const cards = (source.match(/class="fertig-card fertig-component-card"/g) || []).length;
+  const cards = (source.match(/data-card class="fertig-component-card"/g) || []).length;
   const initialCount = Number(source.match(/id="comp-count-num">(\d+)</)?.[1]);
   assert.equal(initialCount, cards, 'the catalogue count has drifted from its cards');
 
@@ -68,7 +68,7 @@ test('every catalogue component exposes a working copy action', () => {
   const source = html('components.html');
   const script = read('site.js');
   const css = read('site.css');
-  const cards = (source.match(/class="fertig-card fertig-component-card"/g) || []).length;
+  const cards = (source.match(/data-card class="fertig-component-card"/g) || []).length;
   const snippets = (source.match(/class="fertig-component-card__code"/g) || []).length;
   assert.equal(snippets, cards, 'every component card needs copyable markup');
   assert.match(script, /document\.querySelectorAll\("\.fertig-component-card__code"\)\.forEach/);

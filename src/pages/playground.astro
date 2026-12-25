@@ -5,15 +5,14 @@ import { site } from "../lib/site";
 
 <SiteLayout
   title="Playground — fertig"
-  description="Edit HTML and CSS live against fertig, layer on the optional fertig classes and schemes, and see the result instantly."
+  description="Edit HTML and CSS live against fertig and its schemes, and see the result instantly."
   active="playground"
   pageTitle="Playground"
-  pageIntro="Edit HTML and CSS live, layer on fertig classes and schemes, and see the result instantly."
+  pageIntro="Edit HTML and CSS live, layer on fertig schemes, and see the result instantly."
 >
   <main id="main-content" class="fertig-page pg-wrap" data-playground>
     <div class="pg-toolbar">
       <strong>HTML</strong>
-      <label class="pg-check"><input type="checkbox" data-pg-classes> classes layer</label>
       <label class="pg-check"><input type="checkbox" data-pg-themes> themes layer</label>
       <label class="pg-check">
         Theme
@@ -22,7 +21,7 @@ import { site } from "../lib/site";
           <option value="fertig-light">fertig light</option>
         </select>
       </label>
-      <button type="button" class="fertig-btn fertig-btn--sm pg-reset" data-pg-reset>Reset</button>
+      <button type="button" data-size="sm" class="pg-reset" data-pg-reset>Reset</button>
     </div>
 
     <div class="pg-panes">
@@ -31,26 +30,26 @@ import { site } from "../lib/site";
         <div class="pg-editor-stack">
           <pre class="pg-hl" aria-hidden="true"><code class="language-html"></code></pre>
           <textarea class="pg-code" data-pg-html spellcheck="false" rows="20" wrap="soft" aria-label="HTML source">&lt;main class="fertig-page"&gt;
-  &lt;header class="fertig-card"&gt;
-    &lt;p class="fertig-pill"&gt;PLAIN CSS / FERTIG&lt;/p&gt;
+  &lt;header data-card&gt;
+    &lt;p data-badge&gt;PLAIN CSS / FERTIG&lt;/p&gt;
     &lt;h1&gt;Playground&lt;/h1&gt;
     &lt;p&gt;&lt;small&gt;Edit this HTML and CSS to see fertig in action.&lt;/small&gt;&lt;/p&gt;
   &lt;/header&gt;
 
   &lt;section data-grid&gt;
-    &lt;div class="fertig-card"&gt;
+    &lt;div data-card&gt;
       &lt;h2&gt;Buttons&lt;/h2&gt;
       &lt;p&gt;A complete set of functional and semantic buttons.&lt;/p&gt;
       &lt;div data-row&gt;
-        &lt;button type="button" class="fertig-btn fertig-btn--secondary"&gt;Default&lt;/button&gt;
-        &lt;button type="button" class="fertig-btn fertig-btn--primary"&gt;Primary&lt;/button&gt;
-        &lt;button type="button" class="fertig-btn fertig-btn--success"&gt;Success&lt;/button&gt;
-        &lt;button type="button" class="fertig-btn fertig-btn--outline"&gt;Warning&lt;/button&gt;
-        &lt;button type="button" class="fertig-btn fertig-btn--destructive"&gt;Danger&lt;/button&gt;
+        &lt;button type="button"&gt;Default&lt;/button&gt;
+        &lt;button type="button" data-variant="primary"&gt;Primary&lt;/button&gt;
+        &lt;button type="button" data-variant="outline"&gt;Outline&lt;/button&gt;
+        &lt;button type="button" data-variant="ghost"&gt;Ghost&lt;/button&gt;
+        &lt;button type="button" data-variant="soft"&gt;Soft&lt;/button&gt;
       &lt;/div&gt;
     &lt;/div&gt;
 
-    &lt;div class="fertig-card"&gt;
+    &lt;div data-card&gt;
       &lt;h2&gt;Form elements&lt;/h2&gt;
       &lt;div data-grid&gt;
         &lt;fieldset&gt;
@@ -68,7 +67,7 @@ import { site } from "../lib/site";
       &lt;/div&gt;
     &lt;/div&gt;
 
-    &lt;div class="fertig-card"&gt;
+    &lt;div data-card&gt;
       &lt;h2&gt;Definition list&lt;/h2&gt;
       &lt;dl&gt;
         &lt;dt&gt;Layer&lt;/dt&gt;
@@ -87,7 +86,7 @@ import { site } from "../lib/site";
         <div class="pg-editor-stack">
           <pre class="pg-hl" aria-hidden="true"><code class="language-css"></code></pre>
           <textarea class="pg-code" data-pg-css spellcheck="false" rows="20" wrap="soft" aria-label="Custom CSS">/* Unlayered CSS beats the fertig cascade layers without !important. */
-.fertig-card &#123;
+[data-card] &#123;
   border: 1px solid var(--fertig-hairline);
   background: var(--fertig-surface);
   border-radius: var(--fertig-r-lg);
@@ -118,7 +117,6 @@ legend &#123;
         class="pg-iframe"
         data-pg-preview
         data-stylesheet={`fertig.css?v=${site.hashes.fertig}`}
-        data-classesheet={`fertig-classes.css?v=${site.hashes.classes}`}
         data-themesheet={`fertig-themes.css?v=${site.hashes.themes}`}
         title="Live playground preview"
         sandbox="allow-same-origin"

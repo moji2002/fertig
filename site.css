@@ -272,7 +272,7 @@ body > * { margin: 0; padding-inline: 0; }
 .fertig-component-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1rem; gap: .75rem; }
 .fertig-component-card[hidden], .fertig-component-empty[hidden] { display: none; }
 .fertig-component-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .75rem; padding-inline-end: 4.5rem; }
-.fertig-component-card__head .fertig-pill { margin-inline-start: auto; }
+.fertig-component-card__head [data-badge] { margin-inline-start: auto; }
 .fertig-component-card__head h3 { margin: 0; }
 .fertig-component-card__preview {
   min-height: 7rem;
@@ -418,7 +418,7 @@ body > * { margin: 0; padding-inline: 0; }
   background: var(--fertig-accent-solid);
 }
 .fertig-lede { font-size: 1.15rem; line-height: 1.65; }
-.fertig-actions .fertig-btn { min-block-size: 42px; padding-inline: 1.1rem; }
+.fertig-actions :is(a, button) { min-block-size: 42px; padding-inline: 1.1rem; }
 .fertig-hero__install { box-shadow: var(--fertig-shadow-1); }
 .fertig-proof { gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
 .fertig-proof > div {
@@ -442,7 +442,7 @@ body > * { margin: 0; padding-inline: 0; }
 .fertig-landing-section > p:not(.fertig-sc):not(.fertig-actions) { max-width: 65ch; color: var(--fertig-muted); }
 .fertig-landing-section > [data-grid],
 .fertig-landing-section > pre,
-.fertig-landing-section > .fertig-card,
+.fertig-landing-section > [data-card],
 .fertig-landing-section > .fertig-actions { margin-top: 2rem; }
 .fertig-landing-section > [data-grid] { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .fertig-landing-section > pre { white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -469,7 +469,22 @@ body > * { margin: 0; padding-inline: 0; }
   .fertig-page > .fertig-landing-section { padding-block: 2.25rem; }
 }
 
-/* Site-private helper for block rails. The published utility classes were
-   removed from fertig-classes.css; one-off utilities belong to Tailwind.
+/* Site-private helper for block rails. The optional classes layer was removed
+   from the package; one-off utilities belong to Tailwind.
    align-items is intentionally absent so .fertig-block__rail keeps its start. */
 .site-row { display: flex; flex-wrap: wrap; gap: 11px; }
+
+/* Docs-site styles for semantic variants the base layer does not provide.
+   The optional classes layer was removed from the package, so these live here
+   instead of shipping in the library. */
+[data-variant="destructive"] { background: var(--fertig-neg-ink); color: var(--fertig-surface); }
+[data-variant="destructive"]:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-neg-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
+[data-variant="success"] { background: var(--fertig-pos-ink); color: var(--fertig-surface); }
+[data-variant="success"]:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-pos-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
+[data-banner] { padding: 12px 14px; border: 1px solid var(--fertig-hairline); border-radius: var(--fertig-r-md); background: var(--fertig-surface-2); color: var(--fertig-ink-2); }
+[data-banner][data-tone="ok"] { background: var(--fertig-pos-bg); color: var(--fertig-pos-ink); border-color: var(--fertig-pos-line); }
+[data-banner][data-tone="err"] { background: var(--fertig-neg-bg); color: var(--fertig-neg-ink); border-color: var(--fertig-neg-line); }
+[data-banner][data-tone="warn"] { background: var(--fertig-warn-bg); color: var(--fertig-warn-ink); border-color: var(--fertig-warn-line); }
+[data-card="accent"] { background: var(--fertig-accent); border-color: transparent; color: var(--fertig-accent-ink); }
+[data-avatar][data-size="sm"] { inline-size: 28px; }
+[data-badge][data-variant="outline"] { background: transparent; }

@@ -19,7 +19,7 @@ const description = "Reference for fertig installation, layout, component behavi
     <a href="#layout">Layout</a>
     <a href="#catalogue">Elements &amp; components</a>
     <a href="#tabs">Tab behavior</a>
-    <a href="#classes">Classes &amp; utilities</a>
+    <a href="#hooks">Hooks &amp; utilities</a>
     <a href="#tokens">Tokens</a>
     <a href="#recipes">Recipes</a>
     <a href="#rtl">Right-to-left</a>
@@ -44,11 +44,10 @@ const description = "Reference for fertig installation, layout, component behavi
             <p><small>No tooling required at all.</small></p>
           </div>
         </div>
-        <p>The package ships six CSS files. <code>fertig.css</code> is commented
+        <p>The package ships four CSS files. <code>fertig.css</code> is commented
           source meant to be read and edited, and <code>fertig.min.css</code> is
-          what you serve. The optional <code>fertig-classes.css</code> and
-          <code>fertig-themes.css</code> layers add the fertig classes and the
-          explicit schemes, each with a minified twin.</p>
+          what you serve. The optional <code>fertig-themes.css</code> layer adds
+          the explicit schemes, with a minified twin.</p>
         <table>
           <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
           <tbody>
@@ -115,7 +114,7 @@ const description = "Reference for fertig installation, layout, component behavi
             <tr><td>Feedback</td><td>Tones, tooltips, dialogs and disclosures</td></tr>
           </tbody>
         </table>
-        <p><a class="fertig-btn fertig-btn--primary" href="components.html">Browse the component catalogue</a></p>
+        <p><a data-variant="primary" href="components.html">Browse the component catalogue</a></p>
 
         <h3 id="tabs">Tabs need a controller</h3>
         <p>CSS can style an ARIA tab widget, but it cannot update
@@ -150,22 +149,22 @@ const description = "Reference for fertig installation, layout, component behavi
           be given tab roles or tab-like styling.</aside>
       </section>
 
-      <section class="fertig-doc-section" id="classes">
-        <h2>Classes</h2>
-        <p>All optional. If you never type a class, nothing breaks. Load
-          <code>fertig-classes.css</code> when class-based markup is more
-          convenient &mdash; every class is prefixed <code>.fertig-</code>.</p>
+      <section class="fertig-doc-section" id="hooks">
+        <h2>Semantic hooks</h2>
+        <p>fertig ships no classes. Styling hooks are semantic HTML elements
+          and <code>data-*</code> or ARIA attributes &mdash; link one stylesheet
+          and write ordinary HTML.</p>
         <table>
-          <thead><tr><th>Class</th><th>Does</th></tr></thead>
+          <thead><tr><th>Hook</th><th>Does</th></tr></thead>
           <tbody>
-            <tr><td><code>.fertig-card</code></td><td>Raised panel</td></tr>
-            <tr><td><code>.fertig-pill</code></td><td>Small pill label</td></tr>
-            <tr><td><code>.fertig-btn</code></td><td>Button and link styles</td></tr>
-            <tr><td><code>.fertig-input</code></td><td>Compound text field</td></tr>
-            <tr><td><code>.fertig-table</code></td><td>Rounded data table</td></tr>
+            <tr><td><code>[data-card]</code></td><td>Raised panel</td></tr>
+            <tr><td><code>[data-badge]</code></td><td>Small pill label</td></tr>
+            <tr><td><code>[data-variant]</code></td><td>Button and link variants</td></tr>
+            <tr><td><code>[data-field]</code></td><td>Compound text field</td></tr>
+            <tr><td><code>table</code></td><td>Data table</td></tr>
           </tbody>
         </table>
-        <p>Plus <code>.fertig-btn--primary</code> for a filled button, which
+        <p>Plus <code>data-variant="primary"</code> for a filled button, which
           <code>type="submit"</code> already gets from the semantic base.</p>
 
         <h3>Utilities with Tailwind</h3>

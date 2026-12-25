@@ -38,7 +38,7 @@ if (banner) {
 expect(minified.startsWith(`/*! fertig v${version} `),
   `fertig.min.css banner does not use v${version}`);
 
-for (const baseName of ['fertig-classes', 'fertig-themes']) {
+for (const baseName of ['fertig-themes']) {
   const sourceName = `${baseName}.css`;
   const minName = `${baseName}.min.css`;
   const optionalSource = read(sourceName);
@@ -73,7 +73,6 @@ for (const kind of Object.keys(budgets)) {
 }
 
 const optionalBudgets = {
-  'fertig-classes.min.css': { raw: 16 * 1024, gzip: 4 * 1024, brotli: 3.2 * 1024 },
   'fertig-themes.min.css': { raw: 5.5 * 1024, gzip: 1.1 * 1024, brotli: 0.9 * 1024 },
 };
 for (const [file, budget] of Object.entries(optionalBudgets)) {
@@ -90,7 +89,6 @@ for (const [file, budget] of Object.entries(optionalBudgets)) {
 const recorded = JSON.parse(read('tools/sizes.json'));
 for (const file of [
   'fertig.css', 'fertig.min.css',
-  'fertig-classes.css', 'fertig-classes.min.css',
   'fertig-themes.css', 'fertig-themes.min.css',
 ]) {
   const content = Buffer.from(read(file));

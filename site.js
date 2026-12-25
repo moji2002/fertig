@@ -102,7 +102,8 @@ addEventListener("DOMContentLoaded", () => {
     const name = head.querySelector("h3")?.textContent.trim() || "component";
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "fertig-btn fertig-btn--sm fertig-component-copy";
+    button.className = "fertig-component-copy";
+    button.dataset.size = "sm";
     button.dataset.copyComponent = "";
     button.textContent = "Copy";
     button.setAttribute("aria-label", `Copy ${name} markup`);
@@ -229,8 +230,8 @@ addEventListener("DOMContentLoaded", () => {
 
 /* The playground: two editors and a live preview in its own iframe. The layer
    switches prove the cascade rule the docs describe — unlayered user CSS beats
-   the library, and the optional files join the same @layer — so a preview is
-   worth more here than a paragraph. Inline styles are allowed on purpose. */
+   the library — so a preview is worth more here than a paragraph. Inline
+   styles are allowed on purpose. */
 addEventListener("DOMContentLoaded", () => {
   const playground = document.querySelector("[data-playground]");
   const htmlEditor = playground?.querySelector("[data-pg-html]");
@@ -254,7 +255,6 @@ addEventListener("DOMContentLoaded", () => {
       language: "css",
     },
   ];
-  const classesToggle = playground.querySelector("[data-pg-classes]");
   const themesToggle = playground.querySelector("[data-pg-themes]");
   const themeSelect = playground.querySelector("[data-pg-theme]");
   const resetButton = playground.querySelector("[data-pg-reset]");
@@ -277,9 +277,6 @@ addEventListener("DOMContentLoaded", () => {
 
   const render = () => {
     const sheets = [new URL(preview.dataset.stylesheet || "fertig.css", document.baseURI)];
-    if (classesToggle?.checked && preview.dataset.classesheet) {
-      sheets.push(new URL(preview.dataset.classesheet, document.baseURI));
-    }
     if (themesToggle?.checked && preview.dataset.themesheet) {
       sheets.push(new URL(preview.dataset.themesheet, document.baseURI));
     }
@@ -309,13 +306,12 @@ addEventListener("DOMContentLoaded", () => {
   };
   editors.forEach(({ editor }) =>
     editor.addEventListener("input", scheduleUpdate));
-  [classesToggle, themesToggle, themeSelect].forEach(control =>
+  [themesToggle, themeSelect].forEach(control =>
     control?.addEventListener("input", render));
 
   resetButton?.addEventListener("click", () => {
     htmlEditor.value = initialHtml;
     cssEditor.value = initialCss;
-    if (classesToggle) classesToggle.checked = false;
     if (themesToggle) themesToggle.checked = false;
     if (themeSelect) themeSelect.value = "fertig-dark";
     update();

@@ -17,8 +17,6 @@ from pathlib import Path
 BUILDS = (
     'fertig.css',
     'fertig.min.css',
-    'fertig-classes.css',
-    'fertig-classes.min.css',
     'fertig-themes.css',
     'fertig-themes.min.css',
 )
@@ -26,7 +24,7 @@ STATE = Path(__file__).with_name('sizes.json')
 
 # (literal template, expected occurrence count). Available fields are
 # {source_raw}, {source_gzip}, {min_raw}, {min_gzip},
-# {classes_min_raw}, {classes_min_gzip}, {themes_min_raw}, and {themes_min_gzip}.
+# {themes_min_raw}, and {themes_min_gzip}.
 CLAIMS = {
     'README.md': (
         ('**{min_raw} raw · {min_gzip} gzipped · no build step', 1),
@@ -62,15 +60,12 @@ def measure(path):
 def values(measurements):
     base = measurements['fertig.css']
     base_min = measurements['fertig.min.css']
-    classes = measurements['fertig-classes.min.css']
     themes = measurements['fertig-themes.min.css']
     return {
         'source_raw': base['raw'],
         'source_gzip': base['gzip'],
         'min_raw': base_min['raw'],
         'min_gzip': base_min['gzip'],
-        'classes_min_raw': classes['raw'],
-        'classes_min_gzip': classes['gzip'],
         'themes_min_raw': themes['raw'],
         'themes_min_gzip': themes['gzip'],
     }

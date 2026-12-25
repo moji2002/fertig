@@ -31,7 +31,6 @@ function createFixture(t) {
 
   for (const file of [
     'fertig.css', 'fertig.min.css',
-    'fertig-classes.css', 'fertig-classes.min.css',
     'fertig-themes.css', 'fertig-themes.min.css',
     ...syncedFiles,
   ]) {

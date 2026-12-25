@@ -50,7 +50,6 @@ const normalizeVersionMetadata = (relative, contents) => {
     });
   }
   if (relative === 'fertig.css' || relative === 'fertig.min.css' ||
-      relative === 'fertig-classes.css' || relative === 'fertig-classes.min.css' ||
       relative === 'fertig-themes.css' || relative === 'fertig-themes.min.css') {
     return contents.replace(
       /(\/\*! fertig[\w-]* v)[0-9A-Za-z.+-]+(\s+—)/,
@@ -72,8 +71,6 @@ const fingerprint = () => {
       'package-lock.json',
       'fertig.css',
       'fertig.min.css',
-      'fertig-classes.css',
-      'fertig-classes.min.css',
       'fertig-themes.css',
       'fertig-themes.min.css',
     ].includes(relative)
@@ -100,8 +97,6 @@ const versions = () => {
     lockRoot: lock.packages?.['']?.version,
     source: bannerVersion('fertig.css'),
     minified: bannerVersion('fertig.min.css'),
-    classes: bannerVersion('fertig-classes.css'),
-    classesMinified: bannerVersion('fertig-classes.min.css'),
     themes: bannerVersion('fertig-themes.css'),
     themesMinified: bannerVersion('fertig-themes.min.css'),
   };
@@ -156,7 +151,7 @@ const setVersion = version => {
   );
   writeFileSync(path.join(root, 'fertig.css'), source);
 
-  for (const name of ['fertig-classes.css', 'fertig-themes.css']) {
+  for (const name of ['fertig-themes.css']) {
     const updated = read(name).replace(
       /(\/\*! fertig[\w-]* v)[0-9A-Za-z.+-]+(\s+—)/,
       `$1${version}$2`,

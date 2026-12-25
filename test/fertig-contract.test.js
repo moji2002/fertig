@@ -1,11 +1,10 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
+const { readFileSync, existsSync } = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const base = readFileSync(path.join(root, 'fertig.css'), 'utf8');
-const classes = readFileSync(path.join(root, 'fertig-classes.css'), 'utf8');
 const themes = readFileSync(path.join(root, 'fertig-themes.css'), 'utf8');
 
 test('fertig tokens replace the old visual contract', () => {
@@ -17,10 +16,7 @@ test('fertig tokens replace the old visual contract', () => {
   assert.doesNotMatch(themes, /data-theme=["']?(?:forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)/);
 });
 
-test('the new class and theme entry points exist', () => {
-  assert.match(classes, /\.fertig-btn\s*\{/);
-  assert.match(classes, /\.fertig-btn--primary\s*\{/);
-  assert.match(classes, /\.fertig-pill\s*\{/);
+test('the theme entry point exists', () => {
   assert.match(themes, /data-theme="fertig-light"/);
   assert.match(themes, /data-theme="fertig-dark"/);
 });
@@ -73,15 +69,8 @@ test('v7 classless component hooks are present', () => {
   }
 });
 
-test('the classes layer no longer ships utility classes', () => {
-  for (const utility of [
-    '.fertig-row', '.fertig-grid', '.fertig-flex', '.fertig-gap-', '.fertig-items-',
-    '.fertig-justify-', '.fertig-mx-auto', '.fertig-ms-auto', '.fertig-me-auto',
-    '.fertig-w-full', '.fertig-max-w-prose', '.fertig-hidden', '.fertig-muted',
-    '.fertig-center', '.fertig-wide',
-  ]) {
-    assert.ok(!classes.includes(utility), `utility ${utility} must be removed`);
+test('the classes layer is not shipped', () => {
+  for (const file of ['fertig-classes.css', 'fertig-classes.min.css']) {
+    assert.ok(!existsSync(path.join(root, file)), `${file} must be removed`);
   }
-  assert.match(classes, /\.fertig-btn\s*\{/);
-  assert.match(classes, /\.fertig-card\s*\{/);
 });

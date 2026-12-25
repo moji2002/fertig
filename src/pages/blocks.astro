@@ -31,7 +31,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">01</p>
+        <p data-badge class="fertig-block__tag">01</p>
         <div>
           <h3>Page shell</h3>
           <p>The four containers. Everything else sits inside them.</p>
@@ -44,8 +44,8 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
           <p>Three overdue, two awaiting approval.</p>
         </hgroup>
         <p data-row>
-          <button class="fertig-btn fertig-btn--primary">New invoice</button>
-          <button class="fertig-btn fertig-btn--secondary">Import</button>
+          <button data-variant="primary">New invoice</button>
+          <button>Import</button>
         </p>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
@@ -53,7 +53,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">02</p>
+        <p data-badge class="fertig-block__tag">02</p>
         <div>
           <h3>Filter toolbar</h3>
           <p>Controls inside <code>data-row</code> lay out horizontally.</p>
@@ -63,12 +63,12 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
         <search>
           <div data-row>
             <span role="group" aria-label="Invoice status">
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="true">All</button>
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="false">Open</button>
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="false">Paid</button>
+              <button data-size="sm" aria-pressed="true">All</button>
+              <button data-size="sm" aria-pressed="false">Open</button>
+              <button data-size="sm" aria-pressed="false">Paid</button>
             </span>
             <input type="search" placeholder="Search…" aria-label="Search" autocomplete="off">
-            <button type="submit" class="fertig-btn fertig-btn--primary">Filter</button>
+            <button type="submit" data-variant="primary">Filter</button>
           </div>
         </search>
       </div>
@@ -82,7 +82,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">03</p>
+        <p data-badge class="fertig-block__tag">03</p>
         <div>
           <h3>Stat row</h3>
           <p>Cards with a header and footer. Footers align across the row.</p>
@@ -90,8 +90,8 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
       </div>
       <div class="block-preview">
         <div data-grid>
-          <div class="fertig-card"><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
-          <div class="fertig-card fertig-card--flat"><header>Overdue <span class="fertig-pill fertig-pill--neg">err</span></header><h3>$9,400</h3><footer>3 invoices</footer></div>
+          <div data-card><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
+          <div data-card="flat"><header>Overdue <span data-badge data-tone="err">err</span></header><h3>$9,400</h3><footer>3 invoices</footer></div>
         </div>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
@@ -99,20 +99,20 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">04</p>
+        <p data-badge class="fertig-block__tag">04</p>
         <div>
           <h3>Table with statuses</h3>
           <p>Right-align numbers with <code>align</code>; totals go in <code>tfoot</code>.</p>
         </div>
       </div>
       <div class="block-preview">
-        <table class="fertig-table">
+        <table>
           <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
           <tbody>
             <tr><td><a href="#">INV-0231</a></td><td>Acme</td><td align="right">$4,200.00</td>
-                <td><span class="fertig-pill fertig-pill--neg">overdue</span></td></tr>
+                <td><span data-badge data-tone="err">overdue</span></td></tr>
             <tr><td><a href="#">INV-0232</a></td><td>Globex</td><td align="right">$12,850.00</td>
-                <td><span class="fertig-pill fertig-pill--pos">paid</span></td></tr>
+                <td><span data-badge data-tone="ok">paid</span></td></tr>
           </tbody>
           <tfoot><tr><td colspan="2">Total</td><td align="right">$17,050.00</td><td></td></tr></tfoot>
         </table>
@@ -122,7 +122,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">05</p>
+        <p data-badge class="fertig-block__tag">05</p>
         <div>
           <h3>Pagination</h3>
           <p>Buttons and a progress bar, inline in a row.</p>
@@ -130,9 +130,9 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
       </div>
       <div class="block-preview">
         <p data-row>
-          <button class="fertig-btn fertig-btn--sm">← Previous</button>
+          <button data-size="sm">← Previous</button>
           <small>Page 1 of 3</small>
-          <button class="fertig-btn fertig-btn--sm">Next →</button>
+          <button data-size="sm">Next →</button>
           <progress value="0.33" aria-label="Page 1 of 3"></progress>
         </p>
       </div>
@@ -141,19 +141,19 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">06</p>
+        <p data-badge class="fertig-block__tag">06</p>
         <div>
           <h3>Empty state</h3>
           <p>A focused endpoint with the action that resolves it.</p>
         </div>
       </div>
       <div class="block-preview">
-        <section class="fertig-empty">
+        <section data-empty>
           <h3>No invoices yet</h3>
           <p><small>Create one, or import from a CSV to get started.</small></p>
           <p data-row>
-            <button class="fertig-btn fertig-btn--primary">New invoice</button>
-            <button class="fertig-btn fertig-btn--ghost">Import</button>
+            <button data-variant="primary">New invoice</button>
+            <button data-variant="ghost">Import</button>
           </p>
         </section>
       </div>
@@ -167,7 +167,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">07</p>
+        <p data-badge class="fertig-block__tag">07</p>
         <div>
           <h3>Sign in</h3>
           <p>Required fields mark themselves.</p>
@@ -182,7 +182,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
             <label for="bpw">Password</label>
             <input id="bpw" type="password" required autocomplete="current-password">
             <p><label><input type="checkbox"> Remember me</label></p>
-            <p data-row><button type="submit" class="fertig-btn fertig-btn--primary fertig-btn--block">Sign in</button></p>
+            <p data-row><button type="submit" data-variant="primary" data-block>Sign in</button></p>
           </fieldset>
         </form>
       </div>
@@ -191,7 +191,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">08</p>
+        <p data-badge class="fertig-block__tag">08</p>
         <div>
           <h3>Settings</h3>
           <p>Switches read as switches to assistive tech.</p>
@@ -216,36 +216,36 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">09</p>
+        <p data-badge class="fertig-block__tag">09</p>
         <div>
           <h3>Alerts</h3>
           <p>fertig banner modifiers retint each callout with a status token.</p>
         </div>
       </div>
       <div class="block-preview">
-        <aside class="fertig-banner fertig-banner--pos"><strong>Payment received.</strong> INV-0232 is settled.</aside>
-        <aside class="fertig-banner fertig-banner--warn"><strong>Three invoices overdue.</strong> Send reminders in bulk.</aside>
-        <aside class="fertig-banner fertig-banner--neg"><strong>Sync failed.</strong> Check your bank connection.</aside>
+        <aside data-banner data-tone="ok"><strong>Payment received.</strong> INV-0232 is settled.</aside>
+        <aside data-banner data-tone="warn"><strong>Three invoices overdue.</strong> Send reminders in bulk.</aside>
+        <aside data-banner data-tone="err"><strong>Sync failed.</strong> Check your bank connection.</aside>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>
     </article>
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">10</p>
+        <p data-badge class="fertig-block__tag">10</p>
         <div>
           <h3>Confirm dialog</h3>
           <p>Opens and closes with no JavaScript at all.</p>
         </div>
       </div>
       <div class="block-preview">
-        <button class="fertig-btn fertig-btn--destructive" commandfor="bdlg" command="show-modal">Delete invoice</button>
+        <button data-variant="destructive" commandfor="bdlg" command="show-modal">Delete invoice</button>
         <dialog id="bdlg" closedby="any" aria-labelledby="bdlg-title">
           <header><h3 id="bdlg-title">Delete INV-0231?</h3></header>
           <p><small>This cannot be undone.</small></p>
           <footer>
-            <button class="fertig-btn fertig-btn--outline" commandfor="bdlg" command="close">Cancel</button>
-            <button class="fertig-btn fertig-btn--destructive" commandfor="bdlg" command="close">Delete</button>
+            <button data-variant="outline" commandfor="bdlg" command="close">Cancel</button>
+            <button data-variant="destructive" commandfor="bdlg" command="close">Delete</button>
           </footer>
         </dialog>
       </div>
@@ -254,7 +254,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">11</p>
+        <p data-badge class="fertig-block__tag">11</p>
         <div>
           <h3>Loading and progress</h3>
           <p><code>aria-busy</code> spins; <code>progress</code> fills.</p>
@@ -270,7 +270,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">12</p>
+        <p data-badge class="fertig-block__tag">12</p>
         <div>
           <h3>Activity timeline</h3>
           <p>An ordered list and <code>&lt;time&gt;</code>.</p>
@@ -293,7 +293,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">13</p>
+        <p data-badge class="fertig-block__tag">13</p>
         <div>
           <h3>Tabs</h3>
           <p>ARIA supplies the semantics; a small controller supplies selection and arrow keys.</p>
@@ -307,14 +307,14 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">14</p>
+        <p data-badge class="fertig-block__tag">14</p>
         <div>
           <h3>Account menu</h3>
           <p>A native popover, anchored to its button.</p>
         </div>
       </div>
       <div class="block-preview">
-        <button class="fertig-btn fertig-btn--outline" popovertarget="bmenu">Account ▾</button>
+        <button data-variant="outline" popovertarget="bmenu">Account ▾</button>
         <div popover id="bmenu">
           <menu>
             <li><button>Profile</button></li>
@@ -329,7 +329,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">15</p>
+        <p data-badge class="fertig-block__tag">15</p>
         <div>
           <h3>Keyboard shortcuts</h3>
           <p>A description list and <code>&lt;kbd&gt;</code>.</p>
@@ -347,7 +347,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
 
     <article class="block">
       <div class="fertig-block__rail site-row">
-        <p class="fertig-pill fertig-block__tag">16</p>
+        <p data-badge class="fertig-block__tag">16</p>
         <div>
           <h3>Pricing</h3>
           <p>fertig cards, with an accent surface marking the recommended plan.</p>
@@ -355,17 +355,17 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
       </div>
       <div class="block-preview">
         <div data-grid>
-          <div class="fertig-card">
+          <div data-card>
             <header>Free</header>
             <h3>$0</h3>
             <ul><li>5 invoices</li><li>1 user</li></ul>
-            <footer><button class="fertig-btn fertig-btn--secondary fertig-btn--block">Choose</button></footer>
+            <footer><button data-block>Choose</button></footer>
           </div>
-          <div class="fertig-card fertig-card--accent">
-            <header>Pro <span class="fertig-pill fertig-pill--pos">popular</span></header>
+          <div data-card="accent">
+            <header>Pro <span data-badge data-tone="ok">popular</span></header>
             <h3>$19</h3>
             <ul><li>Unlimited</li><li>5 users</li></ul>
-            <footer><button class="fertig-btn fertig-btn--primary fertig-btn--block">Choose</button></footer>
+            <footer><button data-variant="primary" data-block>Choose</button></footer>
           </div>
         </div>
       </div>
@@ -434,7 +434,7 @@ document.querySelectorAll('.block').forEach(block => {
   code.textContent = previewHTML(preview);
   const copy = document.createElement('button');
   copy.type = 'button';
-  copy.className = 'fertig-btn fertig-btn--sm';
+  copy.dataset.size = 'sm';
   copy.dataset.copyBlock = '';
   copy.innerHTML = '<svg class="icon" aria-hidden="true"><use href="icons.svg#copy"></use></svg>Copy';
   copy.addEventListener('click', async () => {

@@ -11,7 +11,7 @@ const description = "Browse every element, component, and utility fertig styles,
   canonical="components.html"
   active="components"
   pageTitle="Components"
-  pageIntro="Explore semantic HTML and optional fertig classes with live previews and copyable markup."
+  pageIntro="Explore semantic HTML with live previews and copyable markup."
   langs={["javascript"]}
 >
 <main id="main-content" class="fertig-page">
@@ -19,15 +19,15 @@ const description = "Browse every element, component, and utility fertig styles,
 
     <div class="fertig-component-toolbar">
       <div class="fertig-component-filters" role="group" aria-label="Filter by category">
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="true" data-filter="all">All</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="elements">Elements</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="forms">Forms</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="buttons">Buttons</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="data">Data</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="feedback">Feedback</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="navigation">Navigation</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="overlay">Overlay</button>
-        <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="layout">Layout</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="true" data-filter="all">All</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="elements">Elements</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="forms">Forms</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="buttons">Buttons</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="data">Data</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="feedback">Feedback</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="navigation">Navigation</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="overlay">Overlay</button>
+        <button data-size="sm" class="fertig-component-filter" aria-pressed="false" data-filter="layout">Layout</button>
       </div>
       <div class="fertig-component-search-wrap">
         <input type="search" class="fertig-component-search" placeholder="Search components…" aria-label="Search components" autocomplete="off">
@@ -40,10 +40,10 @@ const description = "Browse every element, component, and utility fertig styles,
     <div class="fertig-component-grid" id="comp-grid">
 
       <!-- Typography -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="typography">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="typography">
         <div class="fertig-component-card__head">
           <h3>Typography</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <p>Body text with <strong>bold</strong>, <em>italic</em>, <a href="#">links</a>, and <code>inline code</code>.</p>
@@ -53,10 +53,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Headings -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="headings">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="headings">
         <div class="fertig-component-card__head">
           <h3>Headings</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <h4 style="margin:0">Heading h4</h4>
@@ -67,10 +67,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Lists -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="lists">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="lists">
         <div class="fertig-component-card__head">
           <h3>Lists</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <ul style="margin:0"><li>Unordered list</li><li>Second item</li></ul>
@@ -81,10 +81,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Blockquote -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="blockquote">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="blockquote">
         <div class="fertig-component-card__head">
           <h3>Blockquote</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <blockquote style="margin:0">A quoted passage with an accent rule and muted text.</blockquote>
@@ -94,13 +94,13 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Code blocks -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="code">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="code">
         <div class="fertig-component-card__head">
           <h3>Code</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
-          <pre style="margin:0"><code class="language-css">.fertig-card &#123; border-radius: var(--fertig-r-md) &#125;</code></pre>
+          <pre style="margin:0"><code class="language-css">[data-card] &#123; border-radius: var(--fertig-r-md) &#125;</code></pre>
         </div>
         <p class="fertig-component-card__desc">Inline code, keyboard shortcuts, sample output, and code blocks — all with a monospace face and recessed background.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;code&gt;inline&lt;/code&gt;
@@ -109,24 +109,24 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Links -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="links">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="links">
         <div class="fertig-component-card__head">
           <h3>Links</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <p style="margin:0"><a href="#">A link in the accent colour</a></p>
         </div>
-        <p class="fertig-component-card__desc">Links use the fertig accent colour with an underline offset. Add .fertig-btn and .fertig-btn--primary for a prominent action.</p>
+        <p class="fertig-component-card__desc">Links use thefertig accent colour with an underline offset. Add data-variant="primary" for a prominent action.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;a href="#"&gt;Link text&lt;/a&gt;
-&lt;a class="fertig-btn fertig-btn--primary" href="/docs"&gt;Read the docs&lt;/a&gt;</code></div>
+&lt;a data-variant="primary" href="/docs"&gt;Read the docs&lt;/a&gt;</code></div>
       </article>
 
       <!-- Tables -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="tables">
+      <article data-card class="fertig-component-card" data-category="data" data-name="tables">
         <div class="fertig-component-card__head">
           <h3>Tables</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <table style="margin:0">
@@ -145,19 +145,19 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Cards -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="cards">
+      <article data-card class="fertig-component-card" data-category="data" data-name="cards">
         <div class="fertig-component-card__head">
           <h3>Cards</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
-          <div class="fertig-card" style="margin:0">
+          <div data-card style="margin:0">
             <header>Card title</header>
             <p style="margin:0">Raised panel with optional header and footer.</p>
           </div>
         </div>
         <p class="fertig-component-card__desc">Raised panels taking optional header and footer that bleed to its edges. Cards are columns — footers align across a row.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-card"&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;div data-card&gt;
   &lt;header&gt;Title&lt;/header&gt;
   &lt;p&gt;Content.&lt;/p&gt;
   &lt;footer&gt;Meta&lt;/footer&gt;
@@ -165,42 +165,42 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Badges -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="badges">
+      <article data-card class="fertig-component-card" data-category="data" data-name="badges">
         <div class="fertig-component-card__head">
           <h3>Badges</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <span class="fertig-pill">default</span>
-            <span class="fertig-pill fertig-pill--pos">passing</span>
-            <span class="fertig-pill fertig-pill--neg">failing</span>
+            <span data-badge>default</span>
+            <span data-badge data-tone="ok">passing</span>
+            <span data-badge data-tone="err">failing</span>
           </p>
         </div>
         <p class="fertig-component-card__desc">Small fertig pill labels for status, counts, or categories. Use the pos, warn, and neg modifiers for status colours.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;span class="fertig-pill"&gt;default&lt;/span&gt;
-&lt;span class="fertig-pill fertig-pill--pos"&gt;pass&lt;/span&gt;
-&lt;span class="fertig-pill fertig-pill--neg"&gt;fail&lt;/span&gt;</code></div>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;span data-badge&gt;default&lt;/span&gt;
+&lt;span data-badge data-tone="ok"&gt;pass&lt;/span&gt;
+&lt;span data-badge data-tone="err"&gt;fail&lt;/span&gt;</code></div>
       </article>
 
       <!-- Skeleton -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="skeleton">
+      <article data-card class="fertig-component-card" data-category="data" data-name="skeleton">
         <div class="fertig-component-card__head">
           <h3>Skeleton</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
-          <p class="fertig-skeleton" style="margin:0">This paragraph is a skeleton placeholder.</p>
+          <p data-skeleton style="margin:0">This paragraph is a skeleton placeholder.</p>
         </div>
         <p class="fertig-component-card__desc">fertig skeleton shapes show where content will appear once it finishes loading, reducing perceived wait time.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;p class="fertig-skeleton"&gt;Loading text…&lt;/p&gt;</code></div>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;p data-skeleton&gt;Loading text…&lt;/p&gt;</code></div>
       </article>
 
       <!-- Surface -->
-      <article class="fertig-card fertig-component-card" data-category="layout" data-name="surface panel elevation">
+      <article data-card class="fertig-component-card" data-category="layout" data-name="surface panel elevation">
         <div class="fertig-component-card__head">
           <h3>Surface</h3>
-          <span class="fertig-pill">layout</span>
+          <span data-badge>layout</span>
         </div>
         <div class="fertig-component-card__preview">
           <section data-surface style="margin:0">
@@ -215,55 +215,55 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Item -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="item avatar action list row">
+      <article data-card class="fertig-component-card" data-category="data" data-name="item avatar action list row">
         <div class="fertig-component-card__head">
           <h3>Item</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
-          <div class="fertig-card fertig-card--flat">
-            <div class="fertig-item">
-              <span class="fertig-avatar fertig-avatar--sm">AM</span>
+          <div data-card="flat">
+            <div data-item>
+              <span data-avatar data-size="sm">AM</span>
               <div><strong>Ada Morris</strong><small>Product design</small></div>
-              <button class="fertig-icon-btn" aria-label="More actions">•••</button>
+              <button data-icon aria-label="More actions">•••</button>
             </div>
           </div>
         </div>
         <p class="fertig-component-card__desc">A fertig item row for an avatar or icon, flexible content, and an optional trailing icon-button action.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-item"&gt;
-  &lt;span class="fertig-avatar fertig-avatar--sm"&gt;AM&lt;/span&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;div data-item&gt;
+  &lt;span data-avatar data-size="sm"&gt;AM&lt;/span&gt;
   &lt;div&gt;&lt;strong&gt;Ada Morris&lt;/strong&gt;&lt;small&gt;Product design&lt;/small&gt;&lt;/div&gt;
-  &lt;button class="fertig-icon-btn" aria-label="More actions"&gt;•••&lt;/button&gt;
+  &lt;button data-icon aria-label="More actions"&gt;•••&lt;/button&gt;
 &lt;/div&gt;</code></div>
       </article>
 
       <!-- Empty state -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="empty state blank slate">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="empty state blank slate">
         <div class="fertig-component-card__head">
           <h3>Empty State</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
-          <section class="fertig-empty">
-            <span class="fertig-avatar" aria-hidden="true">+</span>
+          <section data-empty>
+            <span data-avatar aria-hidden="true">+</span>
             <h4>No projects yet</h4>
             <p><small>Create a project to start organizing your work.</small></p>
-            <button class="fertig-btn fertig-btn--primary">Create project</button>
+            <button data-variant="primary">Create project</button>
           </section>
         </div>
         <p class="fertig-component-card__desc">A deliberate endpoint for a collection with no content. Keep one clear explanation and one primary recovery action.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;section class="fertig-empty"&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;section data-empty&gt;
   &lt;h3&gt;No projects yet&lt;/h3&gt;
   &lt;p&gt;Create one to get started.&lt;/p&gt;
-  &lt;button class="fertig-btn fertig-btn--primary"&gt;Create project&lt;/button&gt;
+  &lt;button data-variant="primary"&gt;Create project&lt;/button&gt;
 &lt;/section&gt;</code></div>
       </article>
 
       <!-- Input -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="input">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="input">
         <div class="fertig-component-card__head">
           <h3>Input</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -281,10 +281,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Field and input group -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="field input group addon validation">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="field input group addon validation">
         <div class="fertig-component-card__head">
           <h3>Field &amp; Input Group</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <fieldset>
@@ -310,10 +310,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- One-time code -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="one time code otp verification">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="one time code otp verification">
         <div class="fertig-component-card__head">
           <h3>One-time Code</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <fieldset>
@@ -331,10 +331,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Select -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="select">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="select">
         <div class="fertig-component-card__head">
           <h3>Select</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -352,16 +352,16 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Listbox -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="listbox option select command menu">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="listbox option select command menu">
         <div class="fertig-component-card__head">
           <h3>Listbox</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <ul role="listbox" tabindex="0" aria-label="Assignee" aria-activedescendant="c-option-ada" style="margin:0">
-            <li role="option" id="c-option-ada" aria-selected="true"><span class="fertig-avatar fertig-avatar--sm">AM</span>Ada Morris</li>
-            <li role="option" id="c-option-lin" aria-selected="false"><span class="fertig-avatar fertig-avatar--sm">LK</span>Lin Kim</li>
-            <li role="option" id="c-option-sam" aria-selected="false"><span class="fertig-avatar fertig-avatar--sm">SR</span>Sam Rivera</li>
+            <li role="option" id="c-option-ada" aria-selected="true"><span data-avatar data-size="sm">AM</span>Ada Morris</li>
+            <li role="option" id="c-option-lin" aria-selected="false"><span data-avatar data-size="sm">LK</span>Lin Kim</li>
+            <li role="option" id="c-option-sam" aria-selected="false"><span data-avatar data-size="sm">SR</span>Sam Rivera</li>
           </ul>
         </div>
         <p class="fertig-component-card__desc">A selectable collection styled through ARIA. JavaScript must own selection, active-descendant state, typeahead, and arrow keys.</p>
@@ -373,10 +373,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Textarea -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="textarea">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="textarea">
         <div class="fertig-component-card__head">
           <h3>Textarea</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -394,10 +394,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Checkbox, Radio & Switch -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="checkbox radio switch toggle">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="checkbox radio switch toggle">
         <div class="fertig-component-card__head">
           <h3>Checkbox, Radio &amp; Switch</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -416,10 +416,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Range & Progress -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="range progress">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="range progress">
         <div class="fertig-component-card__head">
           <h3>Range &amp; Progress</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -434,10 +434,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Fieldset -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="fieldset">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="fieldset">
         <div class="fertig-component-card__head">
           <h3>Fieldset</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
@@ -457,108 +457,108 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Default button -->
-      <article class="fertig-card fertig-component-card" data-category="buttons" data-name="button">
+      <article data-card class="fertig-component-card" data-category="buttons" data-name="button">
         <div class="fertig-component-card__head">
           <h3>Button</h3>
-          <span class="fertig-pill">buttons</span>
+          <span data-badge>buttons</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <button class="fertig-btn fertig-btn--secondary">Default</button>
-            <button class="fertig-btn fertig-btn--primary">Primary</button>
+            <button>Default</button>
+            <button data-variant="primary">Primary</button>
           </p>
         </div>
-        <p class="fertig-component-card__desc">Semantic buttons are styled by default. fertig button classes add secondary and primary variants without changing native behavior.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--secondary"&gt;Default&lt;/button&gt;
-&lt;button class="fertig-btn fertig-btn--primary"&gt;Primary&lt;/button&gt;</code></div>
+        <p class="fertig-component-card__desc">Semantic buttons are styled by default. data-variant adds primary, outline, ghost, and more without changing native behavior.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button &gt;Default&lt;/button&gt;
+&lt;button data-variant="primary"&gt;Primary&lt;/button&gt;</code></div>
       </article>
 
       <!-- Button variants -->
-      <article class="fertig-card fertig-component-card" data-category="buttons" data-name="soft outline ghost link button variants">
+      <article data-card class="fertig-component-card" data-category="buttons" data-name="soft outline ghost link button variants">
         <div class="fertig-component-card__head">
           <h3>Button Variants</h3>
-          <span class="fertig-pill">buttons</span>
+          <span data-badge>buttons</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <button class="fertig-btn fertig-btn--secondary">Secondary</button>
-            <button class="fertig-btn fertig-btn--outline">Outline</button>
-            <button class="fertig-btn fertig-btn--ghost">Ghost</button>
-            <a class="fertig-btn fertig-btn--ghost" href="#">Link</a>
+            <button>Secondary</button>
+            <button data-variant="outline">Outline</button>
+            <button data-variant="ghost">Ghost</button>
+            <a data-variant="ghost" href="#">Link</a>
           </p>
         </div>
         <p class="fertig-component-card__desc">Secondary, outline, and ghost classes add hierarchy while native links and buttons keep their semantics.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--secondary"&gt;Secondary&lt;/button&gt;
-&lt;button class="fertig-btn fertig-btn--outline"&gt;Outline&lt;/button&gt;
-&lt;button class="fertig-btn fertig-btn--ghost"&gt;Ghost&lt;/button&gt;
-&lt;a class="fertig-btn fertig-btn--ghost" href="#"&gt;Link&lt;/a&gt;</code></div>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button &gt;Secondary&lt;/button&gt;
+&lt;button data-variant="outline"&gt;Outline&lt;/button&gt;
+&lt;button data-variant="ghost"&gt;Ghost&lt;/button&gt;
+&lt;a data-variant="ghost" href="#"&gt;Link&lt;/a&gt;</code></div>
       </article>
 
       <!-- Button sizes -->
-      <article class="fertig-card fertig-component-card" data-category="buttons" data-name="button size">
+      <article data-card class="fertig-component-card" data-category="buttons" data-name="button size">
         <div class="fertig-component-card__head">
           <h3>Button Sizes</h3>
-          <span class="fertig-pill">buttons</span>
+          <span data-badge>buttons</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <button class="fertig-btn fertig-btn--sm">Small</button>
+            <button data-size="sm">Small</button>
             <button>Medium</button>
-            <button class="fertig-btn fertig-btn--lg">Large</button>
+            <button data-size="lg">Large</button>
           </p>
         </div>
-        <p class="fertig-component-card__desc">Use .fertig-btn--sm, the default size, and .fertig-btn--lg. .fertig-btn--block and .fertig-icon-btn cover full-width and icon-only actions.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--sm"&gt;Small&lt;/button&gt;
-&lt;button class="fertig-btn fertig-btn--lg"&gt;Large&lt;/button&gt;
-&lt;button class="fertig-btn fertig-btn--block"&gt;Full width&lt;/button&gt;</code></div>
+        <p class="fertig-component-card__desc">Use data-size="sm", the default size, and data-size="lg". data-block and data-icon cover full-width and icon-only actions.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button data-size="sm"&gt;Small&lt;/button&gt;
+&lt;button data-size="lg"&gt;Large&lt;/button&gt;
+&lt;button data-block&gt;Full width&lt;/button&gt;</code></div>
       </article>
 
       <!-- Toned button -->
-      <article class="fertig-card fertig-component-card" data-category="buttons" data-name="tone button">
+      <article data-card class="fertig-component-card" data-category="buttons" data-name="tone button">
         <div class="fertig-component-card__head">
           <h3>Toned Button</h3>
-          <span class="fertig-pill">buttons</span>
+          <span data-badge>buttons</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <button class="fertig-btn fertig-btn--primary">Confirm</button>
-            <button class="fertig-btn fertig-btn--outline">Caution</button>
-            <button class="fertig-btn fertig-btn--destructive">Delete</button>
+            <button data-variant="primary">Confirm</button>
+            <button data-variant="outline">Caution</button>
+            <button data-variant="destructive">Delete</button>
           </p>
         </div>
-        <p class="fertig-component-card__desc">Use primary, outline, and destructive fertig button classes for confirmation, caution, and deletion actions.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--destructive"&gt;
+        <p class="fertig-component-card__desc">data-variant handles primary and outline; this docs site adds a destructive style for deletion actions.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button data-variant="destructive"&gt;
   Delete
 &lt;/button&gt;</code></div>
       </article>
 
       <!-- Segmented control -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="segmented">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="segmented">
         <div class="fertig-component-card__head">
           <h3>Segmented Control</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
             <span role="group" aria-label="View">
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="true">Day</button>
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="false">Week</button>
-              <button class="fertig-btn fertig-btn--sm" aria-pressed="false">Month</button>
+              <button data-size="sm" aria-pressed="true">Day</button>
+              <button data-size="sm" aria-pressed="false">Week</button>
+              <button data-size="sm" aria-pressed="false">Month</button>
             </span>
           </p>
         </div>
-        <p class="fertig-component-card__desc">Mutually exclusive options use role="group", aria-pressed, and optional fertig button classes.</p>
+        <p class="fertig-component-card__desc">Mutually exclusive options use role="group", aria-pressed, and data-size for compact buttons.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;span role="group" aria-label="View"&gt;
-  &lt;button class="fertig-btn fertig-btn--sm" aria-pressed="true"&gt;Day&lt;/button&gt;
-  &lt;button class="fertig-btn fertig-btn--sm" aria-pressed="false"&gt;Week&lt;/button&gt;
+  &lt;button data-size="sm" aria-pressed="true"&gt;Day&lt;/button&gt;
+  &lt;button data-size="sm" aria-pressed="false"&gt;Week&lt;/button&gt;
 &lt;/span&gt;</code></div>
       </article>
 
       <!-- Tabs -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="tabs tablist">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="tabs tablist">
         <div class="fertig-component-card__head">
           <h3>Tabs</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <TabDemo prefix="catalogue-tabs" labels={["Preview", "Code", "Notes"]} label="Component example" />
@@ -575,10 +575,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Breadcrumb -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="breadcrumb">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="breadcrumb">
         <div class="fertig-component-card__head">
           <h3>Breadcrumb</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <nav aria-label="Breadcrumb" style="margin:0">
@@ -592,14 +592,14 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Menu / Popover -->
-      <article class="fertig-card fertig-component-card" data-category="overlay" data-name="menu popover">
+      <article data-card class="fertig-component-card" data-category="overlay" data-name="menu popover">
         <div class="fertig-component-card__head">
           <h3>Menu / Popover</h3>
-          <span class="fertig-pill">overlay</span>
+          <span data-badge>overlay</span>
         </div>
         <div class="fertig-component-card__preview">
           <div style="margin:0">
-            <button class="fertig-btn fertig-btn--outline" popovertarget="cc-menu">Menu ▾</button>
+            <button data-variant="outline" popovertarget="cc-menu">Menu ▾</button>
             <div popover id="cc-menu">
               <menu>
                 <li><button>New file</button></li>
@@ -609,17 +609,17 @@ const description = "Browse every element, component, and utility fertig styles,
           </div>
         </div>
         <p class="fertig-component-card__desc">Native popover API, anchored to the button with CSS anchor positioning. No JavaScript, no positioning library.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--outline" popovertarget="menu"&gt;Menu ▾&lt;/button&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button data-variant="outline" popovertarget="menu"&gt;Menu ▾&lt;/button&gt;
 &lt;div popover id="menu"&gt;
   &lt;menu&gt;&lt;li&gt;&lt;button&gt;New&lt;/button&gt;&lt;/li&gt;&lt;/menu&gt;
 &lt;/div&gt;</code></div>
       </article>
 
       <!-- Tooltip -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="tooltip">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="tooltip">
         <div class="fertig-component-card__head">
           <h3>Tooltip</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
           <p style="margin:0"><button data-tooltip="One attribute, no JavaScript">Hover me</button></p>
@@ -631,10 +631,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Dialog -->
-      <article class="fertig-card fertig-component-card" data-category="overlay" data-name="dialog drawer">
+      <article data-card class="fertig-component-card" data-category="overlay" data-name="dialog drawer">
         <div class="fertig-component-card__head">
           <h3>Dialog</h3>
-          <span class="fertig-pill">overlay</span>
+          <span data-badge>overlay</span>
         </div>
         <div class="fertig-component-card__preview">
           <div style="margin:0">
@@ -661,25 +661,25 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Alerts / Callouts -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="alert callout aside">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="alert callout aside">
         <div class="fertig-component-card__head">
           <h3>Alerts</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
-          <aside class="fertig-banner fertig-banner--pos" style="margin:0"><strong>Done.</strong> Payment received.</aside>
+          <aside data-banner data-tone="ok" style="margin:0"><strong>Done.</strong> Payment received.</aside>
         </div>
         <p class="fertig-component-card__desc">fertig banner classes retint callouts with the pos, warn, neg, and info status tokens.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;aside class="fertig-banner fertig-banner--pos"&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;aside data-banner data-tone="ok"&gt;
   &lt;strong&gt;Done.&lt;/strong&gt; Payment received.
 &lt;/aside&gt;</code></div>
       </article>
 
       <!-- Loading / Spinner -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="loading spinner busy">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="loading spinner busy">
         <div class="fertig-component-card__head">
           <h3>Loading</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
           <p style="margin:0"><button aria-busy="true">Saving</button></p>
@@ -689,28 +689,28 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Tones -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="tones data-tone">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="tones data-tone">
         <div class="fertig-component-card__head">
           <h3>Tones</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <span class="fertig-pill fertig-pill--pos">ok</span>
-            <span class="fertig-pill fertig-pill--warn">warn</span>
-            <span class="fertig-pill fertig-pill--neg">err</span>
+            <span data-badge data-tone="ok">ok</span>
+            <span data-badge data-tone="warn">warn</span>
+            <span data-badge data-tone="err">err</span>
           </p>
         </div>
         <p class="fertig-component-card__desc">Use the --fertig-pos-*, --fertig-warn-*, and --fertig-neg-* tokens with fertig pill and banner modifiers.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;span class="fertig-pill fertig-pill--pos"&gt;pass&lt;/span&gt;
-&lt;div class="fertig-banner fertig-banner--neg"&gt;…&lt;/div&gt;</code></div>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;span data-badge data-tone="ok"&gt;pass&lt;/span&gt;
+&lt;div data-banner data-tone="err"&gt;…&lt;/div&gt;</code></div>
       </article>
 
       <!-- Disclosure -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="disclosure details summary">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="disclosure details summary">
         <div class="fertig-component-card__head">
           <h3>Disclosure</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <details style="margin:0">
@@ -726,15 +726,15 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Layout hooks -->
-      <article class="fertig-card fertig-component-card" data-category="layout" data-name="row grid layout hooks">
+      <article data-card class="fertig-component-card" data-category="layout" data-name="row grid layout hooks">
         <div class="fertig-component-card__head">
           <h3>Layout Hooks</h3>
-          <span class="fertig-pill">layout</span>
+          <span data-badge>layout</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-grid style="margin:0">
-            <div class="fertig-card" style="margin:0"><header>A</header></div>
-            <div class="fertig-card" style="margin:0"><header>B</header></div>
+            <div data-card style="margin:0"><header>A</header></div>
+            <div data-card style="margin:0"><header>B</header></div>
           </div>
         </div>
         <p class="fertig-component-card__desc">Semantic layout hooks: <code>data-row</code> for wrapping flex rows and <code>data-grid</code> for auto-fit columns. One-off utilities belong to Tailwind.</p>
@@ -743,28 +743,28 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- fertig themes -->
-      <article class="fertig-card fertig-component-card" data-category="layout" data-name="fertig themes light dark tokens">
+      <article data-card class="fertig-component-card" data-category="layout" data-name="fertig themes light dark tokens">
         <div class="fertig-component-card__head">
           <h3>fertig Themes</h3>
-          <span class="fertig-pill">layout</span>
+          <span data-badge>layout</span>
         </div>
         <div class="fertig-component-card__preview">
           <p data-row style="margin:0">
-            <span class="fertig-pill fertig-pill--outline">fertig-light</span>
-            <span class="fertig-pill fertig-pill--outline">fertig-dark</span>
+            <span data-badge data-variant="outline">fertig-light</span>
+            <span data-badge data-variant="outline">fertig-dark</span>
           </p>
         </div>
         <p class="fertig-component-card__desc">Set data-theme="fertig-light" or data-theme="fertig-dark" on the root element to choose an explicit fertig scheme.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;html data-theme="fertig-dark"&gt;
-  &lt;main class="fertig-card"&gt;fertig dark&lt;/main&gt;
+  &lt;main data-card&gt;fertig dark&lt;/main&gt;
 &lt;/html&gt;</code></div>
       </article>
 
       <!-- Hero -->
-      <article class="fertig-card fertig-component-card" data-category="layout" data-name="hero">
+      <article data-card class="fertig-component-card" data-category="layout" data-name="hero">
         <div class="fertig-component-card__head">
           <h3>Hero</h3>
-          <span class="fertig-pill">layout</span>
+          <span data-badge>layout</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-hero><h4>Ship faster</h4><p>Classless components for semantic HTML.</p></div>
@@ -774,10 +774,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Stats -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="stats">
+      <article data-card class="fertig-component-card" data-category="data" data-name="stats">
         <div class="fertig-component-card__head">
           <h3>Stats</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <dl data-stats>
@@ -790,10 +790,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Divider -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="divider">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="divider">
         <div class="fertig-component-card__head">
           <h3>Divider</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-divider>Section</div>
@@ -803,10 +803,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Breadcrumbs -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="breadcrumbs">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="breadcrumbs">
         <div class="fertig-component-card__head">
           <h3>Breadcrumbs</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <nav data-breadcrumbs aria-label="Breadcrumb">
@@ -822,10 +822,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Pagination -->
-      <article class="fertig-card fertig-component-card" data-category="navigation" data-name="pagination">
+      <article data-card class="fertig-component-card" data-category="navigation" data-name="pagination">
         <div class="fertig-component-card__head">
           <h3>Pagination</h3>
-          <span class="fertig-pill">navigation</span>
+          <span data-badge>navigation</span>
         </div>
         <div class="fertig-component-card__preview">
           <nav data-pagination aria-label="Pages">
@@ -841,10 +841,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Loading -->
-      <article class="fertig-card fertig-component-card" data-category="feedback" data-name="loading">
+      <article data-card class="fertig-component-card" data-category="feedback" data-name="loading">
         <div class="fertig-component-card__head">
           <h3>Loading</h3>
-          <span class="fertig-pill">feedback</span>
+          <span data-badge>feedback</span>
         </div>
         <div class="fertig-component-card__preview">
           <p><span data-loading role="status" aria-label="Loading"></span> Saving…</p>
@@ -854,10 +854,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Rating -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="rating">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="rating">
         <div class="fertig-component-card__head">
           <h3>Rating</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-rating>
@@ -871,10 +871,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Chat -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="chat">
+      <article data-card class="fertig-component-card" data-category="data" data-name="chat">
         <div class="fertig-component-card__head">
           <h3>Chat</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-chat>
@@ -887,10 +887,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Timeline -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="timeline">
+      <article data-card class="fertig-component-card" data-category="data" data-name="timeline">
         <div class="fertig-component-card__head">
           <h3>Timeline</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <ul data-timeline>
@@ -903,10 +903,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Mockup -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="mockup">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="mockup">
         <div class="fertig-component-card__head">
           <h3>Mockup</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-mockup="browser"><p style="padding:1rem">Preview content</p></div>
@@ -916,10 +916,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Mask -->
-      <article class="fertig-card fertig-component-card" data-category="elements" data-name="mask">
+      <article data-card class="fertig-component-card" data-category="elements" data-name="mask">
         <div class="fertig-component-card__head">
           <h3>Mask</h3>
-          <span class="fertig-pill">elements</span>
+          <span data-badge>elements</span>
         </div>
         <div class="fertig-component-card__preview">
           <p><img data-mask="hexagon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%235b6a3e'/%3E%3C/svg%3E" alt="Hexagon mask preview" width="48" height="48"></p>
@@ -929,10 +929,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Indicator -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="indicator">
+      <article data-card class="fertig-component-card" data-category="data" data-name="indicator">
         <div class="fertig-component-card__head">
           <h3>Indicator</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <p><span data-indicator><span data-badge data-tone="ok">5</span><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23a3a3a3'/%3E%3C/svg%3E" alt="Indicator preview" width="40" height="40"></span></p>
@@ -942,10 +942,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Color input -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="color input color picker">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="color input color picker">
         <div class="fertig-component-card__head">
           <h3>Color Input</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <p><input type="color" value="#5b6a3e" aria-label="Accent color"></p>
@@ -955,10 +955,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Validation -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="validation validator user-invalid">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="validation validator user-invalid">
         <div class="fertig-component-card__head">
           <h3>Validation</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-field>
@@ -971,10 +971,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Swap -->
-      <article class="fertig-card fertig-component-card" data-category="forms" data-name="swap toggle switch on off">
+      <article data-card class="fertig-component-card" data-category="forms" data-name="swap toggle switch on off">
         <div class="fertig-component-card__head">
           <h3>Swap</h3>
-          <span class="fertig-pill">forms</span>
+          <span data-badge>forms</span>
         </div>
         <div class="fertig-component-card__preview">
           <label data-swap>
@@ -988,10 +988,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Calendar -->
-      <article class="fertig-card fertig-component-card" data-category="data" data-name="calendar month grid">
+      <article data-card class="fertig-component-card" data-category="data" data-name="calendar month grid">
         <div class="fertig-component-card__head">
           <h3>Calendar</h3>
-          <span class="fertig-pill">data</span>
+          <span data-badge>data</span>
         </div>
         <div class="fertig-component-card__preview">
           <table data-calendar>
@@ -1007,10 +1007,10 @@ const description = "Browse every element, component, and utility fertig styles,
       </article>
 
       <!-- Stack -->
-      <article class="fertig-card fertig-component-card" data-category="layout" data-name="stack cards layered">
+      <article data-card class="fertig-component-card" data-category="layout" data-name="stack cards layered">
         <div class="fertig-component-card__head">
           <h3>Stack</h3>
-          <span class="fertig-pill">layout</span>
+          <span data-badge>layout</span>
         </div>
         <div class="fertig-component-card__preview">
           <div data-stack>
@@ -1023,9 +1023,9 @@ const description = "Browse every element, component, and utility fertig styles,
 
     </div>
 
-    <div class="fertig-empty fertig-component-empty" hidden>
+    <div data-empty class="fertig-component-empty" hidden>
       <p>No components match your search.</p>
-      <button class="fertig-btn fertig-btn--outline fertig-component-clear">Clear filters</button>
+      <button data-variant="outline" class="fertig-component-clear">Clear filters</button>
     </div>
 
   </div>

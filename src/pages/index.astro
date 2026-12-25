@@ -31,15 +31,15 @@ const schema = {
 >
 <main id="main-content" class="fertig-page">
 <header class="fertig-hero">
-  <a class="fertig-btn fertig-btn--ghost fertig-btn--sm fertig-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
+  <a data-variant="ghost" data-size="sm" class="fertig-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
     Version {site.version} is out
   </a>
   <p class="fertig-sc">FERTIG / PLAIN CSS</p>
   <h1>Write HTML.<br />Get a <span class="fertig-hero__accent">finished interface.</span></h1>
   <p class="fertig-lede">fertig styles semantic elements — forms, tables, dialogs, and popovers — into a polished, accessible interface from one stylesheet. No class names to learn, no JavaScript runtime.</p>
   <p class="fertig-actions">
-    <a class="fertig-btn fertig-btn--primary" href="docs.html">Read the docs</a>
-    <a class="fertig-btn fertig-btn--outline" href="components.html">Browse 55 components</a>
+    <a data-variant="primary" href="docs.html">Read the docs</a>
+    <a data-variant="outline" href="components.html">Browse 55 components</a>
   </p>
   <div class="fertig-hero__install" aria-label="Install from npm">
     <span>Terminal</span>
@@ -66,7 +66,7 @@ const schema = {
   &lt;button&gt;Save&lt;/button&gt;
 &lt;/main&gt;</code></pre>
   <p class="fertig-actions">
-    <a class="fertig-btn fertig-btn--outline" href="docs.html">Follow the guide</a>
+    <a data-variant="outline" href="docs.html">Follow the guide</a>
   </p>
 </section>
 
@@ -74,15 +74,15 @@ const schema = {
   <p class="fertig-sc">WHY FERTIG</p>
   <h2 id="why-title">The browser's defaults, art-directed</h2>
   <div data-grid>
-    <div class="fertig-card">
+    <div data-card>
       <h3>No class names</h3>
       <p>Elements arrive styled by default. Add classes only when you want to override something.</p>
     </div>
-    <div class="fertig-card">
+    <div data-card>
       <h3>Native by default</h3>
       <p>Dialogs, popovers, and form controls keep their built-in keyboard and screen-reader behavior.</p>
     </div>
-    <div class="fertig-card">
+    <div data-card>
       <h3>Cascade layers</h3>
       <p>Everything ships in explicit layers, so your own CSS always wins predictably.</p>
     </div>
@@ -93,11 +93,11 @@ const schema = {
   <p class="fertig-sc">COMPONENTS</p>
   <h2 id="showcase-title">Fifty-five components, zero configuration</h2>
   <p>Buttons, badges, forms, data views, and feedback patterns — all rendered by the same stylesheet you just linked.</p>
-  <div class="fertig-card">
+  <div data-card>
     <h3>Buttons and badges</h3>
     <p class="fertig-actions">
-      <button class="fertig-btn fertig-btn--primary" type="button">Primary</button>
-      <button class="fertig-btn fertig-btn--outline" type="button">Outline</button>
+      <button data-variant="primary" type="button">Primary</button>
+      <button data-variant="outline" type="button">Outline</button>
       <span data-badge data-tone="ok">Active</span>
       <span data-badge>Neutral</span>
     </p>
@@ -107,7 +107,7 @@ const schema = {
         <legend><label for="home-email">Email</label></legend>
         <input id="home-email" type="email" placeholder="you@example.com" autocomplete="email">
       </fieldset>
-      <button class="fertig-btn fertig-btn--primary" type="submit">Subscribe</button>
+      <button data-variant="primary" type="submit">Subscribe</button>
     </form>
     <p><a href="components.html">Open the full catalogue</a></p>
   </div>
@@ -122,7 +122,7 @@ const schema = {
   --fertig-r-sm: 8px;
 &#125;</code></pre>
   <p class="fertig-actions">
-    <a class="fertig-btn fertig-btn--outline" href="playground.html">Open the playground</a>
+    <a data-variant="outline" href="playground.html">Open the playground</a>
   </p>
 </section>
 
@@ -148,8 +148,8 @@ const schema = {
   <h2 id="install-title">Add fertig to your project</h2>
   <pre><code class="language-bash">npm install fertig</code></pre>
   <p class="fertig-actions">
-    <a class="fertig-btn fertig-btn--primary" href="docs.html">Start building</a>
-    <a class="fertig-btn fertig-btn--ghost" href="https://github.com/moji2002/fertig">Star on GitHub</a>
+    <a data-variant="primary" href="docs.html">Start building</a>
+    <a data-variant="ghost" href="https://github.com/moji2002/fertig">Star on GitHub</a>
   </p>
 </section>
 </main>

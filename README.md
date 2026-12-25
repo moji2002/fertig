@@ -25,10 +25,9 @@ Or use the CDN:
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css">
 ```
 
-The optional class and explicit-scheme layers are separate files:
+The optional explicit-scheme layer is a separate file:
 
 ```css
-@import "fertig-classes";
 @import "fertig-themes";
 ```
 
@@ -59,21 +58,6 @@ when a component needs additional behavior or anatomy:
   <span data-badge data-tone="warn">pending</span>
   <button type="submit">Review</button>
 </section>
-```
-
-## Optional fertig classes
-
-Load `fertig-classes.css` when class-based markup is more convenient. The layer
-includes `.fertig-btn`, `.fertig-icon-btn`, `.fertig-pill`, `.fertig-input`,
-`.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`,
-`.fertig-tabs`, and `.fertig-table`. The layer also carries syntax highlighting
-for hljs and Prism token classes, since highlighting requires classes from a
-highlighter anyway.
-
-```html
-<button class="fertig-btn fertig-btn--primary">Save</button>
-<span class="fertig-pill fertig-pill--pos">Active</span>
-<div class="fertig-card">Content</div>
 ```
 
 ## Utilities with Tailwind
@@ -122,9 +106,9 @@ npm run check:sizes # verify managed size claims
 npm run check:package
 ```
 
-The package publishes all six CSS outputs, this README, and the MIT license.
-The Astro documentation site uses the same fertig tokens, semantic hooks, and
-optional classes as the published package.
+The package publishes all four CSS outputs, this README, and the MIT license.
+The Astro documentation site uses the same fertig tokens and semantic hooks as
+the published package.
 
 ## License
 

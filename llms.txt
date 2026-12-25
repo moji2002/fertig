@@ -21,10 +21,9 @@ Or import the package:
 @import "fertig";
 ```
 
-Optional layers:
+Optional layer:
 
 ```css
-@import "fertig-classes";
 @import "fertig-themes";
 ```
 
@@ -58,25 +57,6 @@ Example:
   <span data-badge data-tone="warn">pending</span>
   <button type="submit">Review</button>
 </section>
-```
-
-## Optional fertig classes
-
-`fertig-classes.css` provides class-based alternatives without changing the
-semantic base. Available families include:
-
-- `.fertig-btn`, `.fertig-btn--primary`, `.fertig-btn--secondary`, `.fertig-btn--ghost`,
-  `.fertig-btn--outline`, `.fertig-btn--destructive`, and size/block variants.
-- `.fertig-icon-btn`, `.fertig-pill`, `.fertig-input`, `.fertig-textarea`.
-- `.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`.
-- `.fertig-tabs`, `.fertig-tab`, `.fertig-table`, `.fertig-dialog`, `.fertig-popover`.
-- `.fertig-switch`, `.fertig-tooltip`, `.fertig-avatar`, `.fertig-skeleton`, `.fertig-item`, `.fertig-menu`.
-- Syntax highlighting for hljs and Prism token classes.
-
-```html
-<button class="fertig-btn fertig-btn--primary">Save</button>
-<span class="fertig-pill fertig-pill--pos">Active</span>
-<div class="fertig-card">Content</div>
 ```
 
 ## Utilities with Tailwind
