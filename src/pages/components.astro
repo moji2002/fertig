@@ -382,14 +382,14 @@ const description = "Browse every element, component, and utility fertig styles,
           <form style="margin:0">
             <fieldset>
               <legend><label for="c-notes">Notes</label></legend>
-              <textarea class="fertig-textarea" id="c-notes" placeholder="Grows as you type…" rows="2"></textarea>
+              <textarea id="c-notes" placeholder="Grows as you type…" rows="2"></textarea>
             </fieldset>
           </form>
         </div>
         <p class="fertig-component-card__desc">Multi-line text input with optional resizing and field-sizing: content for auto-grow.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
   &lt;legend&gt;&lt;label for="t"&gt;Notes&lt;/label&gt;&lt;/legend&gt;
-  &lt;textarea class="fertig-textarea" id="t" placeholder="Type here…"&gt;&lt;/textarea&gt;
+  &lt;textarea id="t" placeholder="Type here…"&gt;&lt;/textarea&gt;
 &lt;/fieldset&gt;</code></div>
       </article>
 
@@ -563,11 +563,11 @@ const description = "Browse every element, component, and utility fertig styles,
         <div class="fertig-component-card__preview">
           <TabDemo prefix="catalogue-tabs" labels={["Preview", "Code", "Notes"]} label="Component example" />
         </div>
-        <p class="fertig-component-card__desc">fertig tab classes and ARIA provide the visual and semantic contract. JavaScript owns selected state, panel visibility, and arrow-key navigation.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-tabs" role="tablist" aria-label="View"&gt;
-  &lt;button class="fertig-tab" id="tab-preview" role="tab" aria-controls="panel-preview"
+        <p class="fertig-component-card__desc">ARIA roles provide the visual and semantic contract. JavaScript owns selected state, panel visibility, and arrow-key navigation.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;div role="tablist" aria-label="View"&gt;
+  &lt;button id="tab-preview" role="tab" aria-controls="panel-preview"
     aria-selected="true" tabindex="0"&gt;Preview&lt;/button&gt;
-  &lt;button class="fertig-tab" id="tab-code" role="tab" aria-controls="panel-code"
+  &lt;button id="tab-code" role="tab" aria-controls="panel-code"
     aria-selected="false" tabindex="-1"&gt;Code&lt;/button&gt;
 &lt;/div&gt;
 &lt;section id="panel-preview" role="tabpanel" aria-labelledby="tab-preview"&gt;…&lt;/section&gt;
@@ -600,8 +600,8 @@ const description = "Browse every element, component, and utility fertig styles,
         <div class="fertig-component-card__preview">
           <div style="margin:0">
             <button class="fertig-btn fertig-btn--outline" popovertarget="cc-menu">Menu ▾</button>
-            <div class="fertig-popover" popover id="cc-menu">
-              <menu class="fertig-menu">
+            <div popover id="cc-menu">
+              <menu>
                 <li><button>New file</button></li>
                 <li><button>Duplicate</button></li>
               </menu>
@@ -610,8 +610,8 @@ const description = "Browse every element, component, and utility fertig styles,
         </div>
         <p class="fertig-component-card__desc">Native popover API, anchored to the button with CSS anchor positioning. No JavaScript, no positioning library.</p>
         <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-btn--outline" popovertarget="menu"&gt;Menu ▾&lt;/button&gt;
-&lt;div class="fertig-popover" popover id="menu"&gt;
-  &lt;menu class="fertig-menu"&gt;&lt;li&gt;&lt;button&gt;New&lt;/button&gt;&lt;/li&gt;&lt;/menu&gt;
+&lt;div popover id="menu"&gt;
+  &lt;menu&gt;&lt;li&gt;&lt;button&gt;New&lt;/button&gt;&lt;/li&gt;&lt;/menu&gt;
 &lt;/div&gt;</code></div>
       </article>
 
@@ -622,10 +622,10 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="fertig-pill">feedback</span>
         </div>
         <div class="fertig-component-card__preview">
-          <p style="margin:0"><button class="fertig-btn fertig-tooltip" data-tooltip="One attribute, no JavaScript">Hover me</button></p>
+          <p style="margin:0"><button data-tooltip="One attribute, no JavaScript">Hover me</button></p>
         </div>
-        <p class="fertig-component-card__desc">The fertig tooltip class uses data-tooltip for a CSS-only hint. Keep equivalent accessible text for assistive tech.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;button class="fertig-btn fertig-tooltip" data-tooltip="Helpful tip"&gt;
+        <p class="fertig-component-card__desc">data-tooltip gives a CSS-only hint on hover and focus — no JavaScript. Keep equivalent accessible text for assistive tech.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;button data-tooltip="Helpful tip"&gt;
   Hover me
 &lt;/button&gt;</code></div>
       </article>
