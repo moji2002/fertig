@@ -3,63 +3,62 @@
    Everything here is delegated from the document, so the markup stays free of
    event attributes and the pages work with a strict Content-Security-Policy. */
 
-/* The only public schemes are the two explicit fertig color schemes. */
-const STORAGE_KEY = "fertig-theme";
-/* The picker markup is the single list of schemes; derive everything from it. */
-const themeOptions = [...document.querySelectorAll("[data-theme-pick]")];
-const BASE_THEMES = themeOptions.map(button => button.dataset.themePick);
-const THEME_LABELS = Object.fromEntries(themeOptions.map(button => [
-  button.dataset.themePick,
-  button.querySelector("span")?.textContent.trim(),
-]));
-const THEME_COLORS = Object.fromEntries(themeOptions.map(button => [
-  button.dataset.themePick,
-  button.dataset.color,
-]));
-const currentTheme = () => {
-  const theme = document.documentElement.dataset.theme;
-  return BASE_THEMES.includes(theme) ? theme : "dark";
+/* Theme settings — four levels that compose: mode (light/dark), color,
+   style, and corner radius. The picker markup is the single list of
+   options; everything derives from it. The head bootstrap in the layout
+   applies the stored choices before first paint. */
+const ROOT = document.documentElement;
+const STORAGE = {
+  mode: "fertig-mode",
+  color: "fertig-color",
+  style: "fertig-theme",
+  radius: "fertig-radius",
 };
 const themeButton = document.querySelector("[data-theme-toggle]");
+const themeGroups = [
+  { picker: "[data-mode-pick]", data: "modePick", attr: "data-mode", key: STORAGE.mode },
+  { picker: "[data-color-pick]", data: "colorPick", attr: "data-color", key: STORAGE.color },
+  { picker: "[data-style-pick]", data: "stylePick", attr: "data-theme", key: STORAGE.style },
+  { picker: "[data-radius-pick]", data: "radiusPick", attr: "data-radius", key: STORAGE.radius },
+].map(group => ({
+  ...group,
+  buttons: [...document.querySelectorAll(group.picker)],
+}));
 
-const syncThemeMenu = () => {
-  const theme = currentTheme();
-  document.querySelectorAll("[data-theme-pick]").forEach(button => {
-    button.setAttribute("aria-checked", String(button.dataset.themePick === theme));
-  });
+const syncThemeUI = () => {
+  for (const group of themeGroups) {
+    const current = ROOT.getAttribute(group.attr) || "";
+    group.buttons.forEach(button => {
+      button.setAttribute("aria-pressed", String((button.dataset[group.data] || "") === current));
+    });
+  }
   const themeColor = document.getElementById("theme-color");
-  if (themeColor) themeColor.content = THEME_COLORS[theme] || "#1a1c19";
-  if (themeButton) {
-    const label = THEME_LABELS[theme];
-    themeButton.setAttribute("aria-label", label
-      ? `Choose a colour theme — currently ${label}`
-      : "Choose a colour theme");
+  if (themeColor) {
+    const mode = ROOT.getAttribute("data-mode") || "dark";
+    const color = themeGroups[1].buttons.find(button =>
+      button.dataset.colorPick === ROOT.getAttribute("data-color"));
+    themeColor.content = color
+      ? (mode === "light" ? color.dataset.light : color.dataset.dark)
+      : mode === "light" ? "#f4f4f3" : "#1a1c19";
   }
 };
-addEventListener("DOMContentLoaded", syncThemeMenu);
+addEventListener("DOMContentLoaded", syncThemeUI);
 
-/* Pick a theme from the menu. The theme lives on <html data-theme>, so fertig
-   does the restyling — this only moves the attribute and remembers the choice
-   for the next visit. Transitions are cut for the one frame the palette flips
-   in, the same frame-rule the old day/night toggle used. */
+/* Pick a setting. The attributes live on <html>, so fertig does the
+   restyling — this only moves them and remembers the choices. */
 addEventListener("click", e => {
-  const pick = e.target.closest("[data-theme-pick]");
-  if (!pick) return;
-  const root = document.documentElement;
-  const next = pick.dataset.themePick;
-  if (!BASE_THEMES.includes(next)) return;
-  if (next !== root.dataset.theme) {
-    root.dataset.themeSwitching = "";
-    root.dataset.theme = next;
-    try { localStorage.setItem(STORAGE_KEY, next); } catch {}
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      delete root.dataset.themeSwitching;
-    }));
+  for (const group of themeGroups) {
+    const button = e.target.closest(group.picker);
+    if (!button) continue;
+    const value = button.dataset[group.data] || "";
+    if (value) ROOT.setAttribute(group.attr, value);
+    else ROOT.removeAttribute(group.attr);
+    try { localStorage.setItem(group.key, value); } catch {}
+    syncThemeUI();
+    /* page-specific previews can react to the theme change */
+    dispatchEvent(new Event("themechange"));
+    return;
   }
-  syncThemeMenu();
-  /* page-specific previews can react to the theme change */
-  dispatchEvent(new Event("themechange"));
-  pick.closest("[popover]")?.hidePopover?.();
 });
 
 /* Keep aria-expanded truthful while the native popover toggles itself open. */
@@ -329,7 +328,10 @@ addEventListener("DOMContentLoaded", () => {
     },
   ];
   const themesToggle = playground.querySelector("[data-pg-themes]");
-  const themeSelect = playground.querySelector("[data-pg-theme]");
+  const modeSelect = playground.querySelector("[data-pg-mode]");
+  const colorSelect = playground.querySelector("[data-pg-color]");
+  const styleSelect = playground.querySelector("[data-pg-style]");
+  const radiusSelect = playground.querySelector("[data-pg-radius]");
   const resetButton = playground.querySelector("[data-pg-reset]");
   const initialHtml = htmlEditor.value;
   const initialCss = cssEditor.value;
@@ -355,8 +357,9 @@ addEventListener("DOMContentLoaded", () => {
     }
     const origins = [...new Set(sheets.map(sheet => sheet.origin))].join(" ");
     const policy = `default-src 'none'; style-src 'unsafe-inline' ${origins}; form-action 'none'; base-uri 'none'`;
+    const attr = (name, value) => value ? ` ${name}="${value}"` : "";
     preview.srcdoc = `<!doctype html>
-<html data-theme="${themeSelect?.value || "dark"}">
+<html data-mode="${modeSelect?.value || "dark"}"${attr("data-color", colorSelect?.value)}${attr("data-theme", styleSelect?.value)}${attr("data-radius", radiusSelect?.value)}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -379,14 +382,17 @@ addEventListener("DOMContentLoaded", () => {
   };
   editors.forEach(({ editor }) =>
     editor.addEventListener("input", scheduleUpdate));
-  [themesToggle, themeSelect].forEach(control =>
+  [themesToggle, modeSelect, colorSelect, styleSelect, radiusSelect].forEach(control =>
     control?.addEventListener("input", render));
 
   resetButton?.addEventListener("click", () => {
     htmlEditor.value = initialHtml;
     cssEditor.value = initialCss;
     if (themesToggle) themesToggle.checked = false;
-    if (themeSelect) themeSelect.value = "dark";
+    if (modeSelect) modeSelect.value = "dark";
+    [colorSelect, styleSelect, radiusSelect].forEach(select => {
+      if (select) select.value = "";
+    });
     update();
   });
 

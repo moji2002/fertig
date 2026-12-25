@@ -1,5 +1,5 @@
 ---
-import { themes } from "../lib/themes";
+import { modes, colors, styles, radii } from "../lib/themes";
 
 interface Props {
   active?: "index" | "docs" | "components" | "blocks" | "playground";
@@ -32,22 +32,54 @@ const links = [
       data-variant="outline" class="fertig-theme-toggle"
       data-theme-toggle
       popovertarget="theme-menu"
-      aria-haspopup="menu"
+      aria-haspopup="dialog"
       aria-expanded="false"
-      aria-label="Choose a colour theme"
+      aria-label="Theme settings"
     >
       <svg class="icon" aria-hidden="true"><use href="icons.svg#palette"></use></svg>
       <span>Theme</span>
       <i class="fertig-theme-swatch" aria-hidden="true"></i>
     </button>
-    <div id="theme-menu" class="fertig-theme-menu" popover="auto" role="menu" aria-label="Colour themes">
-      {themes.map((theme) => (
-        <button type="button" class="fertig-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={theme.name} data-color={theme.color}>
-          <i class="fertig-theme-swatch" style={`background:${theme.color}`} aria-hidden="true"></i>
-          <span>{theme.label}</span>
-          <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
-        </button>
-      ))}
+    <div id="theme-menu" class="fertig-theme-menu" popover="auto" aria-label="Theme settings">
+      <section class="fertig-theme-group" aria-label="Mode">
+        <h3 class="fertig-theme-group__title">Mode</h3>
+        <div class="fertig-theme-row">
+          <button type="button" data-mode-pick="" aria-pressed="false">Auto</button>
+          {modes.map((mode) => (
+            <button type="button" data-mode-pick={mode.name} aria-pressed="false">{mode.label}</button>
+          ))}
+        </div>
+      </section>
+      <section class="fertig-theme-group" aria-label="Color">
+        <h3 class="fertig-theme-group__title">Color</h3>
+        <div class="fertig-theme-row">
+          <button type="button" data-color-pick="" aria-pressed="false">Default</button>
+          {colors.map((color) => (
+            <button type="button" data-color-pick={color.name} data-light={color.light} data-dark={color.dark} aria-pressed="false">
+              <i class="fertig-theme-swatch" style={`background:light-dark(${color.light}, ${color.dark})`} aria-hidden="true"></i>
+              <span>{color.label}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+      <section class="fertig-theme-group" aria-label="Style">
+        <h3 class="fertig-theme-group__title">Style</h3>
+        <div class="fertig-theme-row">
+          <button type="button" data-style-pick="" aria-pressed="false">Default</button>
+          {styles.map((style) => (
+            <button type="button" data-style-pick={style.name} aria-pressed="false">{style.label}</button>
+          ))}
+        </div>
+      </section>
+      <section class="fertig-theme-group" aria-label="Corners">
+        <h3 class="fertig-theme-group__title">Corners</h3>
+        <div class="fertig-theme-row">
+          <button type="button" data-radius-pick="" aria-pressed="false">Default</button>
+          {radii.map((radius) => (
+            <button type="button" data-radius-pick={radius.name} aria-pressed="false">{radius.label}</button>
+          ))}
+        </div>
+      </section>
     </div>
   </div>
   <a class="fertig-topbar__github" href="https://github.com/moji2002/fertig">

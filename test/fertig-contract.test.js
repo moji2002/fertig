@@ -17,19 +17,32 @@ test('fertig tokens replace the old visual contract', () => {
 });
 
 test('the theme entry point exists', () => {
-  assert.match(themes, /data-theme="light"/);
-  assert.match(themes, /data-theme="dark"/);
+  assert.match(themes, /data-mode="light"/);
+  assert.match(themes, /data-mode="dark"/);
 });
 
-test('twenty-five explicit themes ship', () => {
+test('eleven colors ship with light and dark values', () => {
   for (const name of [
-    'light', 'dark', 'ocean', 'ember', 'violet',
-    'graphite', 'lagoon', 'obsidian', 'paper', 'mint',
-    'lavender', 'blush', 'sky', 'fog', 'sakura',
-    'moss', 'noir', 'solar', 'arctic', 'terracotta',
-    'vintage', 'spartan', 'gilded', 'faceted', 'dial-up',
+    'ocean', 'ember', 'violet', 'graphite', 'lagoon', 'paper',
+    'mint', 'blush', 'moss', 'noir', 'solar',
   ]) {
-    assert.match(themes, new RegExp(`data-theme="${name}"`), `${name} missing from fertig-themes.css`);
+    const body = themes.match(new RegExp(`:root\\[data-color="${name}"\\]\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+    assert.ok(body, `${name} missing from fertig-themes.css`);
+    assert.match(body, /--fertig-bg:\s*light-dark\(/, `${name} bg should use light-dark()`);
+  }
+});
+
+test('style themes and corner radius config ship', () => {
+  for (const name of ['editorial', 'vintage', 'spartan', 'faceted', 'dial-up']) {
+    assert.match(themes, new RegExp(`:root\\[data-theme="${name}"\\]`), `${name} missing`);
+  }
+  assert.match(themes, /data-theme="editorial"[\s\S]*?--fertig-font-sans:\s*Georgia/);
+  for (const name of ['none', 'sm', 'md', 'lg']) {
+    assert.match(themes, new RegExp(`:root\\[data-radius="${name}"\\]`), `radius ${name} missing`);
+  }
+  const none = themes.match(/:root\[data-radius="none"\]\s*\{([^}]*)\}/)?.[1] ?? '';
+  for (const token of ['r-xs', 'r-sm', 'r-md', 'r-lg', 'r-pill']) {
+    assert.match(none, new RegExp(`--fertig-${token}:\\s*0\\b`), `radius none should zero ${token}`);
   }
 });
 
@@ -70,26 +83,40 @@ test('fertig semantic color pairs clear WCAG AA', () => {
   }
 });
 
-test('every tinted theme clears WCAG AA', () => {
+test('every color clears WCAG AA in both modes', () => {
+  const neutrals = {
+    light: { ink: '#0a0a0a', muted: '#6f6f6f' },
+    dark: { ink: '#f0eee8', muted: '#999790' },
+  };
   let checked = 0;
-  for (const [, name, body] of themes.matchAll(/:root\[data-theme="([^"]+)"\]\s*\{([^}]*)\}/g)) {
-    const token = tokenName => body.match(new RegExp(`--fertig-${tokenName}:\\s*(#[0-9a-f]{6})`))?.[1];
-    const bg = token('bg');
-    if (!bg) continue; // light/dark only set color-scheme; their pairs are covered above
-    const pairs = [
-      [token('ink'), bg, 'ink/bg'],
-      [token('ink-2'), token('surface'), 'ink-2/surface'],
-      [token('muted'), bg, 'muted/bg'],
-      [token('accent-solid'), bg, 'accent-solid/bg'],
-      [token('accent-ink'), token('accent'), 'accent-ink/accent'],
+  for (const [, name, body] of themes.matchAll(/:root\[data-color="([^"]+)"\]\s*\{([^}]*)\}/g)) {
+    const pair = tokenName => {
+      const match = body.match(new RegExp(`--fertig-${tokenName}:\\s*light-dark\\((#[0-9a-f]{6}), (#[0-9a-f]{6})\\)`));
+      return match ? [match[1], match[2]] : [null, null];
+    };
+    const [bgLight, bgDark] = pair('bg');
+    const [solidLight, solidDark] = pair('accent-solid');
+    const [accentLight, accentDark] = pair('accent');
+    const [accentInkLight, accentInkDark] = pair('accent-ink');
+    const modes = [
+      ['light', neutrals.light, bgLight, solidLight, accentLight, accentInkLight],
+      ['dark', neutrals.dark, bgDark, solidDark, accentDark, accentInkDark],
     ];
-    for (const [foreground, background, label] of pairs) {
-      assert.ok(contrast(foreground, background) >= 4.5,
-        `${name} ${label}: ${foreground} on ${background} has contrast ${contrast(foreground, background).toFixed(2)}`);
+    for (const [mode, neutral, bg, solid, accent, accentInk] of modes) {
+      const pairs = [
+        [neutral.ink, bg, 'ink/bg'],
+        [neutral.muted, bg, 'muted/bg'],
+        [solid, bg, 'accent-solid/bg'],
+        [accentInk, accent, 'accent-ink/accent'],
+      ];
+      for (const [foreground, background, label] of pairs) {
+        assert.ok(contrast(foreground, background) >= 4.5,
+          `${name} ${mode} ${label}: ${foreground} on ${background} has contrast ${contrast(foreground, background).toFixed(2)}`);
+      }
     }
     checked += 1;
   }
-  assert.equal(checked, 23, 'expected twenty-three tinted themes');
+  assert.equal(checked, 11, 'expected eleven colors');
 });
 
 test('shape themes restyle radii, shadows, and fonts', () => {

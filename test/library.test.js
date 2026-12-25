@@ -41,8 +41,8 @@ test('disabled buttons cannot retain an enabled filled treatment', () => {
 test('fertig controls use compact geometry and explicit scheme names', () => {
   assert.match(css, /border-radius:\s*var\(--fertig-r-pill\)/);
   assert.match(css, /min-height:\s*36px/);
-  assert.match(themes, /data-theme="light"/);
-  assert.match(themes, /data-theme="dark"/);
+  assert.match(themes, /data-mode="light"/);
+  assert.match(themes, /data-mode="dark"/);
   assert.doesNotMatch(themes, /data-theme=["']?(?:forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)/);
 });
 

@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
-import { themes } from "../lib/themes";
+import { modes, colors, styles, radii } from "../lib/themes";
 import { site } from "../lib/site";
 ---
 
@@ -16,11 +16,33 @@ import { site } from "../lib/site";
       <strong>HTML</strong>
       <label class="pg-check"><input type="checkbox" data-pg-themes> themes layer</label>
       <label class="pg-check">
-        Theme
-        <select data-pg-theme aria-label="Preview theme">
-          {themes.map((theme) => (
-            <option value={theme.name} selected={theme.name === "dark"}>{theme.label}</option>
+        Mode
+        <select data-pg-mode aria-label="Preview mode">
+          <option value="">Auto</option>
+          {modes.map((mode) => (
+            <option value={mode.name} selected={mode.name === "dark"}>{mode.label}</option>
           ))}
+        </select>
+      </label>
+      <label class="pg-check">
+        Color
+        <select data-pg-color aria-label="Preview color">
+          <option value="">Default</option>
+          {colors.map((color) => <option value={color.name}>{color.label}</option>)}
+        </select>
+      </label>
+      <label class="pg-check">
+        Style
+        <select data-pg-style aria-label="Preview style">
+          <option value="">Default</option>
+          {styles.map((style) => <option value={style.name}>{style.label}</option>)}
+        </select>
+      </label>
+      <label class="pg-check">
+        Corners
+        <select data-pg-radius aria-label="Preview corners">
+          <option value="">Default</option>
+          {radii.map((radius) => <option value={radius.name}>{radius.label}</option>)}
         </select>
       </label>
       <button type="button" data-size="sm" class="pg-reset" data-pg-reset>Reset</button>

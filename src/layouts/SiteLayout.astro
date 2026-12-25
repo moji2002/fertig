@@ -2,7 +2,7 @@
 import PageHeader from "../components/PageHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteTopbar from "../components/SiteTopbar.astro";
-import { themes } from "../lib/themes";
+import { modes, colors, styles, radii } from "../lib/themes";
 import { site } from "../lib/site";
 
 interface Props {
@@ -60,17 +60,26 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
     <meta name="twitter:image:alt" content="fertig — write HTML, it comes out finished" />
 
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <script define:vars={{ themes }}>
-      try {
-        const savedTheme = localStorage.getItem("fertig-theme");
-        const names = themes.map(theme => theme.name);
-        document.documentElement.dataset.theme =
-          names.includes(savedTheme) ? savedTheme : "dark";
-      } catch {
-        document.documentElement.dataset.theme = "dark";
-      }
-      const current = themes.find(theme => theme.name === document.documentElement.dataset.theme);
-      document.getElementById("theme-color").content = current ? current.color : "#1a1c19";
+    <script define:vars={{ modes, colors, styles, radii }}>
+      const root = document.documentElement;
+      const read = key => {
+        try { return localStorage.getItem(key); } catch { return null; }
+      };
+      const apply = (key, attr, allowed, fallback) => {
+        const value = read(key);
+        const next = allowed.includes(value) ? value : fallback;
+        if (next) root.setAttribute(attr, next);
+        else root.removeAttribute(attr);
+      };
+      apply("fertig-mode", "data-mode", modes.map(mode => mode.name), "dark");
+      apply("fertig-color", "data-color", colors.map(color => color.name), "");
+      apply("fertig-theme", "data-theme", styles.map(style => style.name), "");
+      apply("fertig-radius", "data-radius", radii.map(radius => radius.name), "");
+      const mode = root.getAttribute("data-mode");
+      const color = colors.find(item => item.name === root.getAttribute("data-color"));
+      document.getElementById("theme-color").content = color
+        ? color[mode]
+        : mode === "light" ? "#f4f4f3" : "#1a1c19";
     </script>
     <link rel="stylesheet" href={`fertig.css?v=${site.hashes.fertig}`} />
     <link rel="stylesheet" href={`fertig-themes.css?v=${site.hashes.themes}`} />

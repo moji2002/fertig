@@ -49,7 +49,7 @@ const schema = {
     <div><dt>9.2 KB</dt><dd>gzipped</dd></div>
     <div><dt>0</dt><dd>JavaScript</dd></div>
     <div><dt>55</dt><dd>components</dd></div>
-    <div><dt>25</dt><dd>themes</dd></div>
+    <div><dt>4</dt><dd>theme levels</dd></div>
   </dl>
 </header>
 
@@ -128,12 +128,10 @@ const schema = {
 
 <section class="fertig-landing-section" id="themes" aria-labelledby="themes-title">
   <p class="fertig-sc">THEMES</p>
-  <h2 id="themes-title">Twenty-five themes, every design token exposed</h2>
-  <p>Pick from twenty-five explicit schemes — light, dark, and twenty-three tints, from spartan and faceted to a little dial-up — with a single attribute. Every color, radius, shadow, and font is a token you can override.</p>
-  <pre><code class="language-css">:root &#123;
-  --fertig-accent-solid: #5b6a3e;
-  --fertig-r-sm: 8px;
-&#125;</code></pre>
+  <h2 id="themes-title">Themes in four levels, every token exposed</h2>
+  <p>Compose mode (light or dark), color (eleven families, each in both modes), style (editorial, vintage, spartan, faceted, dial-up), and corners (none, small, medium, large) with data attributes — no classes, no JavaScript required.</p>
+  <pre><code class="language-html">&lt;html data-mode="dark" data-color="ocean"
+      data-theme="editorial" data-radius="sm"&gt;</code></pre>
   <p class="fertig-actions">
     <a data-variant="outline" href="playground.html">Open the playground</a>
   </p>
