@@ -363,6 +363,15 @@ body > * { margin: 0; padding-inline: 0; }
   .pg-panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Syntax tokens — site.js runs highlight.js; these rules give its spans
+   color from fertig tokens, so both schemes stay automatic. */
+.hljs-comment, .hljs-quote { color: var(--fertig-muted); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-meta, .hljs-bullet, .hljs-link, .hljs-doctype { color: var(--fertig-info-ink); }
+.hljs-string, .hljs-regexp, .hljs-addition, .hljs-template-tag { color: var(--fertig-pos-ink); }
+.hljs-number, .hljs-literal { color: var(--fertig-warn-ink); }
+.hljs-name, .hljs-selector-id, .hljs-selector-class, .hljs-deletion { color: var(--fertig-neg-ink); }
+.hljs-title, .hljs-built_in, .hljs-type { color: var(--fertig-accent-solid); }
+
 @media (width <= 46rem) {
   .fertig-component-grid { grid-template-columns: minmax(0, 1fr); }
   .fertig-component-toolbar { align-items: stretch; }

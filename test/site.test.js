@@ -93,6 +93,22 @@ test('every code example declares its language and uses one highlighter', () => 
   assert.equal((script.match(/hljs\.highlight(?:Element)?\(/g) || []).length, 1);
 });
 
+test('syntax tokens are themed with fertig colors', () => {
+  const css = read('site.css');
+  const pairs = [
+    ['.hljs-comment', 'var(--fertig-muted)'],
+    ['.hljs-keyword', 'var(--fertig-info-ink)'],
+    ['.hljs-string', 'var(--fertig-pos-ink)'],
+    ['.hljs-number', 'var(--fertig-warn-ink)'],
+    ['.hljs-name', 'var(--fertig-neg-ink)'],
+    ['.hljs-title', 'var(--fertig-accent-solid)'],
+  ];
+  for (const [selector, color] of pairs) {
+    const rule = css.split('}').find(block => block.includes(selector));
+    assert.ok(rule && rule.includes(color), `${selector} should use ${color}`);
+  }
+});
+
 test('the catalogue retains accessible form and list primitives', () => {
   const source = read('src/pages/components.astro');
   assert.match(source, /data-name="checkbox radio switch toggle"/);
