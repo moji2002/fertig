@@ -83,10 +83,72 @@ const highlightCode = (code, source = code.textContent, language = codeLanguage(
   return true;
 };
 
+/* Single-line HTML snippets are hard to read. Pretty-print them for display
+   (and copying) before highlight.js tokenizes them; multi-line sources and
+   other languages pass through untouched. Inline phrasing content stays on
+   one line, block children get indented. */
+const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+const INLINE_TAGS = new Set(["a", "abbr", "b", "bdi", "bdo", "cite", "code", "data", "dfn", "em", "i", "kbd", "mark", "q", "s", "samp", "small", "span", "strong", "sub", "sup", "time", "u", "var"]);
+
+const formatHtml = source => {
+  if (source.includes("\n") || !source.includes("<")) return source;
+  const tokens = source.match(/<(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/g) ?? [];
+  let position = 0;
+  const parseNodes = nested => {
+    const nodes = [];
+    while (position < tokens.length) {
+      const token = tokens[position];
+      if (token.startsWith("</")) {
+        if (nested) return nodes;
+        position += 1;
+        continue;
+      }
+      const tag = token.match(/^<([a-zA-Z][a-zA-Z0-9-]*)/);
+      if (!tag) {
+        nodes.push({ text: token });
+        position += 1;
+        continue;
+      }
+      const name = tag[1].toLowerCase();
+      position += 1;
+      if (VOID_TAGS.has(name) || token.endsWith("/>")) {
+        nodes.push({ tag: token });
+        continue;
+      }
+      const children = parseNodes(true);
+      if (tokens[position]?.startsWith("</")) position += 1;
+      nodes.push({ name, open: token, children });
+    }
+    return nodes;
+  };
+  const nodes = parseNodes(false).filter(node => node.text === undefined || node.text.trim());
+  const serializeInline = node => {
+    if (node.text !== undefined) return node.text;
+    if (node.tag !== undefined) return node.tag;
+    return `${node.open}${node.children.map(serializeInline).join("")}</${node.name}>`;
+  };
+  const serialize = (node, level) => {
+    const pad = "  ".repeat(level);
+    if (node.tag !== undefined) return pad + node.tag;
+    const significant = node.children.filter(child => child.text === undefined || child.text.trim());
+    const inline = significant.every(child =>
+      child.text !== undefined || child.tag !== undefined || INLINE_TAGS.has(child.name));
+    if (inline) return `${pad}${serializeInline(node)}`;
+    const inner = significant.map(child =>
+      child.text !== undefined ? `${pad}  ${child.text.trim()}` : serialize(child, level + 1)).join("\n");
+    return `${pad}${node.open}\n${inner}\n${pad}</${node.name}>`;
+  };
+  if (nodes.every(node => node.text !== undefined || INLINE_TAGS.has(node.name))) return source;
+  return nodes.map(node => node.text !== undefined ? node.text.trim() : serialize(node, 0)).join("\n");
+};
+
 addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(
     "pre > code:not([data-highlighted]), .fertig-component-card__code > code:not([data-highlighted])",
-  ).forEach(code => highlightCode(code));
+  ).forEach(code => {
+    if (codeLanguage(code) === "html") code.textContent = formatHtml(code.textContent);
+    highlightCode(code);
+  });
 });
 
 /* Every catalogue card gets the same progressively enhanced copy action. The
