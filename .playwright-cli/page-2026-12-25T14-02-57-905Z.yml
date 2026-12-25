@@ -1,0 +1,100 @@
+- generic [active] [ref=f10e1]:
+  - navigation "Primary" [ref=f10e2]:
+    - link [ref=f10e3] [cursor=pointer]:
+      - /url: index.html
+      - strong [ref=f10e4]: Canopy
+    - list [ref=f10e5]:
+      - listitem [ref=f10e6]:
+        - link "Features" [ref=f10e7] [cursor=pointer]:
+          - /url: "#features"
+      - listitem [ref=f10e8]:
+        - link "Pricing" [ref=f10e9] [cursor=pointer]:
+          - /url: "#pricing"
+      - listitem [ref=f10e10]:
+        - link "FAQ" [ref=f10e11] [cursor=pointer]:
+          - /url: "#faq"
+    - paragraph [ref=f10e12]:
+      - link [ref=f10e13] [cursor=pointer]:
+        - /url: "#pricing"
+        - button "Get started" [ref=f10e14]
+  - main [ref=f10e15]:
+    - generic [ref=f10e16]:
+      - heading "Your garden, organized" [level=1] [ref=f10e17]
+      - paragraph [ref=f10e18]: Canopy is the calm way to plan beds, track watering, and grow something beautiful.
+      - paragraph [ref=f10e19]:
+        - link [ref=f10e20] [cursor=pointer]:
+          - /url: "#pricing"
+          - button "Start growing free" [ref=f10e21]
+        - link [ref=f10e22] [cursor=pointer]:
+          - /url: "#features"
+          - button "See features" [ref=f10e23]
+      - img "Canopy dashboard preview" [ref=f10e25]
+    - generic [ref=f10e26]:
+      - heading "Everything a garden needs" [level=2] [ref=f10e27]
+      - generic [ref=f10e28]:
+        - generic [ref=f10e29]:
+          - heading "Bed planner" [level=3] [ref=f10e30]
+          - paragraph [ref=f10e31]: Drag plants into beds and see spacing warnings before you plant.
+        - generic [ref=f10e32]:
+          - heading "Watering schedule" [level=3] [ref=f10e33]
+          - paragraph [ref=f10e34]: Smart reminders based on soil, season, and weather.
+        - generic [ref=f10e35]:
+          - heading "Growth journal" [level=3] [ref=f10e36]
+          - paragraph [ref=f10e37]: Photos and notes for every plant, every week.
+    - generic [ref=f10e38]:
+      - heading "By the numbers" [level=2] [ref=f10e39]
+      - generic [ref=f10e40]:
+        - generic [ref=f10e41]:
+          - term [ref=f10e42]: Gardeners
+          - definition [ref=f10e43]: 32K
+        - generic [ref=f10e44]:
+          - term [ref=f10e45]: Plants tracked
+          - definition [ref=f10e46]: 1.2M
+        - generic [ref=f10e47]:
+          - term [ref=f10e48]: Harvests logged
+          - definition [ref=f10e49]: 860K
+    - generic [ref=f10e50]:
+      - heading "Loved by gardeners" [level=2] [ref=f10e51]
+      - generic [ref=f10e52]:
+        - generic [ref=f10e53]: "\"I stopped killing my herbs. Canopy actually remembers to water them.\""
+        - generic [ref=f10e54]: "\"The bed planner paid for itself in one season.\""
+        - generic [ref=f10e55]: "\"Finally, an app that feels like a garden and not a spreadsheet.\""
+    - generic [ref=f10e56]:
+      - heading "Pricing" [level=2] [ref=f10e57]
+      - generic [ref=f10e58]:
+        - generic [ref=f10e59]:
+          - generic [ref=f10e60]: Sprout
+          - heading "$0" [level=3] [ref=f10e61]
+          - list [ref=f10e62]:
+            - listitem [ref=f10e63]: 3 beds
+            - listitem [ref=f10e64]: 10 plants
+            - listitem [ref=f10e65]: Watering reminders
+          - button "Choose Sprout" [ref=f10e67] [cursor=pointer]
+        - generic [ref=f10e68]:
+          - generic [ref=f10e69]:
+            - text: Grow
+            - generic [ref=f10e70]: popular
+          - heading "$8 / month" [level=3] [ref=f10e71]
+          - list [ref=f10e72]:
+            - listitem [ref=f10e73]: Unlimited beds
+            - listitem [ref=f10e74]: Unlimited plants
+            - listitem [ref=f10e75]: Growth journal
+          - button "Choose Grow" [ref=f10e77] [cursor=pointer]
+        - generic [ref=f10e78]:
+          - generic [ref=f10e79]: Forest
+          - heading "$19 / month" [level=3] [ref=f10e80]
+          - list [ref=f10e81]:
+            - listitem [ref=f10e82]: Everything in Grow
+            - listitem [ref=f10e83]: Shared family gardens
+            - listitem [ref=f10e84]: Priority support
+          - button "Choose Forest" [ref=f10e86] [cursor=pointer]
+    - generic [ref=f10e87]:
+      - heading "FAQ" [level=2] [ref=f10e88]
+      - group [ref=f10e89]:
+        - generic "▸ Is Canopy free?" [ref=f10e90] [cursor=pointer]
+      - group [ref=f10e91]:
+        - generic "▸ Does it work offline?" [ref=f10e92] [cursor=pointer]
+      - group [ref=f10e93]:
+        - generic "▸ Can I export my data?" [ref=f10e94] [cursor=pointer]
+  - contentinfo [ref=f10e95]:
+    - paragraph [ref=f10e96]: Canopy — grow something beautiful. Built with fertig.

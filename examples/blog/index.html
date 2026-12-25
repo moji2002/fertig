@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fieldnotes — a fertig blog example</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../fertig.css">
+</head>
+<body>
+  <nav aria-label="Primary">
+    <a href="index.html"><strong>Fieldnotes</strong></a>
+    <ul>
+      <li><a href="#latest" aria-current="page">Latest</a></li>
+      <li><a href="#archive">Archive</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <article>
+      <header>
+        <h1>Designing classless interfaces that feel finished</h1>
+        <p><small>By Ada Morris · <time datetime="2026-12-20">December 20, 2026</time> · 6 min read</small></p>
+      </header>
+
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='400'%3E%3Crect width='960' height='400' fill='%235b6a3e'/%3E%3Ccircle cx='480' cy='200' r='120' fill='%23dde3cf'/%3E%3C/svg%3E" alt="Abstract editorial illustration" width="960" height="400">
+        <figcaption>A classless layout needs no wrapper classes to look intentional.</figcaption>
+      </figure>
+
+      <p>Most interfaces are built from utility classes until the markup looks like a
+        weather report. This article explores a different approach: style the elements
+        you already have and let the content carry the design.</p>
+
+      <h2>Start with semantics</h2>
+      <p>A <code>&lt;button&gt;</code> should look like a button because it is one, not
+        because you added <code>class="btn btn-primary"</code>. Native elements carry
+        their own affordances.</p>
+
+      <blockquote>
+        <p>Good default styles are a form of editorial judgment. They tell the reader
+          what matters before a single class is applied.</p>
+      </blockquote>
+
+      <h2>When classes help</h2>
+      <p>Sometimes you need anatomy. A card with a header and footer, a badge with a
+        status tone — these benefit from a small hook rather than a utility soup.</p>
+      <pre><code>&lt;section data-card&gt;
+  &lt;header&gt;Invoices&lt;/header&gt;
+  &lt;span data-badge data-tone="warn"&gt;pending&lt;/span&gt;
+&lt;/section&gt;</code></pre>
+
+      <h2>Reading rhythm</h2>
+      <p>Measure matters more than decoration. Seventy characters per line, generous
+        line height, and a muted color for secondary text.</p>
+      <table>
+        <thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Line length</td><td align="right">~70ch</td><td>Comfortable reading</td></tr>
+          <tr><td>Line height</td><td align="right">1.6</td><td>Less eye strain</td></tr>
+          <tr><td>Muted text</td><td align="right">#6f6f6f</td><td>WCAG AA on light</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Total variables</td><td align="right">3</td></tr></tfoot>
+      </table>
+
+      <hr>
+
+      <h2 id="comments">Comments</h2>
+      <div data-item>
+        <span data-avatar>JM</span>
+        <div><strong>Jules Martin</strong><p>The point about editorial judgment stuck with me.</p></div>
+      </div>
+      <div data-item>
+        <span data-avatar>SK</span>
+        <div><strong>Sora Kim</strong><p>Tried it on our docs site. Zero regrets.</p></div>
+      </div>
+
+      <h2 id="about">Get the next issue</h2>
+      <form>
+        <div data-field>
+          <label for="news-email">Email address</label>
+          <input id="news-email" type="email" placeholder="you@example.com" required>
+          <small>One email a month. No spam, ever.</small>
+        </div>
+        <p><button type="submit">Subscribe</button></p>
+      </form>
+    </article>
+  </main>
+
+  <footer>
+    <p>Fieldnotes — built with <a href="https://github.com/moji2002/fertig">fertig</a>. No classes were harmed.</p>
+  </footer>
+</body>
+</html>

@@ -65,3 +65,20 @@ test('old visual class aliases are not shipped', () => {
     assert.doesNotMatch(file, /\.grid\s*[{,]/);
   }
 });
+
+test('input group buttons keep a visible text color', () => {
+  const rule = css.match(/\[data-input-group\] > button \{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(rule, 'missing input group button rule');
+  assert.match(rule, /background:\s*transparent/);
+  assert.match(rule, /color:\s*var\(--sage-ink\)/);
+});
+
+test('card children do not double their margins inside the flex gap', () => {
+  assert.match(css, /\[data-card\] > \* \{ margin-block: 0; \}/);
+  assert.match(css, /\[data-card\] > footer \{ margin-top: auto/);
+});
+
+test('popover menu reset is scoped to menu containers', () => {
+  assert.doesNotMatch(css, /\[popover\] :is\(a, button\):not\(:disabled\)/);
+  assert.match(css, /\[popover\] :is\(ul, menu, \[role=menu\]\) :is\(a, button\):not\(:disabled\)/);
+});

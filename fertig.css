@@ -1,4 +1,4 @@
-/*! fertig v6.0.6 — Sage plain-CSS interface system. MIT */
+/*! fertig v6.0.8 — Sage plain-CSS interface system. MIT */
 
 /* A clean Sage-inspired contract for semantic HTML. No legacy token aliases,
    named-theme compatibility, runtime code, or consumer build step. */
@@ -296,7 +296,7 @@
   [data-input-group] { display: flex; align-items: center; inline-size: 100%; overflow: clip; background: var(--sage-surface); border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-sm); }
   [data-input-group] > :is(input, select, textarea) { flex: 1 1 auto; min-inline-size: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: 0; }
   [data-input-group] > :where(span, small, output) { flex: none; padding-inline: .75em; color: var(--sage-muted); white-space: nowrap; }
-  [data-input-group] > button { align-self: stretch; min-width: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  [data-input-group] > button { align-self: stretch; min-width: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--sage-ink); }
   [data-input-group]:focus-within { border-color: var(--sage-accent-solid); box-shadow: var(--sage-focus-ring); }
   [data-input-group]:has([aria-invalid=true]) { border-color: var(--sage-neg-line); }
   input[data-otp] { inline-size: min(100%, 16ch); font: 650 1.25rem/1.4 var(--sage-font-mono); letter-spacing: .55em; text-indent: .55em; text-align: center; }
@@ -409,8 +409,8 @@
     @supports (min-width: anchor-size(width)) { [popover] { min-width: max(12rem, anchor-size(width)); position-visibility: anchors-visible; } }
   }
   [popover] :is(ul, menu) { list-style: none; padding: 0; margin: 0; }
-  [popover] :is(a, button):not(:disabled) { display: block; width: 100%; text-align: start; background: none; border: 0; box-shadow: none; min-width: 0; padding: .45em .6em; text-decoration: none; color: inherit; border-radius: var(--sage-r-sm); font-weight: 400; }
-  [popover] :is(a, button):hover:not(:disabled) { background: var(--sage-pill-bg); color: var(--sage-ink); }
+  [popover] :is(ul, menu, [role=menu]) :is(a, button):not(:disabled) { display: block; width: 100%; text-align: start; background: none; border: 0; box-shadow: none; min-width: 0; padding: .45em .6em; text-decoration: none; color: inherit; border-radius: var(--sage-r-sm); font-weight: 400; }
+  [popover] :is(ul, menu, [role=menu]) :is(a, button):hover:not(:disabled) { background: var(--sage-pill-bg); color: var(--sage-ink); }
   [popover] hr { margin: .3rem 0; }
   [role=listbox] { list-style: none; margin: 1rem 0; padding: .35rem; background: var(--sage-surface); border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-lg); box-shadow: var(--sage-shadow-1); }
   [role=option] { display: flex; align-items: center; gap: .7rem; padding: .5rem .7rem; border-radius: var(--sage-r-sm); cursor: default; }
@@ -446,6 +446,7 @@
   [data-surface=outline], [data-card=outline] { background: transparent; box-shadow: none; }
   [data-surface] > :first-child, [data-card] > :first-child { margin-top: 0; }
   [data-surface] > :last-child, [data-card] > :last-child { margin-bottom: 0; }
+  [data-card] > * { margin-block: 0; }
   [data-card] > footer { margin-top: auto; color: var(--sage-muted); font-size: .85em; }
   [data-item] { display: flex; align-items: center; gap: .8rem; min-inline-size: 0; padding: .7rem .8rem; border-radius: var(--sage-r-sm); background: var(--sage-surface); border: 1px solid var(--sage-hairline); }
   [data-item] + [data-item] { margin-top: .35rem; }

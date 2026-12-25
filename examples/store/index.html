@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwind Supply — a fertig store example</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../fertig.css">
+  <link rel="stylesheet" href="../../fertig-classes.css">
+  <style>
+    /* Unlayered CSS wins over the fertig layers — card images fill their card. */
+    [data-card] > img { width: 100%; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Store">
+    <a href="index.html"><strong>Northwind Supply</strong></a>
+    <ul>
+      <li><a href="#catalog" aria-current="page">Catalog</a></li>
+      <li><a href="#featured">Featured</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button type="button" commandfor="cart" command="show-modal">Cart</button>
+  </nav>
+
+  <main>
+    <h1>Catalog</h1>
+
+    <div data-grid>
+      <article data-card>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%235b6a3e'/%3E%3C/svg%3E" alt="Moss desk lamp" width="320" height="200">
+        <h2>Moss desk lamp</h2>
+        <p><span data-badge data-tone="ok">sale</span></p>
+        <div data-rating>
+          <input type="radio" name="rate-lamp" id="rate-lamp-4" value="4"><label for="rate-lamp-4">4</label>
+          <input type="radio" name="rate-lamp" id="rate-lamp-5" value="5" checked><label for="rate-lamp-5">5</label>
+        </div>
+        <p><strong>$89.00</strong> <small>$120.00</small></p>
+        <p><button type="submit" commandfor="cart" command="show-modal">Add to cart</button></p>
+      </article>
+
+      <article data-card>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%232a2d27'/%3E%3C/svg%3E" alt="Ember ceramic mug" width="320" height="200">
+        <h2>Ember ceramic mug</h2>
+        <p><span data-badge data-tone="info">new</span></p>
+        <div data-rating>
+          <input type="radio" name="rate-mug" id="rate-mug-4" value="4" checked><label for="rate-mug-4">4</label>
+          <input type="radio" name="rate-mug" id="rate-mug-5" value="5"><label for="rate-mug-5">5</label>
+        </div>
+        <p><strong>$24.00</strong></p>
+        <p><button type="submit" commandfor="cart" command="show-modal">Add to cart</button></p>
+      </article>
+
+      <article data-card>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%23a3a3a3'/%3E%3C/svg%3E" alt="Slate notebook set" width="320" height="200">
+        <h2>Slate notebook set</h2>
+        <p><span data-badge data-tone="warn">low stock</span></p>
+        <div data-rating>
+          <input type="radio" name="rate-nb" id="rate-nb-4" value="4"><label for="rate-nb-4">4</label>
+          <input type="radio" name="rate-nb" id="rate-nb-5" value="5"><label for="rate-nb-5">5</label>
+        </div>
+        <p><strong>$18.00</strong></p>
+        <p><button type="submit" commandfor="cart" command="show-modal">Add to cart</button></p>
+      </article>
+    </div>
+
+    <h2 id="featured">Featured</h2>
+    <div data-carousel>
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%234a5c34'/%3E%3C/svg%3E" alt="Forest desk mat" width="320" height="200">
+        <figcaption>Forest desk mat — $42.00</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%238aa05a'/%3E%3C/svg%3E" alt="Meadow desk mat" width="320" height="200">
+        <figcaption>Meadow desk mat — $42.00</figcaption>
+      </figure>
+      <figure>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='200'%3E%3Crect width='320' height='200' fill='%23c5d0ad'/%3E%3C/svg%3E" alt="Sage desk mat" width="320" height="200">
+        <figcaption>Sage desk mat — $42.00</figcaption>
+      </figure>
+    </div>
+
+    <dialog data-side="right" id="cart" aria-labelledby="cart-title">
+      <h2 id="cart-title">Your cart</h2>
+      <div data-item>
+        <div><strong>Moss desk lamp</strong><p>Qty 1</p></div>
+        <strong>$89.00</strong>
+      </div>
+      <p><strong>Total: $89.00</strong></p>
+      <p><button type="submit">Checkout</button> <button type="button" commandfor="cart" command="close">Continue shopping</button></p>
+    </dialog>
+  </main>
+
+  <footer id="about">
+    <p>Northwind Supply — a demo storefront built with fertig.</p>
+  </footer>
+</body>
+</html>

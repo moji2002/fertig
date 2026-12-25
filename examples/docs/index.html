@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gardening — a fertig docs example</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../fertig.css">
+  <link rel="stylesheet" href="../../fertig-classes.css">
+</head>
+<body>
+  <div data-layout="sidebar">
+    <nav aria-label="Documentation">
+      <p><strong>Gardening</strong> <span class="sage-pill">v2.1</span></p>
+      <menu>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#usage" aria-current="page">Usage</a></li>
+        <li><a href="#api">API</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+      </menu>
+    </nav>
+
+    <main>
+      <nav data-breadcrumbs aria-label="Breadcrumb">
+        <ol>
+          <li><a href="#">Gardening</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><span aria-current="page">Usage</span></li>
+        </ol>
+      </nav>
+
+      <h1>Usage</h1>
+      <p>Gardening grows plants from a single <code>plant()</code> call. This guide
+        covers the everyday workflow.</p>
+
+      <aside class="sage-banner sage-banner--info">
+        <strong>Tip:</strong> press <kbd>Ctrl</kbd> + <kbd>K</kbd> to open the command palette.
+      </aside>
+
+      <h2 id="install">Install</h2>
+      <div role="tablist" aria-label="Package manager">
+        <button role="tab" id="tab-npm" aria-controls="panel-npm" aria-selected="true">npm</button>
+        <button role="tab" id="tab-yarn" aria-controls="panel-yarn" aria-selected="false" tabindex="-1">Yarn</button>
+        <button role="tab" id="tab-pnpm" aria-controls="panel-pnpm" aria-selected="false" tabindex="-1">pnpm</button>
+      </div>
+      <div role="tabpanel" id="panel-npm" aria-labelledby="tab-npm">
+        <pre><code>npm install gardening</code></pre>
+      </div>
+      <div role="tabpanel" id="panel-yarn" aria-labelledby="tab-yarn" hidden>
+        <pre><code>yarn add gardening</code></pre>
+      </div>
+      <div role="tabpanel" id="panel-pnpm" aria-labelledby="tab-pnpm" hidden>
+        <pre><code>pnpm add gardening</code></pre>
+      </div>
+
+      <h2 id="usage">Plant your first seed</h2>
+      <pre><code>import { plant } from "gardening";
+
+plant("sunflower", { soil: "loam", water: "weekly" });</code></pre>
+
+      <div data-divider>Next steps</div>
+
+      <p>Ready to go further? Read the <a href="#api">API reference</a> or browse the
+        <a href="#changelog">changelog</a>.</p>
+
+      <h2 id="api">API</h2>
+      <table>
+        <thead><tr><th>Function</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>plant(name, options)</code></td><td>Plants a seed and returns a plant handle.</td></tr>
+          <tr><td><code>water(handle)</code></td><td>Waters a plant. Returns the handle.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="changelog">Changelog</h2>
+      <ul data-timeline>
+        <li><time datetime="2026-12-01">Dec 1, 2026</time><p>2.1 — command palette and faster watering.</p></li>
+        <li><time datetime="2026-10-15">Oct 15, 2026</time><p>2.0 — loam soil support.</p></li>
+        <li><time datetime="2026-06-02">Jun 2, 2026</time><p>1.0 — first stable release.</p></li>
+      </ul>
+
+      <nav data-pagination aria-label="Docs pages">
+        <ul>
+          <li><a href="#">Previous: Install</a></li>
+          <li><a href="#" aria-current="page">2</a></li>
+          <li><a href="#">Next: API</a></li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    const list = document.querySelector('[role=tablist]');
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const show = tab => tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        let next;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (!next) return;
+        e.preventDefault();
+        show(next);
+        next.focus();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+- generic [ref=f13e2]:
+  - navigation "Dashboard" [ref=f13e3]:
+    - paragraph [ref=f13e4]:
+      - strong [ref=f13e5]: Pulseboard
+    - list [ref=f13e6]:
+      - listitem [ref=f13e7]:
+        - link "Overview" [ref=f13e8] [cursor=pointer]:
+          - /url: "#overview"
+      - listitem [ref=f13e9]:
+        - link "Invoices" [ref=f13e10] [cursor=pointer]:
+          - /url: "#invoices"
+      - listitem [ref=f13e11]:
+        - link "Customers" [ref=f13e12] [cursor=pointer]:
+          - /url: "#customers"
+      - listitem [ref=f13e13]:
+        - link "Settings" [ref=f13e14] [cursor=pointer]:
+          - /url: "#settings"
+    - paragraph [ref=f13e15]: Signed in as Ada
+  - main [ref=f13e16]:
+    - generic [ref=f13e17]:
+      - heading "Overview" [level=1] [ref=f13e18]
+      - paragraph [ref=f13e19]:
+        - generic [ref=f13e20]:
+          - text: Last synced 2 minutes ago ·
+          - status "Refreshing" [ref=f13e21]
+          - text: refreshing
+    - generic [ref=f13e22]:
+      - generic [ref=f13e23]:
+        - term [ref=f13e24]: Revenue
+        - definition [ref=f13e25]: $48,200
+      - generic [ref=f13e26]:
+        - term [ref=f13e27]: Outstanding
+        - definition [ref=f13e28]: $9,400
+      - generic [ref=f13e29]:
+        - term [ref=f13e30]: Customers
+        - definition [ref=f13e31]: 1,204
+    - heading "Recent invoices" [level=2] [ref=f13e32]
+    - table [ref=f13e33]:
+      - rowgroup [ref=f13e34]:
+        - row [ref=f13e35]:
+          - columnheader "Invoice" [ref=f13e36]
+          - columnheader "Client" [ref=f13e37]
+          - columnheader "Amount" [ref=f13e38]
+          - columnheader "Status" [ref=f13e39]
+      - rowgroup [ref=f13e40]:
+        - row [ref=f13e41]:
+          - cell [ref=f13e42]:
+            - link "INV-0231" [ref=f13e43] [cursor=pointer]:
+              - /url: "#"
+          - cell "Acme" [ref=f13e44]
+          - cell "$4,200.00" [ref=f13e45]
+          - cell "overdue" [ref=f13e46]
+        - row [ref=f13e48]:
+          - cell [ref=f13e49]:
+            - link "INV-0232" [ref=f13e50] [cursor=pointer]:
+              - /url: "#"
+          - cell "Globex" [ref=f13e51]
+          - cell "$12,850.00" [ref=f13e52]
+          - cell "paid" [ref=f13e53]
+        - row [ref=f13e55]:
+          - cell [ref=f13e56]:
+            - link "INV-0233" [ref=f13e57] [cursor=pointer]:
+              - /url: "#"
+          - cell "Initech" [ref=f13e58]
+          - cell "$890.00" [ref=f13e59]
+          - cell "pending" [ref=f13e60]
+    - heading "Reports" [level=2] [ref=f13e62]
+    - tablist "Report type" [ref=f13e63]:
+      - tab "Revenue" [selected] [ref=f13e64] [cursor=pointer]
+      - tab "Traffic" [ref=f13e65] [cursor=pointer]
+      - tab "Team" [ref=f13e66] [cursor=pointer]
+    - tabpanel "Revenue" [ref=f13e67]:
+      - paragraph [ref=f13e68]: Revenue grew 12% this quarter, driven by annual plans.
+    - heading "Invite a teammate" [level=2] [ref=f13e69]
+    - generic [ref=f13e71]:
+      - textbox "Teammate email" [ref=f13e72]:
+        - /placeholder: teammate@example.com
+      - button "Send invite" [ref=f13e73] [cursor=pointer]
+    - navigation "Invoice pages" [ref=f13e74]:
+      - list [ref=f13e75]:
+        - listitem [ref=f13e76]:
+          - button "Previous" [disabled] [ref=f13e77]
+        - listitem [ref=f13e78]:
+          - link "1" [ref=f13e79] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f13e80]:
+          - link "2" [ref=f13e81] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f13e82]:
+          - link "3" [ref=f13e83] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f13e84]:
+          - link "Next" [ref=f13e85] [cursor=pointer]:
+            - /url: "#"
+    - paragraph [ref=f13e86]:
+      - button "Simulate save" [ref=f13e87] [cursor=pointer]
+    - status [ref=f13e88]: Invoice INV-0233 marked as paid.

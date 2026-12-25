@@ -1,0 +1,1092 @@
+- generic [active] [ref=f16e1]:
+  - link "Skip to main content" [ref=f16e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f16e3]:
+    - complementary [ref=f16e4]:
+      - link "fertig" [ref=f16e5] [cursor=pointer]:
+        - /url: index.html
+      - navigation "Primary" [ref=f16e7]:
+        - list [ref=f16e8]:
+          - listitem [ref=f16e9]:
+            - link "Customise" [ref=f16e10] [cursor=pointer]:
+              - /url: index.html#customize
+          - listitem [ref=f16e11]:
+            - link "Docs" [ref=f16e12] [cursor=pointer]:
+              - /url: docs.html
+          - listitem [ref=f16e13]:
+            - link "Components" [ref=f16e14] [cursor=pointer]:
+              - /url: components.html
+          - listitem [ref=f16e15]:
+            - link "Playground" [ref=f16e16] [cursor=pointer]:
+              - /url: playground.html
+          - listitem [ref=f16e17]:
+            - link "Blocks" [ref=f16e18] [cursor=pointer]:
+              - /url: blocks.html
+      - link "GitHub" [ref=f16e19] [cursor=pointer]:
+        - /url: https://github.com/moji2002/fertig
+    - generic [ref=f16e22]:
+      - banner [ref=f16e23]:
+        - generic [ref=f16e24]: PLAIN CSS / SAGE
+        - button "Choose a colour theme — currently Sage dark" [ref=f16e26] [cursor=pointer]:
+          - generic [ref=f16e29]: Theme
+      - banner [ref=f16e31]:
+        - navigation "Breadcrumb" [ref=f16e32]:
+          - list [ref=f16e33]:
+            - listitem [ref=f16e34]:
+              - link "Home" [ref=f16e35] [cursor=pointer]:
+                - /url: index.html
+            - listitem [ref=f16e38]: /Components
+        - heading "Components" [level=1] [ref=f16e39]
+        - paragraph [ref=f16e40]: Explore semantic HTML and optional Sage classes with live previews and copyable markup.
+      - main [ref=f16e41]:
+        - generic [ref=f16e42]:
+          - generic [ref=f16e43]:
+            - group "Filter by category" [ref=f16e44]:
+              - button "All" [pressed] [ref=f16e45] [cursor=pointer]
+              - button "Elements" [ref=f16e46] [cursor=pointer]
+              - button "Forms" [ref=f16e47] [cursor=pointer]
+              - button "Buttons" [ref=f16e48] [cursor=pointer]
+              - button "Data" [ref=f16e49] [cursor=pointer]
+              - button "Feedback" [ref=f16e50] [cursor=pointer]
+              - button "Navigation" [ref=f16e51] [cursor=pointer]
+              - button "Overlay" [ref=f16e52] [cursor=pointer]
+              - button "Layout" [ref=f16e53] [cursor=pointer]
+            - searchbox "Search components" [ref=f16e55]
+          - status [ref=f16e56]: 50 components
+          - heading "All components" [level=2] [ref=f16e57]
+          - generic [ref=f16e58]:
+            - article [ref=f16e59]:
+              - generic [ref=f16e60]:
+                - heading "Typography" [level=3] [ref=f16e61]
+                - generic [ref=f16e62]: elements
+                - button "Copy Typography markup" [ref=f16e63] [cursor=pointer]: Copy
+              - paragraph [ref=f16e65]:
+                - text: Body text with
+                - strong [ref=f16e66]: bold
+                - text: ","
+                - emphasis [ref=f16e67]: italic
+                - text: ","
+                - link "links" [ref=f16e68] [cursor=pointer]:
+                  - /url: "#"
+                - text: ", and"
+                - code [ref=f16e69]: inline code
+                - text: .
+              - paragraph [ref=f16e70]: Semantic inline elements are styled directly — strong, em, a, mark, s, ins, abbr, code, kbd, samp. No classes needed.
+              - code [ref=f16e72]:
+                - generic [ref=f16e73]: <p>
+                - text: Text with
+                - generic [ref=f16e74]: <strong>
+                - text: bold
+                - generic [ref=f16e75]: </strong>
+                - text: ","
+                - generic [ref=f16e76]: <em>
+                - text: italic
+                - generic [ref=f16e77]: </em>
+                - text: ","
+                - generic [ref=f16e78]: <a>
+                - text: links
+                - generic [ref=f16e79]: </a>
+                - text: .
+                - generic [ref=f16e80]: </p>
+            - article [ref=f16e81]:
+              - generic [ref=f16e82]:
+                - heading "Headings" [level=3] [ref=f16e83]
+                - generic [ref=f16e84]: elements
+                - button "Copy Headings markup" [ref=f16e85] [cursor=pointer]: Copy
+              - generic [ref=f16e86]:
+                - heading "Heading h4" [level=4] [ref=f16e87]
+                - heading "Heading h5" [level=5] [ref=f16e88]
+              - paragraph [ref=f16e89]: h1–h4 descend in size; h5 and h6 become small uppercase labels, which is how they are usually used in practice.
+              - code [ref=f16e91]:
+                - generic [ref=f16e92]: <h1>
+                - text: …
+                - generic [ref=f16e93]: </h1>
+                - text: through
+                - generic [ref=f16e94]: <h6>
+                - text: …
+                - generic [ref=f16e95]: </h6>
+            - article [ref=f16e96]:
+              - generic [ref=f16e97]:
+                - heading "Lists" [level=3] [ref=f16e98]
+                - generic [ref=f16e99]: elements
+                - button "Copy Lists markup" [ref=f16e100] [cursor=pointer]: Copy
+              - list [ref=f16e102]:
+                - listitem [ref=f16e103]: Unordered list
+                - listitem [ref=f16e104]: Second item
+              - paragraph [ref=f16e105]: Ordered, unordered, and definition lists. Description lists become a two-column grid automatically.
+              - code [ref=f16e107]:
+                - generic [ref=f16e108]: <ul>
+                - generic [ref=f16e109]: <li>
+                - text: Item
+                - generic [ref=f16e110]: </li>
+                - generic [ref=f16e111]: </ul>
+                - generic [ref=f16e112]: <dl>
+                - generic [ref=f16e113]: <dt>
+                - text: Key
+                - generic [ref=f16e114]: </dt>
+                - generic [ref=f16e115]: <dd>
+                - text: Value
+                - generic [ref=f16e116]: </dd>
+                - generic [ref=f16e117]: </dl>
+            - article [ref=f16e118]:
+              - generic [ref=f16e119]:
+                - heading "Blockquote" [level=3] [ref=f16e120]
+                - generic [ref=f16e121]: elements
+                - button "Copy Blockquote markup" [ref=f16e122] [cursor=pointer]: Copy
+              - blockquote [ref=f16e124]: A quoted passage with an accent rule and muted text.
+              - paragraph [ref=f16e125]: Block quotes take an accent rule on the start edge and mute their text colour.
+              - code [ref=f16e127]:
+                - generic [ref=f16e128]: <blockquote>
+                - text: …
+                - generic [ref=f16e129]: </blockquote>
+            - article [ref=f16e130]:
+              - generic [ref=f16e131]:
+                - heading "Code" [level=3] [ref=f16e132]
+                - generic [ref=f16e133]: elements
+                - button "Copy Code markup" [ref=f16e134] [cursor=pointer]: Copy
+              - code [ref=f16e137]: ".sage-card { border-radius: var(--sage-r-md) }"
+              - paragraph [ref=f16e138]: Inline code, keyboard shortcuts, sample output, and code blocks — all with a monospace face and recessed background.
+              - code [ref=f16e140]:
+                - generic [ref=f16e141]: <code>
+                - text: inline
+                - generic [ref=f16e142]: </code>
+                - generic [ref=f16e143]: <pre>
+                - generic [ref=f16e144]: <code>
+                - text: block
+                - generic [ref=f16e145]: </code>
+                - generic [ref=f16e146]: </pre>
+                - generic [ref=f16e147]: <kbd>
+                - text: Enter
+                - generic [ref=f16e148]: </kbd>
+            - article [ref=f16e149]:
+              - generic [ref=f16e150]:
+                - heading "Links" [level=3] [ref=f16e151]
+                - generic [ref=f16e152]: elements
+                - button "Copy Links markup" [ref=f16e153] [cursor=pointer]: Copy
+              - paragraph [ref=f16e155]:
+                - link "A link in the accent colour" [ref=f16e156] [cursor=pointer]:
+                  - /url: "#"
+              - paragraph [ref=f16e157]: Links use the Sage accent colour with an underline offset. Add .sage-btn and .sage-btn--primary for a prominent action.
+              - code [ref=f16e159]:
+                - generic [ref=f16e160]: <a href="#">
+                - text: Link text
+                - generic [ref=f16e161]: </a>
+                - generic [ref=f16e162]: <a class="sage-btn sage-btn--primary" href="/docs">
+                - text: Read the docs
+                - generic [ref=f16e163]: </a>
+            - article [ref=f16e164]:
+              - generic [ref=f16e165]:
+                - heading "Tables" [level=3] [ref=f16e166]
+                - generic [ref=f16e167]: data
+                - button "Copy Tables markup" [ref=f16e168] [cursor=pointer]: Copy
+              - table [ref=f16e170]:
+                - rowgroup [ref=f16e171]:
+                  - row [ref=f16e172]:
+                    - columnheader "Name" [ref=f16e173]
+                    - columnheader "Size" [ref=f16e174]
+                - rowgroup [ref=f16e175]:
+                  - row [ref=f16e176]:
+                    - cell "fertig" [ref=f16e177]
+                    - cell "9.4 KB" [ref=f16e178]
+                  - row [ref=f16e179]:
+                    - cell "Other" [ref=f16e180]
+                    - cell "12 KB" [ref=f16e181]
+              - paragraph [ref=f16e182]: Editorial tables with hairline rules, hover tint, and self-scrolling on narrow screens. Numbers right-align with align="right".
+              - code [ref=f16e184]:
+                - generic [ref=f16e185]: <table>
+                - generic [ref=f16e186]: <thead>
+                - generic [ref=f16e187]: <tr>
+                - generic [ref=f16e188]: <th>
+                - text: …
+                - generic [ref=f16e189]: </th>
+                - generic [ref=f16e190]: </tr>
+                - generic [ref=f16e191]: </thead>
+                - generic [ref=f16e192]: <tbody>
+                - generic [ref=f16e193]: <tr>
+                - generic [ref=f16e194]: <td>
+                - text: …
+                - generic [ref=f16e195]: </td>
+                - generic [ref=f16e196]: </tr>
+                - generic [ref=f16e197]: </tbody>
+                - generic [ref=f16e198]: </table>
+            - article [ref=f16e199]:
+              - generic [ref=f16e200]:
+                - heading "Cards" [level=3] [ref=f16e201]
+                - generic [ref=f16e202]: data
+                - button "Copy Cards markup" [ref=f16e203] [cursor=pointer]: Copy
+              - generic [ref=f16e205]:
+                - generic [ref=f16e206]: Card title
+                - paragraph [ref=f16e207]: Raised panel with optional header and footer.
+              - paragraph [ref=f16e208]: Raised panels taking optional header and footer that bleed to its edges. Cards are columns — footers align across a row.
+              - code [ref=f16e210]:
+                - generic [ref=f16e211]: <div class="sage-card">
+                - generic [ref=f16e212]: <header>
+                - text: Title
+                - generic [ref=f16e213]: </header>
+                - generic [ref=f16e214]: <p>
+                - text: Content.
+                - generic [ref=f16e215]: </p>
+                - generic [ref=f16e216]: <footer>
+                - text: Meta
+                - generic [ref=f16e217]: </footer>
+                - generic [ref=f16e218]: </div>
+            - article [ref=f16e219]:
+              - generic [ref=f16e220]:
+                - heading "Badges" [level=3] [ref=f16e221]
+                - generic [ref=f16e222]: data
+                - button "Copy Badges markup" [ref=f16e223] [cursor=pointer]: Copy
+              - paragraph [ref=f16e225]:
+                - generic [ref=f16e226]: default
+                - generic [ref=f16e227]: passing
+                - generic [ref=f16e228]: failing
+              - paragraph [ref=f16e229]: Small Sage pill labels for status, counts, or categories. Use the pos, warn, and neg modifiers for status colours.
+              - code [ref=f16e231]:
+                - generic [ref=f16e232]: <span class="sage-pill">
+                - text: default
+                - generic [ref=f16e233]: </span>
+                - generic [ref=f16e234]: <span class="sage-pill sage-pill--pos">
+                - text: pass
+                - generic [ref=f16e235]: </span>
+                - generic [ref=f16e236]: <span class="sage-pill sage-pill--neg">
+                - text: fail
+                - generic [ref=f16e237]: </span>
+            - article [ref=f16e238]:
+              - generic [ref=f16e239]:
+                - heading "Skeleton" [level=3] [ref=f16e240]
+                - generic [ref=f16e241]: data
+                - button "Copy Skeleton markup" [ref=f16e242] [cursor=pointer]: Copy
+              - generic [ref=f16e243]:
+                - paragraph: This paragraph is a skeleton placeholder.
+              - paragraph [ref=f16e244]: Sage skeleton shapes show where content will appear once it finishes loading, reducing perceived wait time.
+              - code [ref=f16e246]:
+                - generic [ref=f16e247]: <p class="sage-skeleton">
+                - text: Loading text…
+                - generic [ref=f16e248]: </p>
+            - article [ref=f16e249]:
+              - generic [ref=f16e250]:
+                - heading "Surface" [level=3] [ref=f16e251]
+                - generic [ref=f16e252]: layout
+                - button "Copy Surface markup" [ref=f16e253] [cursor=pointer]: Copy
+              - generic [ref=f16e255]:
+                - strong [ref=f16e256]: Workspace ready
+                - paragraph [ref=f16e257]: A quiet elevated region without card anatomy.
+              - paragraph [ref=f16e258]: A general-purpose surface with shared radius and elevation tokens. Use flat or outline when hierarchy should be quieter.
+              - code [ref=f16e260]:
+                - generic [ref=f16e261]: <section data-surface>
+                - text: …
+                - generic [ref=f16e262]: </section>
+                - generic [ref=f16e263]: <section data-surface="flat">
+                - text: …
+                - generic [ref=f16e264]: </section>
+                - generic [ref=f16e265]: <section data-surface="outline">
+                - text: …
+                - generic [ref=f16e266]: </section>
+            - article [ref=f16e267]:
+              - generic [ref=f16e268]:
+                - heading "Item" [level=3] [ref=f16e269]
+                - generic [ref=f16e270]: data
+                - button "Copy Item markup" [ref=f16e271] [cursor=pointer]: Copy
+              - generic [ref=f16e274]:
+                - generic [ref=f16e275]: AM
+                - generic [ref=f16e276]:
+                  - strong [ref=f16e277]: Ada Morris
+                  - text: Product design
+                - button "More actions" [ref=f16e278] [cursor=pointer]: •••
+              - paragraph [ref=f16e279]: A Sage item row for an avatar or icon, flexible content, and an optional trailing icon-button action.
+              - code [ref=f16e281]:
+                - generic [ref=f16e282]: <div class="sage-item">
+                - generic [ref=f16e283]: <span class="sage-avatar sage-avatar--sm">
+                - text: AM
+                - generic [ref=f16e284]: </span>
+                - generic [ref=f16e285]: <div>
+                - generic [ref=f16e286]: <strong>
+                - text: Ada Morris
+                - generic [ref=f16e287]: </strong>
+                - generic [ref=f16e288]: <small>
+                - text: Product design
+                - generic [ref=f16e289]: </small>
+                - generic [ref=f16e290]: </div>
+                - generic [ref=f16e291]: <button class="sage-icon-btn" aria-label="More actions">
+                - text: •••
+                - generic [ref=f16e292]: </button>
+                - generic [ref=f16e293]: </div>
+            - article [ref=f16e294]:
+              - generic [ref=f16e295]:
+                - heading "Empty State" [level=3] [ref=f16e296]
+                - generic [ref=f16e297]: feedback
+                - button "Copy Empty State markup" [ref=f16e298] [cursor=pointer]: Copy
+              - generic [ref=f16e300]:
+                - generic [ref=f16e301]: +
+                - heading "No projects yet" [level=4] [ref=f16e302]
+                - paragraph [ref=f16e303]: Create a project to start organizing your work.
+                - button "Create project" [ref=f16e304] [cursor=pointer]
+              - paragraph [ref=f16e305]: A deliberate endpoint for a collection with no content. Keep one clear explanation and one primary recovery action.
+              - code [ref=f16e307]:
+                - generic [ref=f16e308]: <section class="sage-empty">
+                - generic [ref=f16e309]: <h3>
+                - text: No projects yet
+                - generic [ref=f16e310]: </h3>
+                - generic [ref=f16e311]: <p>
+                - text: Create one to get started.
+                - generic [ref=f16e312]: </p>
+                - generic [ref=f16e313]: <button class="sage-btn sage-btn--primary">
+                - text: Create project
+                - generic [ref=f16e314]: </button>
+                - generic [ref=f16e315]: </section>
+            - article [ref=f16e316]:
+              - generic [ref=f16e317]:
+                - heading "Input" [level=3] [ref=f16e318]
+                - generic [ref=f16e319]: forms
+                - button "Copy Input markup" [ref=f16e320] [cursor=pointer]: Copy
+              - generic [ref=f16e323]:
+                - generic [ref=f16e324]: Email
+                - textbox "Email" [ref=f16e325]:
+                  - /placeholder: you@example.com
+              - paragraph [ref=f16e326]: Single-line text fields with labels, placeholders, hints, and validation. Errors fire on :user-invalid after input.
+              - code [ref=f16e328]:
+                - generic [ref=f16e329]: <div class="sage-field">
+                - generic [ref=f16e330]: <label class="sage-field__label" for="e">
+                - text: Email
+                - generic [ref=f16e331]: </label>
+                - generic [ref=f16e332]: <input id="e" type="email" required>
+                - generic [ref=f16e333]: </div>
+            - article [ref=f16e334]:
+              - generic [ref=f16e335]:
+                - heading "Field & Input Group" [level=3] [ref=f16e336]
+                - generic [ref=f16e337]: forms
+                - button "Copy Field & Input Group markup" [ref=f16e338] [cursor=pointer]: Copy
+              - generic [ref=f16e340]:
+                - generic [ref=f16e341]: Workspace URL
+                - generic [ref=f16e342]:
+                  - generic [ref=f16e343]: https://
+                  - textbox "Workspace URL" [ref=f16e344]:
+                    - /placeholder: acme
+                  - generic [ref=f16e345]: .com
+                - generic [ref=f16e346]: Lowercase letters and numbers work best.
+              - paragraph [ref=f16e347]: data-field keeps labels, help, and errors together. data-input-group gives fields, addons, and compact actions one focus surface.
+              - code [ref=f16e349]:
+                - generic [ref=f16e350]: <div data-field>
+                - generic [ref=f16e351]: <label for="workspace">
+                - text: Workspace URL
+                - generic [ref=f16e352]: </label>
+                - generic [ref=f16e353]: <div data-input-group>
+                - generic [ref=f16e354]: <span>
+                - text: https://
+                - generic [ref=f16e355]: </span>
+                - generic [ref=f16e356]: <input id="workspace" aria-describedby="workspace-help">
+                - generic [ref=f16e357]: <span>
+                - text: .com
+                - generic [ref=f16e358]: </span>
+                - generic [ref=f16e359]: </div>
+                - generic [ref=f16e360]: <small id="workspace-help">
+                - text: Lowercase letters and numbers.
+                - generic [ref=f16e361]: </small>
+                - generic [ref=f16e362]: </div>
+            - article [ref=f16e363]:
+              - generic [ref=f16e364]:
+                - heading "One-time Code" [level=3] [ref=f16e365]
+                - generic [ref=f16e366]: forms
+                - button "Copy One-time Code markup" [ref=f16e367] [cursor=pointer]: Copy
+              - generic [ref=f16e369]:
+                - generic [ref=f16e370]: Verification code
+                - textbox "Verification code" [ref=f16e371]:
+                  - /placeholder: "000000"
+                - generic [ref=f16e372]: Enter the six-digit code.
+              - paragraph [ref=f16e373]: A single native input styled like a code control, preserving paste, password-manager, autofill, and screen-reader behavior.
+              - code [ref=f16e375]:
+                - generic [ref=f16e376]: <div class="sage-field">
+                - generic [ref=f16e377]: <label class="sage-field__label" for="code">
+                - text: Verification code
+                - generic [ref=f16e378]: </label>
+                - generic [ref=f16e379]: <input id="code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+                - generic [ref=f16e380]: </div>
+            - article [ref=f16e381]:
+              - generic [ref=f16e382]:
+                - heading "Select" [level=3] [ref=f16e383]
+                - generic [ref=f16e384]: forms
+                - button "Copy Select markup" [ref=f16e385] [cursor=pointer]: Copy
+              - generic [ref=f16e388]:
+                - generic [ref=f16e389]: Plan
+                - combobox "Plan" [ref=f16e390]:
+                  - option "Free" [selected]
+                  - option "Pro"
+              - paragraph [ref=f16e391]: "Native select dropdown with a CSS-drawn chevron. Supports appearance: base-select on Chromium for full styling."
+              - code [ref=f16e393]:
+                - generic [ref=f16e394]: <div class="sage-field">
+                - generic [ref=f16e395]: <label class="sage-field__label" for="s">
+                - text: Plan
+                - generic [ref=f16e396]: </label>
+                - generic [ref=f16e397]: <select id="s">
+                - generic [ref=f16e398]: <option>
+                - text: Free
+                - generic [ref=f16e399]: </option>
+                - generic [ref=f16e400]: </select>
+                - generic [ref=f16e401]: </div>
+            - article [ref=f16e402]:
+              - generic [ref=f16e403]:
+                - heading "Listbox" [level=3] [ref=f16e404]
+                - generic [ref=f16e405]: navigation
+                - button "Copy Listbox markup" [ref=f16e406] [cursor=pointer]: Copy
+              - listbox "Assignee" [ref=f16e408]:
+                - option "AM Ada Morris" [selected] [ref=f16e409]:
+                  - generic [ref=f16e410]: AM
+                  - text: Ada Morris
+                - option "LK Lin Kim" [ref=f16e411]:
+                  - generic [ref=f16e412]: LK
+                  - text: Lin Kim
+                - option "SR Sam Rivera" [ref=f16e413]:
+                  - generic [ref=f16e414]: SR
+                  - text: Sam Rivera
+              - paragraph [ref=f16e415]: A selectable collection styled through ARIA. JavaScript must own selection, active-descendant state, typeahead, and arrow keys.
+              - code [ref=f16e417]:
+                - generic [ref=f16e418]: <ul role="listbox" tabindex="0" aria-label="Assignee" aria-activedescendant="option-ada">
+                - generic [ref=f16e419]: <li id="option-ada" role="option" aria-selected="true">
+                - text: Ada
+                - generic [ref=f16e420]: </li>
+                - generic [ref=f16e421]: <li id="option-lin" role="option" aria-selected="false">
+                - text: Lin
+                - generic [ref=f16e422]: </li>
+                - generic [ref=f16e423]: </ul>
+            - article [ref=f16e424]:
+              - generic [ref=f16e425]:
+                - heading "Textarea" [level=3] [ref=f16e426]
+                - generic [ref=f16e427]: forms
+                - button "Copy Textarea markup" [ref=f16e428] [cursor=pointer]: Copy
+              - generic [ref=f16e431]:
+                - generic [ref=f16e432]: Notes
+                - textbox "Notes" [ref=f16e433]:
+                  - /placeholder: Grows as you type…
+              - paragraph [ref=f16e434]: "Multi-line text input with optional resizing and field-sizing: content for auto-grow."
+              - code [ref=f16e436]:
+                - generic [ref=f16e437]: <div class="sage-field">
+                - generic [ref=f16e438]: <label class="sage-field__label" for="t">
+                - text: Notes
+                - generic [ref=f16e439]: </label>
+                - generic [ref=f16e440]: <textarea class="sage-textarea" id="t" placeholder="Type here…">
+                - generic [ref=f16e441]: </textarea>
+                - generic [ref=f16e442]: </div>
+            - article [ref=f16e443]:
+              - generic [ref=f16e444]:
+                - heading "Checkbox, Radio & Switch" [level=3] [ref=f16e445]
+                - generic [ref=f16e446]: forms
+                - button "Copy Checkbox, Radio & Switch markup" [ref=f16e447] [cursor=pointer]: Copy
+              - generic [ref=f16e449]:
+                - paragraph [ref=f16e450]:
+                  - generic [ref=f16e451]:
+                    - checkbox "Checkbox" [checked] [ref=f16e452]
+                    - text: Checkbox
+                - paragraph [ref=f16e453]:
+                  - generic [ref=f16e454]:
+                    - radio "Radio" [checked] [ref=f16e455]
+                    - text: Radio
+                - paragraph [ref=f16e456]:
+                  - generic [ref=f16e457]:
+                    - switch "Email updates" [checked] [ref=f16e458] [cursor=pointer]
+                    - text: Email updates
+              - paragraph [ref=f16e459]: Check options, select one choice, or expose a clear on/off setting. Every control inherits the active accent.
+              - code [ref=f16e461]:
+                - generic [ref=f16e462]: <label>
+                - generic [ref=f16e463]: <input type="checkbox">
+                - text: Check
+                - generic [ref=f16e464]: </label>
+                - generic [ref=f16e465]: <label>
+                - generic [ref=f16e466]: <input type="radio" name="r">
+                - text: Radio
+                - generic [ref=f16e467]: </label>
+                - generic [ref=f16e468]: <label>
+                - generic [ref=f16e469]: <input type="checkbox" role="switch" checked>
+                - text: Email updates
+                - generic [ref=f16e470]: </label>
+            - article [ref=f16e471]:
+              - generic [ref=f16e472]:
+                - heading "Range & Progress" [level=3] [ref=f16e473]
+                - generic [ref=f16e474]: forms
+                - button "Copy Range & Progress markup" [ref=f16e475] [cursor=pointer]: Copy
+              - generic [ref=f16e477]:
+                - generic [ref=f16e478]: Volume
+                - slider "Volume" [ref=f16e479]: "60"
+                - progressbar [ref=f16e480]
+              - paragraph [ref=f16e481]: Range sliders for numeric values within a range. Progress bars show determinate fill for ongoing operations.
+              - code [ref=f16e483]:
+                - generic [ref=f16e484]: <input type="range" value="60">
+                - generic [ref=f16e485]: <progress value="0.6">
+                - generic [ref=f16e486]: </progress>
+            - article [ref=f16e487]:
+              - generic [ref=f16e488]:
+                - heading "Fieldset" [level=3] [ref=f16e489]
+                - generic [ref=f16e490]: forms
+                - button "Copy Fieldset markup" [ref=f16e491] [cursor=pointer]: Copy
+              - group "Account" [ref=f16e494]:
+                - generic [ref=f16e496]: Name
+                - textbox "Name" [ref=f16e497]: Ada
+              - paragraph [ref=f16e498]: Groups related form controls. The legend is styled as a panel title rather than notching the border.
+              - code [ref=f16e500]:
+                - generic [ref=f16e501]: <fieldset>
+                - generic [ref=f16e502]: <legend>
+                - text: Account
+                - generic [ref=f16e503]: </legend>
+                - generic [ref=f16e504]: <label for="n">
+                - text: Name
+                - generic [ref=f16e505]: </label>
+                - generic [ref=f16e506]: <input id="n" type="text">
+                - generic [ref=f16e507]: </fieldset>
+            - article [ref=f16e508]:
+              - generic [ref=f16e509]:
+                - heading "Button" [level=3] [ref=f16e510]
+                - generic [ref=f16e511]: buttons
+                - button "Copy Button markup" [ref=f16e512] [cursor=pointer]: Copy
+              - paragraph [ref=f16e514]:
+                - button "Default" [ref=f16e515] [cursor=pointer]
+                - button "Primary" [ref=f16e516] [cursor=pointer]
+              - paragraph [ref=f16e517]: Semantic buttons are styled by default. Sage button classes add secondary and primary variants without changing native behavior.
+              - code [ref=f16e519]:
+                - generic [ref=f16e520]: <button class="sage-btn sage-btn--secondary">
+                - text: Default
+                - generic [ref=f16e521]: </button>
+                - generic [ref=f16e522]: <button class="sage-btn sage-btn--primary">
+                - text: Primary
+                - generic [ref=f16e523]: </button>
+            - article [ref=f16e524]:
+              - generic [ref=f16e525]:
+                - heading "Button Variants" [level=3] [ref=f16e526]
+                - generic [ref=f16e527]: buttons
+                - button "Copy Button Variants markup" [ref=f16e528] [cursor=pointer]: Copy
+              - paragraph [ref=f16e530]:
+                - button "Secondary" [ref=f16e531] [cursor=pointer]
+                - button "Outline" [ref=f16e532] [cursor=pointer]
+                - button "Ghost" [ref=f16e533] [cursor=pointer]
+                - link "Link" [ref=f16e534] [cursor=pointer]:
+                  - /url: "#"
+              - paragraph [ref=f16e535]: Secondary, outline, and ghost classes add hierarchy while native links and buttons keep their semantics.
+              - code [ref=f16e537]:
+                - generic [ref=f16e538]: <button class="sage-btn sage-btn--secondary">
+                - text: Secondary
+                - generic [ref=f16e539]: </button>
+                - generic [ref=f16e540]: <button class="sage-btn sage-btn--outline">
+                - text: Outline
+                - generic [ref=f16e541]: </button>
+                - generic [ref=f16e542]: <button class="sage-btn sage-btn--ghost">
+                - text: Ghost
+                - generic [ref=f16e543]: </button>
+                - generic [ref=f16e544]: <a class="sage-btn sage-btn--ghost" href="#">
+                - text: Link
+                - generic [ref=f16e545]: </a>
+            - article [ref=f16e546]:
+              - generic [ref=f16e547]:
+                - heading "Button Sizes" [level=3] [ref=f16e548]
+                - generic [ref=f16e549]: buttons
+                - button "Copy Button Sizes markup" [ref=f16e550] [cursor=pointer]: Copy
+              - paragraph [ref=f16e552]:
+                - button "Small" [ref=f16e553] [cursor=pointer]
+                - button "Medium" [ref=f16e554] [cursor=pointer]
+                - button "Large" [ref=f16e555] [cursor=pointer]
+              - paragraph [ref=f16e556]: Use .sage-btn--sm, the default size, and .sage-btn--lg. .sage-btn--block and .sage-icon-btn cover full-width and icon-only actions.
+              - code [ref=f16e558]:
+                - generic [ref=f16e559]: <button class="sage-btn sage-btn--sm">
+                - text: Small
+                - generic [ref=f16e560]: </button>
+                - generic [ref=f16e561]: <button class="sage-btn sage-btn--lg">
+                - text: Large
+                - generic [ref=f16e562]: </button>
+                - generic [ref=f16e563]: <button class="sage-btn sage-btn--block">
+                - text: Full width
+                - generic [ref=f16e564]: </button>
+            - article [ref=f16e565]:
+              - generic [ref=f16e566]:
+                - heading "Toned Button" [level=3] [ref=f16e567]
+                - generic [ref=f16e568]: buttons
+                - button "Copy Toned Button markup" [ref=f16e569] [cursor=pointer]: Copy
+              - paragraph [ref=f16e571]:
+                - button "Confirm" [ref=f16e572] [cursor=pointer]
+                - button "Caution" [ref=f16e573] [cursor=pointer]
+                - button "Delete" [ref=f16e574] [cursor=pointer]
+              - paragraph [ref=f16e575]: Use primary, outline, and destructive Sage button classes for confirmation, caution, and deletion actions.
+              - code [ref=f16e577]:
+                - generic [ref=f16e578]: <button class="sage-btn sage-btn--destructive">
+                - text: Delete
+                - generic [ref=f16e579]: </button>
+            - article [ref=f16e580]:
+              - generic [ref=f16e581]:
+                - heading "Segmented Control" [level=3] [ref=f16e582]
+                - generic [ref=f16e583]: navigation
+                - button "Copy Segmented Control markup" [ref=f16e584] [cursor=pointer]: Copy
+              - paragraph [ref=f16e586]:
+                - group "View" [ref=f16e587]:
+                  - button "Day" [pressed] [ref=f16e588] [cursor=pointer]
+                  - button "Week" [ref=f16e589] [cursor=pointer]
+                  - button "Month" [ref=f16e590] [cursor=pointer]
+              - paragraph [ref=f16e591]: Mutually exclusive options use role="group", aria-pressed, and optional Sage button classes.
+              - code [ref=f16e593]:
+                - generic [ref=f16e594]: <span role="group" aria-label="View">
+                - generic [ref=f16e595]: <button class="sage-btn sage-btn--sm" aria-pressed="true">
+                - text: Day
+                - generic [ref=f16e596]: </button>
+                - generic [ref=f16e597]: <button class="sage-btn sage-btn--sm" aria-pressed="false">
+                - text: Week
+                - generic [ref=f16e598]: </button>
+                - generic [ref=f16e599]: </span>
+            - article [ref=f16e600]:
+              - generic [ref=f16e601]:
+                - heading "Tabs" [level=3] [ref=f16e602]
+                - generic [ref=f16e603]: navigation
+                - button "Copy Tabs markup" [ref=f16e604] [cursor=pointer]: Copy
+              - generic [ref=f16e606]:
+                - tablist "Component example" [ref=f16e607]:
+                  - tab "Preview" [selected] [ref=f16e608] [cursor=pointer]
+                  - tab "Code" [ref=f16e609] [cursor=pointer]
+                  - tab "Notes" [ref=f16e610] [cursor=pointer]
+                - tabpanel "Preview" [ref=f16e611]: Preview panel
+              - paragraph [ref=f16e612]: Sage tab classes and ARIA provide the visual and semantic contract. JavaScript owns selected state, panel visibility, and arrow-key navigation.
+              - code [ref=f16e614]:
+                - generic [ref=f16e615]: <div class="sage-tabs" role="tablist" aria-label="View">
+                - generic [ref=f16e616]: <button class="sage-tab" id="tab-preview" role="tab" aria-controls="panel-preview" aria-selected="true" tabindex="0">
+                - text: Preview
+                - generic [ref=f16e617]: </button>
+                - generic [ref=f16e618]: <button class="sage-tab" id="tab-code" role="tab" aria-controls="panel-code" aria-selected="false" tabindex="-1">
+                - text: Code
+                - generic [ref=f16e619]: </button>
+                - generic [ref=f16e620]: </div>
+                - generic [ref=f16e621]: <section id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+                - text: …
+                - generic [ref=f16e622]: </section>
+                - generic [ref=f16e623]: <section id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+                - text: …
+                - generic [ref=f16e624]: </section>
+            - article [ref=f16e625]:
+              - generic [ref=f16e626]:
+                - heading "Breadcrumb" [level=3] [ref=f16e627]
+                - generic [ref=f16e628]: navigation
+                - button "Copy Breadcrumb markup" [ref=f16e629] [cursor=pointer]: Copy
+              - navigation "Breadcrumb" [ref=f16e631]:
+                - list [ref=f16e632]:
+                  - listitem [ref=f16e633]:
+                    - link "Home" [ref=f16e634] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e635]:
+                    - text: /
+                    - link "Docs" [ref=f16e636] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e637]: /Here
+              - paragraph [ref=f16e638]: Trail of links showing hierarchy position. Separator and current-page styling are automatic.
+              - code [ref=f16e640]:
+                - generic [ref=f16e641]: <nav aria-label="Breadcrumb">
+                - generic [ref=f16e642]: <ol>
+                - generic [ref=f16e643]: <li>
+                - generic [ref=f16e644]: <a href="/">
+                - text: Home
+                - generic [ref=f16e645]: </a>
+                - generic [ref=f16e646]: </li>
+                - generic [ref=f16e647]: </ol>
+                - generic [ref=f16e648]: </nav>
+            - article [ref=f16e649]:
+              - generic [ref=f16e650]:
+                - heading "Menu / Popover" [level=3] [ref=f16e651]
+                - generic [ref=f16e652]: overlay
+                - button "Copy Menu / Popover markup" [ref=f16e653] [cursor=pointer]: Copy
+              - button "Menu ▾" [ref=f16e656] [cursor=pointer]
+              - paragraph [ref=f16e657]: Native popover API, anchored to the button with CSS anchor positioning. No JavaScript, no positioning library.
+              - code [ref=f16e659]:
+                - generic [ref=f16e660]: <button class="sage-btn sage-btn--outline" popovertarget="menu">
+                - text: Menu ▾
+                - generic [ref=f16e661]: </button>
+                - generic [ref=f16e662]: <div class="sage-popover" popover id="menu">
+                - generic [ref=f16e663]: <menu class="sage-menu">
+                - generic [ref=f16e664]: <li>
+                - generic [ref=f16e665]: <button>
+                - text: New
+                - generic [ref=f16e666]: </button>
+                - generic [ref=f16e667]: </li>
+                - generic [ref=f16e668]: </menu>
+                - generic [ref=f16e669]: </div>
+            - article [ref=f16e670]:
+              - generic [ref=f16e671]:
+                - heading "Tooltip" [level=3] [ref=f16e672]
+                - generic [ref=f16e673]: feedback
+                - button "Copy Tooltip markup" [ref=f16e674] [cursor=pointer]: Copy
+              - paragraph [ref=f16e676]:
+                - button "Hover me One attribute, no JavaScript" [ref=f16e677] [cursor=pointer]
+              - paragraph [ref=f16e678]: The Sage tooltip class uses data-tooltip for a CSS-only hint. Keep equivalent accessible text for assistive tech.
+              - code [ref=f16e680]:
+                - generic [ref=f16e681]: <button class="sage-btn sage-tooltip" data-tooltip="Helpful tip">
+                - text: Hover me
+                - generic [ref=f16e682]: </button>
+            - article [ref=f16e683]:
+              - generic [ref=f16e684]:
+                - heading "Dialog" [level=3] [ref=f16e685]
+                - generic [ref=f16e686]: overlay
+                - button "Copy Dialog markup" [ref=f16e687] [cursor=pointer]: Copy
+              - button "Open dialog" [ref=f16e690] [cursor=pointer]
+              - paragraph [ref=f16e691]: Opens and closes with command/commandfor attributes — no JavaScript. closedby="any" gives light dismiss. Drawer uses the same element docked to an edge via data-side.
+              - code [ref=f16e693]:
+                - generic [ref=f16e694]: <dialog class="sage-dialog" id="d" closedby="any" aria-labelledby="d-title">
+                - generic [ref=f16e695]: <header>
+                - generic [ref=f16e696]: <h3 id="d-title">
+                - text: Title
+                - generic [ref=f16e697]: </h3>
+                - generic [ref=f16e698]: </header>
+                - generic [ref=f16e699]: <p>
+                - text: Content.
+                - generic [ref=f16e700]: </p>
+                - generic [ref=f16e701]: <footer>
+                - generic [ref=f16e702]: <button class="sage-btn sage-btn--outline" commandfor="d" command="close">
+                - text: Close
+                - generic [ref=f16e703]: </button>
+                - generic [ref=f16e704]: </footer>
+                - generic [ref=f16e705]: </dialog>
+                - generic [ref=f16e706]: <button class="sage-btn sage-btn--outline" commandfor="d" command="show-modal">
+                - text: Open
+                - generic [ref=f16e707]: </button>
+            - article [ref=f16e708]:
+              - generic [ref=f16e709]:
+                - heading "Alerts" [level=3] [ref=f16e710]
+                - generic [ref=f16e711]: feedback
+                - button "Copy Alerts markup" [ref=f16e712] [cursor=pointer]: Copy
+              - complementary [ref=f16e714]:
+                - strong [ref=f16e715]: Done.
+                - text: Payment received.
+              - paragraph [ref=f16e716]: Sage banner classes retint callouts with the pos, warn, neg, and info status tokens.
+              - code [ref=f16e718]:
+                - generic [ref=f16e719]: <aside class="sage-banner sage-banner--pos">
+                - generic [ref=f16e720]: <strong>
+                - text: Done.
+                - generic [ref=f16e721]: </strong>
+                - text: Payment received.
+                - generic [ref=f16e722]: </aside>
+            - article [ref=f16e723]:
+              - generic [ref=f16e724]:
+                - heading "Loading" [level=3] [ref=f16e725]
+                - generic [ref=f16e726]: feedback
+                - button "Copy Loading markup" [ref=f16e727] [cursor=pointer]: Copy
+              - paragraph [ref=f16e729]:
+                - button "Saving" [ref=f16e730] [cursor=pointer]
+              - paragraph [ref=f16e731]: Add aria-busy="true" to any button for a spinner. Works with any element — the spinner is drawn with CSS.
+              - code [ref=f16e733]:
+                - generic [ref=f16e734]: <button class="sage-btn" aria-busy="true">
+                - text: Saving
+                - generic [ref=f16e735]: </button>
+            - article [ref=f16e736]:
+              - generic [ref=f16e737]:
+                - heading "Tones" [level=3] [ref=f16e738]
+                - generic [ref=f16e739]: feedback
+                - button "Copy Tones markup" [ref=f16e740] [cursor=pointer]: Copy
+              - paragraph [ref=f16e742]:
+                - generic [ref=f16e743]: ok
+                - generic [ref=f16e744]: warn
+                - generic [ref=f16e745]: err
+              - paragraph [ref=f16e746]: Use the --sage-pos-*, --sage-warn-*, and --sage-neg-* tokens with Sage pill and banner modifiers.
+              - code [ref=f16e748]:
+                - generic [ref=f16e749]: <span class="sage-pill sage-pill--pos">
+                - text: pass
+                - generic [ref=f16e750]: </span>
+                - generic [ref=f16e751]: <div class="sage-banner sage-banner--neg">
+                - text: …
+                - generic [ref=f16e752]: </div>
+            - article [ref=f16e753]:
+              - generic [ref=f16e754]:
+                - heading "Disclosure" [level=3] [ref=f16e755]
+                - generic [ref=f16e756]: navigation
+                - button "Copy Disclosure markup" [ref=f16e757] [cursor=pointer]: Copy
+              - group [ref=f16e759]:
+                - generic "▸ What counts?" [ref=f16e760] [cursor=pointer]
+              - paragraph [ref=f16e761]: Native details/summary with a rotating caret. Animates open and closed where ::details-content is supported.
+              - code [ref=f16e763]:
+                - generic [ref=f16e764]: <details>
+                - generic [ref=f16e765]: <summary>
+                - text: Title
+                - generic [ref=f16e766]: </summary>
+                - generic [ref=f16e767]: <p>
+                - text: Body.
+                - generic [ref=f16e768]: </p>
+                - generic [ref=f16e769]: </details>
+            - article [ref=f16e770]:
+              - generic [ref=f16e771]:
+                - heading "Layout Hooks" [level=3] [ref=f16e772]
+                - generic [ref=f16e773]: layout
+                - button "Copy Layout Hooks markup" [ref=f16e774] [cursor=pointer]: Copy
+              - generic [ref=f16e776]:
+                - generic [ref=f16e777]: A
+                - generic [ref=f16e779]: B
+              - paragraph [ref=f16e781]:
+                - text: "Semantic layout hooks:"
+                - code [ref=f16e782]: data-row
+                - text: for wrapping flex rows and
+                - code [ref=f16e783]: data-grid
+                - text: for auto-fit columns. One-off utilities belong to Tailwind.
+              - code [ref=f16e785]:
+                - generic [ref=f16e786]: <div data-grid>
+                - text: …
+                - generic [ref=f16e787]: </div>
+                - generic [ref=f16e788]: <p data-row>
+                - text: …
+                - generic [ref=f16e789]: </p>
+            - article [ref=f16e790]:
+              - generic [ref=f16e791]:
+                - heading "Sage Themes" [level=3] [ref=f16e792]
+                - generic [ref=f16e793]: layout
+                - button "Copy Sage Themes markup" [ref=f16e794] [cursor=pointer]: Copy
+              - paragraph [ref=f16e796]:
+                - generic [ref=f16e797]: sage-light
+                - generic [ref=f16e798]: sage-dark
+              - paragraph [ref=f16e799]: Set data-theme="sage-light" or data-theme="sage-dark" on the root element to choose an explicit Sage scheme.
+              - code [ref=f16e801]:
+                - generic [ref=f16e802]: <html data-theme="sage-dark">
+                - generic [ref=f16e803]: <main class="sage-card">
+                - text: Sage dark
+                - generic [ref=f16e804]: </main>
+                - generic [ref=f16e805]: </html>
+            - article [ref=f16e806]:
+              - generic [ref=f16e807]:
+                - heading "Hero" [level=3] [ref=f16e808]
+                - generic [ref=f16e809]: layout
+                - button "Copy Hero markup" [ref=f16e810] [cursor=pointer]: Copy
+              - generic [ref=f16e812]:
+                - heading "Ship faster" [level=4] [ref=f16e813]
+                - paragraph [ref=f16e814]: Classless components for semantic HTML.
+              - paragraph [ref=f16e815]: A centered display section. Children are capped at a readable measure.
+              - code [ref=f16e817]:
+                - generic [ref=f16e818]: <div data-hero>
+                - generic [ref=f16e819]: <h1>
+                - text: …
+                - generic [ref=f16e820]: </h1>
+                - generic [ref=f16e821]: <p>
+                - text: …
+                - generic [ref=f16e822]: </p>
+                - generic [ref=f16e823]: </div>
+            - article [ref=f16e824]:
+              - generic [ref=f16e825]:
+                - heading "Stats" [level=3] [ref=f16e826]
+                - generic [ref=f16e827]: data
+                - button "Copy Stats markup" [ref=f16e828] [cursor=pointer]: Copy
+              - generic [ref=f16e830]:
+                - generic [ref=f16e831]:
+                  - term [ref=f16e832]: Transactions
+                  - definition [ref=f16e833]: 89K
+                - generic [ref=f16e834]:
+                  - term [ref=f16e835]: Users
+                  - definition [ref=f16e836]: 12K
+              - paragraph [ref=f16e837]: A description list laid out as stat columns; stacks on small screens.
+              - code [ref=f16e839]:
+                - generic [ref=f16e840]: <dl data-stats>
+                - generic [ref=f16e841]: <div>
+                - generic [ref=f16e842]: <dt>
+                - text: …
+                - generic [ref=f16e843]: </dt>
+                - generic [ref=f16e844]: <dd>
+                - text: …
+                - generic [ref=f16e845]: </dd>
+                - generic [ref=f16e846]: </div>
+                - generic [ref=f16e847]: </dl>
+            - article [ref=f16e848]:
+              - generic [ref=f16e849]:
+                - heading "Divider" [level=3] [ref=f16e850]
+                - generic [ref=f16e851]: elements
+                - button "Copy Divider markup" [ref=f16e852] [cursor=pointer]: Copy
+              - generic [ref=f16e853]: Section
+              - paragraph [ref=f16e855]: A line with optional centered text; an empty element renders a plain rule.
+              - code [ref=f16e857]:
+                - generic [ref=f16e858]: <div data-divider>
+                - text: Section
+                - generic [ref=f16e859]: </div>
+                - text: or
+                - generic [ref=f16e860]: <hr data-divider>
+            - article [ref=f16e861]:
+              - generic [ref=f16e862]:
+                - heading "Breadcrumbs" [level=3] [ref=f16e863]
+                - generic [ref=f16e864]: navigation
+                - button "Copy Breadcrumbs markup" [ref=f16e865] [cursor=pointer]: Copy
+              - navigation "Breadcrumb" [ref=f16e867]:
+                - list [ref=f16e868]:
+                  - listitem [ref=f16e869]:
+                    - link "Home" [ref=f16e870] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e871]:
+                    - text: /
+                    - link "Docs" [ref=f16e872] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e873]:
+                    - text: /
+                    - generic [ref=f16e874]: Components
+              - paragraph [ref=f16e875]: An ordered list inside a labelled nav; separators are generated, not markup.
+              - code [ref=f16e877]:
+                - generic [ref=f16e878]: <nav data-breadcrumbs aria-label="Breadcrumb">
+                - generic [ref=f16e879]: <ol>
+                - text: …
+                - generic [ref=f16e880]: </ol>
+                - generic [ref=f16e881]: </nav>
+            - article [ref=f16e882]:
+              - generic [ref=f16e883]:
+                - heading "Pagination" [level=3] [ref=f16e884]
+                - generic [ref=f16e885]: navigation
+                - button "Copy Pagination markup" [ref=f16e886] [cursor=pointer]: Copy
+              - navigation "Pages" [ref=f16e888]:
+                - list [ref=f16e889]:
+                  - listitem [ref=f16e890]:
+                    - link "1" [ref=f16e891] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e892]:
+                    - link "2" [ref=f16e893] [cursor=pointer]:
+                      - /url: "#"
+                  - listitem [ref=f16e894]:
+                    - link "3" [ref=f16e895] [cursor=pointer]:
+                      - /url: "#"
+              - paragraph [ref=f16e896]: "Page links as a list; `aria-current` marks the active page."
+              - code [ref=f16e898]:
+                - generic [ref=f16e899]: <nav data-pagination aria-label="Pages">
+                - generic [ref=f16e900]: <ul>
+                - text: …
+                - generic [ref=f16e901]: </ul>
+                - generic [ref=f16e902]: </nav>
+            - article [ref=f16e903]:
+              - generic [ref=f16e904]:
+                - heading "Loading" [level=3] [ref=f16e905]
+                - generic [ref=f16e906]: feedback
+                - button "Copy Loading markup" [ref=f16e907] [cursor=pointer]: Copy
+              - paragraph [ref=f16e909]:
+                - status "Loading" [ref=f16e910]
+                - text: Saving…
+              - paragraph [ref=f16e911]: "A CSS spinner on an empty element; `data-size=\"sm|lg\"` changes scale. Static under reduced motion."
+              - code [ref=f16e913]:
+                - generic [ref=f16e914]: <span data-loading role="status" aria-label="Loading">
+                - generic [ref=f16e915]: </span>
+            - article [ref=f16e916]:
+              - generic [ref=f16e917]:
+                - heading "Rating" [level=3] [ref=f16e918]
+                - generic [ref=f16e919]: forms
+                - button "Copy Rating markup" [ref=f16e920] [cursor=pointer]: Copy
+              - generic [ref=f16e922]:
+                - radio "1" [ref=f16e923]
+                - generic [ref=f16e924] [cursor=pointer]: "1"
+                - radio "2" [ref=f16e925]
+                - generic [ref=f16e926] [cursor=pointer]: "2"
+                - radio "3" [ref=f16e927]
+                - generic [ref=f16e928] [cursor=pointer]: "3"
+              - paragraph [ref=f16e929]: A radio group restyled as selectable values; inputs stay focusable and labelled.
+              - code [ref=f16e931]:
+                - generic [ref=f16e932]: <div data-rating>
+                - generic [ref=f16e933]: <input type="radio" id="…">
+                - generic [ref=f16e934]: <label for="…">
+                - text: "1"
+                - generic [ref=f16e935]: </label>
+                - text: …
+                - generic [ref=f16e936]: </div>
+            - article [ref=f16e937]:
+              - generic [ref=f16e938]:
+                - heading "Chat" [level=3] [ref=f16e939]
+                - generic [ref=f16e940]: data
+                - button "Copy Chat markup" [ref=f16e941] [cursor=pointer]: Copy
+              - generic [ref=f16e943]:
+                - generic [ref=f16e944]: Hey!
+                - generic [ref=f16e945]: Hi there
+              - paragraph [ref=f16e946]: "Message bubbles aligned start by default; `data-align=\"end\"` sends them to the end."
+              - code [ref=f16e948]:
+                - generic [ref=f16e949]: <div data-chat>
+                - generic [ref=f16e950]: <div data-chat-bubble data-align="end">
+                - text: …
+                - generic [ref=f16e951]: </div>
+                - generic [ref=f16e952]: </div>
+            - article [ref=f16e953]:
+              - generic [ref=f16e954]:
+                - heading "Timeline" [level=3] [ref=f16e955]
+                - generic [ref=f16e956]: data
+                - button "Copy Timeline markup" [ref=f16e957] [cursor=pointer]: Copy
+              - list [ref=f16e959]:
+                - listitem [ref=f16e960]:
+                  - time [ref=f16e961]: 12:00
+                  - paragraph [ref=f16e962]: Build started
+                - listitem [ref=f16e963]:
+                  - time [ref=f16e964]: 12:05
+                  - paragraph [ref=f16e965]: Tests passed
+              - paragraph [ref=f16e966]: "A list with a rail and dots; each item carries a `time` and content."
+              - code [ref=f16e968]:
+                - generic [ref=f16e969]: <ul data-timeline>
+                - generic [ref=f16e970]: <li>
+                - generic [ref=f16e971]: <time>
+                - text: …
+                - generic [ref=f16e972]: </time>
+                - generic [ref=f16e973]: <p>
+                - text: …
+                - generic [ref=f16e974]: </p>
+                - generic [ref=f16e975]: </li>
+                - generic [ref=f16e976]: </ul>
+            - article [ref=f16e977]:
+              - generic [ref=f16e978]:
+                - heading "Mockup" [level=3] [ref=f16e979]
+                - generic [ref=f16e980]: elements
+                - button "Copy Mockup markup" [ref=f16e981] [cursor=pointer]: Copy
+              - paragraph [ref=f16e984]: Preview content
+              - paragraph [ref=f16e985]: "A device frame around content; `data-mockup=\"browser|phone|code\"` picks the chrome."
+              - code [ref=f16e987]:
+                - generic [ref=f16e988]: <div data-mockup="browser">
+                - text: …
+                - generic [ref=f16e989]: </div>
+            - article [ref=f16e990]:
+              - generic [ref=f16e991]:
+                - heading "Mask" [level=3] [ref=f16e992]
+                - generic [ref=f16e993]: elements
+                - button "Copy Mask markup" [ref=f16e994] [cursor=pointer]: Copy
+              - paragraph [ref=f16e996]:
+                - img "Hexagon mask preview" [ref=f16e997]
+              - paragraph [ref=f16e998]: "Shapes an image; `data-mask=\"circle|squircle|hexagon|diamond\"`."
+              - code [ref=f16e1000]:
+                - generic [ref=f16e1001]: <img data-mask="hexagon" src="…" alt="">
+            - article [ref=f16e1002]:
+              - generic [ref=f16e1003]:
+                - heading "Indicator" [level=3] [ref=f16e1004]
+                - generic [ref=f16e1005]: data
+                - button "Copy Indicator markup" [ref=f16e1006] [cursor=pointer]: Copy
+              - paragraph [ref=f16e1008]:
+                - generic [ref=f16e1009]:
+                  - generic [ref=f16e1010]: "5"
+                  - img "Indicator preview" [ref=f16e1011]
+              - paragraph [ref=f16e1012]: Pins the first child (usually a badge) to the corner of the wrapped element.
+              - code [ref=f16e1014]:
+                - generic [ref=f16e1015]: <span data-indicator>
+                - generic [ref=f16e1016]: <span data-badge>
+                - text: "5"
+                - generic [ref=f16e1017]: </span>
+                - generic [ref=f16e1018]: <img src="…" alt="">
+                - generic [ref=f16e1019]: </span>
+  - contentinfo [ref=f16e1020]:
+    - generic [ref=f16e1021]:
+      - generic [ref=f16e1022]:
+        - img "fertig" [ref=f16e1023]
+        - paragraph [ref=f16e1024]: Write HTML.It comes out finished.
+      - generic [ref=f16e1025]:
+        - generic [ref=f16e1026]:
+          - strong [ref=f16e1027]: Documentation
+          - list [ref=f16e1030]:
+            - listitem [ref=f16e1031]:
+              - link "Install" [ref=f16e1032] [cursor=pointer]:
+                - /url: docs.html#install
+            - listitem [ref=f16e1033]:
+              - link "Layout" [ref=f16e1034] [cursor=pointer]:
+                - /url: docs.html#layout
+            - listitem [ref=f16e1035]:
+              - link "Components" [ref=f16e1036] [cursor=pointer]:
+                - /url: components.html
+            - listitem [ref=f16e1037]:
+              - link "Tokens" [ref=f16e1038] [cursor=pointer]:
+                - /url: docs.html#tokens
+        - generic [ref=f16e1039]:
+          - strong [ref=f16e1040]: Examples
+          - list [ref=f16e1043]:
+            - listitem [ref=f16e1044]:
+              - link "Blocks" [ref=f16e1045] [cursor=pointer]:
+                - /url: blocks.html
+        - generic [ref=f16e1046]:
+          - strong [ref=f16e1047]: Project
+          - list [ref=f16e1050]:
+            - listitem [ref=f16e1051]:
+              - link "Source" [ref=f16e1052] [cursor=pointer]:
+                - /url: https://github.com/moji2002/fertig
+            - listitem [ref=f16e1053]:
+              - link "npm" [ref=f16e1054] [cursor=pointer]:
+                - /url: https://www.npmjs.com/package/fertig
+            - listitem [ref=f16e1055]:
+              - link "llms.txt" [ref=f16e1056] [cursor=pointer]:
+                - /url: llms.txt
+    - paragraph [ref=f16e1057]:
+      - generic [ref=f16e1058]: MIT licensed
+      - generic [ref=f16e1059]: v6.0.6
+      - generic [ref=f16e1060]: 9.4 KB gzipped
+      - generic [ref=f16e1061]: No dependencies

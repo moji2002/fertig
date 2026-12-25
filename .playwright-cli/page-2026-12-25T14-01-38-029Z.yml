@@ -1,0 +1,91 @@
+- generic [active] [ref=e1]:
+  - navigation "Primary" [ref=e2]:
+    - link [ref=e3] [cursor=pointer]:
+      - /url: index.html
+      - strong [ref=e4]: Fieldnotes
+    - list [ref=e5]:
+      - listitem [ref=e6]:
+        - link "Latest" [ref=e7] [cursor=pointer]:
+          - /url: "#latest"
+      - listitem [ref=e8]:
+        - link "Archive" [ref=e9] [cursor=pointer]:
+          - /url: "#archive"
+      - listitem [ref=e10]:
+        - link "About" [ref=e11] [cursor=pointer]:
+          - /url: "#about"
+  - main [ref=e12]:
+    - article [ref=e13]:
+      - generic [ref=e14]:
+        - heading "Designing classless interfaces that feel finished" [level=1] [ref=e15]
+        - paragraph [ref=e16]:
+          - generic [ref=e17]:
+            - text: By Ada Morris ·
+            - time [ref=e18]: December 20, 2026
+            - text: · 6 min read
+      - figure "A classless layout needs no wrapper classes to look intentional." [ref=e19]:
+        - img "Abstract editorial illustration" [ref=e20]
+      - paragraph [ref=e22]: "Most interfaces are built from utility classes until the markup looks like a weather report. This article explores a different approach: style the elements you already have and let the content carry the design."
+      - heading "Start with semantics" [level=2] [ref=e23]
+      - paragraph [ref=e24]:
+        - text: A
+        - code [ref=e25]: <button>
+        - text: should look like a button because it is one, not because you added
+        - code [ref=e26]: class="btn btn-primary"
+        - text: . Native elements carry their own affordances.
+      - blockquote [ref=e27]:
+        - paragraph [ref=e28]: Good default styles are a form of editorial judgment. They tell the reader what matters before a single class is applied.
+      - heading "When classes help" [level=2] [ref=e29]
+      - paragraph [ref=e30]: Sometimes you need anatomy. A card with a header and footer, a badge with a status tone — these benefit from a small hook rather than a utility soup.
+      - code [ref=e32]: <section data-card> <header>Invoices</header> <span data-badge data-tone="warn">pending</span> </section>
+      - heading "Reading rhythm" [level=2] [ref=e33]
+      - paragraph [ref=e34]: Measure matters more than decoration. Seventy characters per line, generous line height, and a muted color for secondary text.
+      - table [ref=e35]:
+        - rowgroup [ref=e36]:
+          - row [ref=e37]:
+            - columnheader "Setting" [ref=e38]
+            - columnheader "Value" [ref=e39]
+            - columnheader "Why" [ref=e40]
+        - rowgroup [ref=e41]:
+          - row [ref=e42]:
+            - cell "Line length" [ref=e43]
+            - cell "~70ch" [ref=e44]
+            - cell "Comfortable reading" [ref=e45]
+          - row [ref=e46]:
+            - cell "Line height" [ref=e47]
+            - cell "1.6" [ref=e48]
+            - cell "Less eye strain" [ref=e49]
+          - row [ref=e50]:
+            - cell "Muted text" [ref=e51]
+            - cell "#6f6f6f" [ref=e52]
+            - cell "WCAG AA on light" [ref=e53]
+        - rowgroup [ref=e54]:
+          - row [ref=e55]:
+            - cell "Total variables" [ref=e56]
+            - cell "3" [ref=e57]
+      - separator [ref=e58]
+      - heading "Comments" [level=2] [ref=e59]
+      - generic [ref=e60]:
+        - generic [ref=e61]: JM
+        - generic [ref=e62]:
+          - strong [ref=e63]: Jules Martin
+          - paragraph [ref=e64]: The point about editorial judgment stuck with me.
+      - generic [ref=e65]:
+        - generic [ref=e66]: SK
+        - generic [ref=e67]:
+          - strong [ref=e68]: Sora Kim
+          - paragraph [ref=e69]: Tried it on our docs site. Zero regrets.
+      - heading "Get the next issue" [level=2] [ref=e70]
+      - generic [ref=e71]:
+        - generic [ref=e72]:
+          - generic [ref=e73]: Email address *
+          - textbox "Email address *" [ref=e74]:
+            - /placeholder: you@example.com
+          - generic [ref=e75]: One email a month. No spam, ever.
+        - paragraph [ref=e76]:
+          - button "Subscribe" [ref=e77] [cursor=pointer]
+  - contentinfo [ref=e78]:
+    - paragraph [ref=e79]:
+      - text: Fieldnotes — built with
+      - link "fertig" [ref=e80] [cursor=pointer]:
+        - /url: https://github.com/moji2002/fertig
+      - text: . No classes were harmed.

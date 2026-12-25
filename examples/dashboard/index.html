@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulseboard — a fertig dashboard example</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../fertig.css">
+</head>
+<body>
+  <div data-layout="sidebar">
+    <nav aria-label="Dashboard">
+      <p><strong>Pulseboard</strong></p>
+      <menu>
+        <li><a href="#overview" aria-current="page">Overview</a></li>
+        <li><a href="#invoices">Invoices</a></li>
+        <li><a href="#customers">Customers</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </menu>
+      <p><small>Signed in as Ada</small></p>
+    </nav>
+
+    <main id="overview">
+      <header>
+        <h1>Overview</h1>
+        <p><small>Last synced 2 minutes ago · <span data-loading role="status" aria-label="Refreshing"></span> refreshing</small></p>
+      </header>
+
+      <dl data-stats>
+        <div><dt>Revenue</dt><dd>$48,200</dd></div>
+        <div><dt>Outstanding</dt><dd>$9,400</dd></div>
+        <div><dt>Customers</dt><dd>1,204</dd></div>
+      </dl>
+
+      <h2 id="invoices">Recent invoices</h2>
+      <table>
+        <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#">INV-0231</a></td><td>Acme</td><td align="right">$4,200.00</td><td><span data-badge data-tone="err">overdue</span></td></tr>
+          <tr><td><a href="#">INV-0232</a></td><td>Globex</td><td align="right">$12,850.00</td><td><span data-badge data-tone="ok">paid</span></td></tr>
+          <tr><td><a href="#">INV-0233</a></td><td>Initech</td><td align="right">$890.00</td><td><span data-badge data-tone="warn">pending</span></td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="customers">Reports</h2>
+      <div role="tablist" aria-label="Report type">
+        <button role="tab" id="tab-revenue" aria-controls="panel-revenue" aria-selected="true">Revenue</button>
+        <button role="tab" id="tab-traffic" aria-controls="panel-traffic" aria-selected="false" tabindex="-1">Traffic</button>
+        <button role="tab" id="tab-team" aria-controls="panel-team" aria-selected="false" tabindex="-1">Team</button>
+      </div>
+      <div role="tabpanel" id="panel-revenue" aria-labelledby="tab-revenue">
+        <p>Revenue grew 12% this quarter, driven by annual plans.</p>
+      </div>
+      <div role="tabpanel" id="panel-traffic" aria-labelledby="tab-traffic" hidden>
+        <p>Organic search accounts for 61% of new signups.</p>
+      </div>
+      <div role="tabpanel" id="panel-team" aria-labelledby="tab-team" hidden>
+        <p>Three teammates joined; churn stayed flat.</p>
+      </div>
+
+      <h2 id="settings">Invite a teammate</h2>
+      <form>
+        <div data-input-group>
+          <input type="email" placeholder="teammate@example.com" aria-label="Teammate email" required>
+          <button type="submit">Send invite</button>
+        </div>
+      </form>
+
+      <nav data-pagination aria-label="Invoice pages">
+        <ul>
+          <li><button type="button" disabled>Previous</button></li>
+          <li><a href="#" aria-current="page">1</a></li>
+          <li><a href="#">2</a></li>
+          <li><a href="#">3</a></li>
+          <li><a href="#">Next</a></li>
+        </ul>
+      </nav>
+
+      <p><button type="button" popovertarget="toast-region">Simulate save</button></p>
+      <div popover id="toast-region" data-toast-region>
+        <div data-toast role="status">Invoice INV-0233 marked as paid.</div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const list = document.querySelector('[role=tablist]');
+    const tabs = [...list.querySelectorAll('[role=tab]')];
+    const show = tab => tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        let next;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (!next) return;
+        e.preventDefault();
+        show(next);
+        next.focus();
+      });
+    });
+  </script>
+</body>
+</html>
