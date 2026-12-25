@@ -42,6 +42,10 @@ when a component needs additional behavior or anatomy:
 - `[data-field]` and `[data-input-group]` for compound fields.
 - `[data-row]` and `[data-grid]` for layout when semantic HTML is not enough.
 - `[data-item]`, `[data-empty]`, `[data-avatar]`, and `[data-skeleton]` for common feedback patterns.
+- `[data-hero]`, `[data-stats]`, and `[data-divider]` for display patterns;
+  `[data-breadcrumbs]` and `[data-pagination]` for navigation;
+  `[data-loading]`, `[data-rating]`, `[data-chat]`, and `[data-timeline]` for
+  feedback; `[data-mockup]`, `[data-mask]`, and `[data-indicator]` for media.
 - ARIA hooks for tabs, listboxes, segmented controls, menus, dialogs, and switches.
 
 ```html
@@ -58,12 +62,28 @@ when a component needs additional behavior or anatomy:
 Load `fertig-classes.css` when class-based markup is more convenient. The layer
 includes `.sage-btn`, `.sage-icon-btn`, `.sage-pill`, `.sage-input`,
 `.sage-field`, `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`,
-`.sage-tabs`, `.sage-table`, and Sage-prefixed layout utilities.
+`.sage-tabs`, and `.sage-table`.
 
 ```html
 <button class="sage-btn sage-btn--primary">Save</button>
 <span class="sage-pill sage-pill--pos">Active</span>
 <div class="sage-card">Content</div>
+```
+
+## Utilities with Tailwind
+
+fertig ships components, not utilities. For one-off layout and spacing utilities,
+pair it with Tailwind CSS. Load Tailwind after fertig so its utilities layer follows
+fertig's `@layer fertig, fertig-a11y` and wins the cascade:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4/index.css">
+
+<div data-card class="flex items-center gap-4">
+  <h2>Invoices</h2>
+  <span data-badge data-tone="warn">pending</span>
+</div>
 ```
 
 ## Themes and tokens

@@ -34,7 +34,7 @@ const description = "Browse every element, component, and utility fertig styles,
       </div>
     </div>
 
-    <p class="sage-component-count" role="status" aria-live="polite"><span id="comp-count-num">38</span> components</p>
+    <p class="sage-component-count" role="status" aria-live="polite"><span id="comp-count-num">50</span> components</p>
 
     <h2 class="sr-only">All components</h2>
     <div class="sage-component-grid" id="comp-grid">
@@ -758,6 +758,187 @@ const description = "Browse every element, component, and utility fertig styles,
         <div class="sage-component-card__code"><code class="language-html">&lt;html data-theme="sage-dark"&gt;
   &lt;main class="sage-card"&gt;Sage dark&lt;/main&gt;
 &lt;/html&gt;</code></div>
+      </article>
+
+      <!-- Hero -->
+      <article class="sage-card sage-component-card" data-category="layout" data-name="hero">
+        <div class="sage-component-card__head">
+          <h3>Hero</h3>
+          <span class="sage-pill">layout</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-hero><h4>Ship faster</h4><p>Classless components for semantic HTML.</p></div>
+        </div>
+        <p class="sage-component-card__desc">A centered display section. Children are capped at a readable measure.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-hero&gt;&lt;h1&gt;…&lt;/h1&gt;&lt;p&gt;…&lt;/p&gt;&lt;/div&gt;</code></div>
+      </article>
+
+      <!-- Stats -->
+      <article class="sage-card sage-component-card" data-category="data" data-name="stats">
+        <div class="sage-component-card__head">
+          <h3>Stats</h3>
+          <span class="sage-pill">data</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <dl data-stats>
+            <div><dt>Transactions</dt><dd>89K</dd></div>
+            <div><dt>Users</dt><dd>12K</dd></div>
+          </dl>
+        </div>
+        <p class="sage-component-card__desc">A description list laid out as stat columns; stacks on small screens.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;dl data-stats&gt;&lt;div&gt;&lt;dt&gt;…&lt;/dt&gt;&lt;dd&gt;…&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;</code></div>
+      </article>
+
+      <!-- Divider -->
+      <article class="sage-card sage-component-card" data-category="elements" data-name="divider">
+        <div class="sage-component-card__head">
+          <h3>Divider</h3>
+          <span class="sage-pill">elements</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-divider>Section</div>
+        </div>
+        <p class="sage-component-card__desc">A line with optional centered text; an empty element renders a plain rule.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-divider&gt;Section&lt;/div&gt; or &lt;hr data-divider&gt;</code></div>
+      </article>
+
+      <!-- Breadcrumbs -->
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="breadcrumbs">
+        <div class="sage-component-card__head">
+          <h3>Breadcrumbs</h3>
+          <span class="sage-pill">navigation</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <nav data-breadcrumbs aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#">Home</a></li>
+              <li><a href="#">Docs</a></li>
+              <li><span aria-current="page">Components</span></li>
+            </ol>
+          </nav>
+        </div>
+        <p class="sage-component-card__desc">An ordered list inside a labelled nav; separators are generated, not markup.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;nav data-breadcrumbs aria-label="Breadcrumb"&gt;&lt;ol&gt;…&lt;/ol&gt;&lt;/nav&gt;</code></div>
+      </article>
+
+      <!-- Pagination -->
+      <article class="sage-card sage-component-card" data-category="navigation" data-name="pagination">
+        <div class="sage-component-card__head">
+          <h3>Pagination</h3>
+          <span class="sage-pill">navigation</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <nav data-pagination aria-label="Pages">
+            <ul>
+              <li><a href="#" aria-current="page">1</a></li>
+              <li><a href="#">2</a></li>
+              <li><a href="#">3</a></li>
+            </ul>
+          </nav>
+        </div>
+        <p class="sage-component-card__desc">Page links as a list; `aria-current` marks the active page.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;nav data-pagination aria-label="Pages"&gt;&lt;ul&gt;…&lt;/ul&gt;&lt;/nav&gt;</code></div>
+      </article>
+
+      <!-- Loading -->
+      <article class="sage-card sage-component-card" data-category="feedback" data-name="loading">
+        <div class="sage-component-card__head">
+          <h3>Loading</h3>
+          <span class="sage-pill">feedback</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <p><span data-loading role="status" aria-label="Loading"></span> Saving…</p>
+        </div>
+        <p class="sage-component-card__desc">A CSS spinner on an empty element; `data-size="sm|lg"` changes scale. Static under reduced motion.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;span data-loading role="status" aria-label="Loading"&gt;&lt;/span&gt;</code></div>
+      </article>
+
+      <!-- Rating -->
+      <article class="sage-card sage-component-card" data-category="forms" data-name="rating">
+        <div class="sage-component-card__head">
+          <h3>Rating</h3>
+          <span class="sage-pill">forms</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-rating>
+            <input type="radio" name="rate" id="rate-1" value="1"><label for="rate-1">1</label>
+            <input type="radio" name="rate" id="rate-2" value="2"><label for="rate-2">2</label>
+            <input type="radio" name="rate" id="rate-3" value="3"><label for="rate-3">3</label>
+          </div>
+        </div>
+        <p class="sage-component-card__desc">A radio group restyled as selectable values; inputs stay focusable and labelled.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-rating&gt;&lt;input type="radio" id="…"&gt;&lt;label for="…"&gt;1&lt;/label&gt;…&lt;/div&gt;</code></div>
+      </article>
+
+      <!-- Chat -->
+      <article class="sage-card sage-component-card" data-category="data" data-name="chat">
+        <div class="sage-component-card__head">
+          <h3>Chat</h3>
+          <span class="sage-pill">data</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-chat>
+            <div data-chat-bubble>Hey!</div>
+            <div data-chat-bubble data-align="end">Hi there</div>
+          </div>
+        </div>
+        <p class="sage-component-card__desc">Message bubbles aligned start by default; `data-align="end"` sends them to the end.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-chat&gt;&lt;div data-chat-bubble data-align="end"&gt;…&lt;/div&gt;&lt;/div&gt;</code></div>
+      </article>
+
+      <!-- Timeline -->
+      <article class="sage-card sage-component-card" data-category="data" data-name="timeline">
+        <div class="sage-component-card__head">
+          <h3>Timeline</h3>
+          <span class="sage-pill">data</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <ul data-timeline>
+            <li><time>12:00</time><p>Build started</p></li>
+            <li><time>12:05</time><p>Tests passed</p></li>
+          </ul>
+        </div>
+        <p class="sage-component-card__desc">A list with a rail and dots; each item carries a `time` and content.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;ul data-timeline&gt;&lt;li&gt;&lt;time&gt;…&lt;/time&gt;&lt;p&gt;…&lt;/p&gt;&lt;/li&gt;&lt;/ul&gt;</code></div>
+      </article>
+
+      <!-- Mockup -->
+      <article class="sage-card sage-component-card" data-category="elements" data-name="mockup">
+        <div class="sage-component-card__head">
+          <h3>Mockup</h3>
+          <span class="sage-pill">elements</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-mockup="browser"><p style="padding:1rem">Preview content</p></div>
+        </div>
+        <p class="sage-component-card__desc">A device frame around content; `data-mockup="browser|phone|code"` picks the chrome.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-mockup="browser"&gt;…&lt;/div&gt;</code></div>
+      </article>
+
+      <!-- Mask -->
+      <article class="sage-card sage-component-card" data-category="elements" data-name="mask">
+        <div class="sage-component-card__head">
+          <h3>Mask</h3>
+          <span class="sage-pill">elements</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <p><img data-mask="hexagon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%235b6a3e'/%3E%3C/svg%3E" alt="Hexagon mask preview" width="48" height="48"></p>
+        </div>
+        <p class="sage-component-card__desc">Shapes an image; `data-mask="circle|squircle|hexagon|diamond"`.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;img data-mask="hexagon" src="…" alt=""&gt;</code></div>
+      </article>
+
+      <!-- Indicator -->
+      <article class="sage-card sage-component-card" data-category="data" data-name="indicator">
+        <div class="sage-component-card__head">
+          <h3>Indicator</h3>
+          <span class="sage-pill">data</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <p><span data-indicator><span data-badge data-tone="ok">5</span><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect width='40' height='40' fill='%23a3a3a3'/%3E%3C/svg%3E" alt="Indicator preview" width="40" height="40"></span></p>
+        </div>
+        <p class="sage-component-card__desc">Pins the first child (usually a badge) to the corner of the wrapped element.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;span data-indicator&gt;&lt;span data-badge&gt;5&lt;/span&gt;&lt;img src="…" alt=""&gt;&lt;/span&gt;</code></div>
       </article>
 
     </div>

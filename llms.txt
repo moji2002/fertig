@@ -38,6 +38,10 @@ Use these hooks when you need component anatomy:
 - `[data-field]` and `[data-input-group]`: labels, controls, addons, help, and errors.
 - `[data-row]` and `[data-grid]`: flex and grid layout hooks.
 - `[data-item]`, `[data-empty]`, `[data-avatar]`, and `[data-skeleton]`: common content patterns.
+- `[data-hero]`, `[data-stats]`, `[data-divider]`: display patterns;
+  `[data-breadcrumbs]`, `[data-pagination]`: navigation;
+  `[data-loading]`, `[data-rating]`, `[data-chat]`, `[data-timeline]`: feedback;
+  `[data-mockup]`, `[data-mask]`, `[data-indicator]`: media.
 - `[data-layout="sidebar"]`: sticky sidebar beside content.
 - `[data-carousel]`: scroll-snap carousel.
 
@@ -63,12 +67,27 @@ semantic base. Available families include:
 - `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`.
 - `.sage-tabs`, `.sage-tab`, `.sage-table`, `.sage-dialog`, `.sage-popover`.
 - `.sage-switch`, `.sage-tooltip`, `.sage-avatar`, `.sage-skeleton`, `.sage-item`, `.sage-menu`.
-- Sage-prefixed flex, grid, gap, alignment, width, visibility, and text utilities.
 
 ```html
 <button class="sage-btn sage-btn--primary">Save</button>
 <span class="sage-pill sage-pill--pos">Active</span>
 <div class="sage-card">Content</div>
+```
+
+## Utilities with Tailwind
+
+fertig ships components, not utilities. For one-off layout and spacing utilities,
+pair it with Tailwind CSS. Load Tailwind after fertig so its utilities layer follows
+fertig's `@layer fertig, fertig-a11y` and wins the cascade:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4/index.css">
+
+<div data-card class="flex items-center gap-4">
+  <h2>Invoices</h2>
+  <span data-badge data-tone="warn">pending</span>
+</div>
 ```
 
 ## Themes and tokens
