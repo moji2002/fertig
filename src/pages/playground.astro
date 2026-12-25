@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { themes } from "../lib/themes";
 import { site } from "../lib/site";
 ---
 
@@ -17,8 +18,9 @@ import { site } from "../lib/site";
       <label class="pg-check">
         Theme
         <select data-pg-theme aria-label="Preview theme">
-          <option value="fertig-dark" selected>fertig dark</option>
-          <option value="fertig-light">fertig light</option>
+          {themes.map((theme) => (
+            <option value={theme.name} selected={theme.name === "fertig-dark"}>{theme.label}</option>
+          ))}
         </select>
       </label>
       <button type="button" data-size="sm" class="pg-reset" data-pg-reset>Reset</button>

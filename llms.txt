@@ -78,12 +78,10 @@ fertig's `@layer fertig, fertig-a11y` and wins the cascade:
 ## Themes and tokens
 
 The base follows the operating system color scheme. For an explicit scheme,
-load `fertig-themes.css` and set one of these attributes on `<html>`:
-
-```html
-<html data-theme="fertig-light">
-<html data-theme="fertig-dark">
-```
+load `fertig-themes.css` and set a `data-theme` attribute on `<html>`:
+`fertig-light`, `fertig-dark`, `fertig-ocean`, `fertig-ember`, `fertig-violet`,
+`fertig-graphite`, `fertig-lagoon`, `fertig-obsidian`, `fertig-paper`,
+`fertig-mint`, `fertig-lavender`, `fertig-blush`, `fertig-sky`, or `fertig-fog`.
 
 No legacy named themes or token aliases are included. Override tokens in your
 own unlayered CSS:
@@ -138,11 +136,10 @@ button { background: hotpink; }
 
 - `fertig.css`: commented base source.
 - `fertig.min.css`: minified base for production.
-- `fertig-classes.css` and `fertig-classes.min.css`: optional fertig classes.
-- `fertig-themes.css` and `fertig-themes.min.css`: explicit fertig schemes.
+- `fertig-themes.css` and `fertig-themes.min.css`: fourteen explicit fertig schemes.
 
-The Astro documentation site uses the same fertig tokens, semantic hooks, and
-optional classes as this package.
+The Astro documentation site uses the same fertig tokens and semantic hooks as
+this package.
 
 ## Browser support
 

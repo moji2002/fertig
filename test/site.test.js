@@ -211,15 +211,16 @@ test('the catalogue teaches complete keyboard-operable tabs', () => {
 });
 
 test('the theme and token controls use only the fertig contract', () => {
-  const topbar = read('src/components/SiteTopbar.astro');
-  const playground = read('src/pages/playground.astro');
   const script = read('site.js');
   const css = read('site.css');
-  assert.match(topbar, /fertig-light/);
-  assert.match(topbar, /fertig-dark/);
-  assert.match(playground, /value="fertig-light"/);
-  assert.match(playground, /value="fertig-dark"/);
-  assert.doesNotMatch(playground, /value="(?:dark|light|forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
+  const topbarHtml = html('docs.html');
+  assert.match(topbarHtml, /data-theme-pick="fertig-light"/);
+  assert.match(topbarHtml, /data-theme-pick="fertig-dark"/);
+  assert.match(topbarHtml, /data-theme-pick="fertig-ocean"/);
+  const playgroundHtml = html('playground.html');
+  assert.match(playgroundHtml, /value="fertig-light"/);
+  assert.match(playgroundHtml, /value="fertig-dark"/);
+  assert.doesNotMatch(playgroundHtml, /value="(?:dark|light|forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
   assert.match(script, /STORAGE_KEY = "fertig-theme"/);
   assert.match(css, /--fertig-accent-solid/);
   assert.match(css, /--fertig-r-sm/);

@@ -4,17 +4,22 @@
    event attributes and the pages work with a strict Content-Security-Policy. */
 
 /* The only public schemes are the two explicit fertig color schemes. */
-const BASE_THEMES = ["fertig-light", "fertig-dark"];
-const THEME_LABELS = {
-  "fertig-light": "fertig light",
-  "fertig-dark": "fertig dark",
-};
 const STORAGE_KEY = "fertig-theme";
+/* The picker markup is the single list of schemes; derive everything from it. */
+const themeOptions = [...document.querySelectorAll("[data-theme-pick]")];
+const BASE_THEMES = themeOptions.map(button => button.dataset.themePick);
+const THEME_LABELS = Object.fromEntries(themeOptions.map(button => [
+  button.dataset.themePick,
+  button.querySelector("span")?.textContent.trim(),
+]));
+const THEME_COLORS = Object.fromEntries(themeOptions.map(button => [
+  button.dataset.themePick,
+  button.dataset.color,
+]));
 const currentTheme = () => {
   const theme = document.documentElement.dataset.theme;
   return BASE_THEMES.includes(theme) ? theme : "fertig-dark";
 };
-const isDarkTheme = () => currentTheme() === "fertig-dark";
 const themeButton = document.querySelector("[data-theme-toggle]");
 
 const syncThemeMenu = () => {
@@ -23,7 +28,7 @@ const syncThemeMenu = () => {
     button.setAttribute("aria-checked", String(button.dataset.themePick === theme));
   });
   const themeColor = document.getElementById("theme-color");
-  if (themeColor) themeColor.content = theme === "fertig-light" ? "#f4f4f3" : "#1a1c19";
+  if (themeColor) themeColor.content = THEME_COLORS[theme] || "#1a1c19";
   if (themeButton) {
     const label = THEME_LABELS[theme];
     themeButton.setAttribute("aria-label", label

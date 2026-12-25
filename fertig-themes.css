@@ -1,9 +1,239 @@
-/*! fertig-themes v6.0.32 — explicit fertig schemes for fertig. MIT */
+/*! fertig-themes v6.0.35 — explicit fertig schemes for fertig. MIT */
 
 /* The base stylesheet follows the operating system by default. Load this
-   file when an explicit scheme is needed; no legacy named themes remain. */
+   file when an explicit scheme is needed. Fourteen schemes ship: the two
+   base schemes plus twelve tinted variants. No legacy named themes or
+   token aliases are included. */
 
 @layer fertig {
   :root[data-theme="fertig-light"] { color-scheme: light; }
   :root[data-theme="fertig-dark"] { color-scheme: dark; }
+
+  :root[data-theme="fertig-ocean"] {
+    color-scheme: dark;
+    --fertig-bg: #0c1622;
+    --fertig-surface: #12202f;
+    --fertig-surface-2: #172839;
+    --fertig-ink: #e8eef5;
+    --fertig-ink-2: #b9c6d4;
+    --fertig-muted: #8698ab;
+    --fertig-muted-2: #54687c;
+    --fertig-hairline: #22364a;
+    --fertig-hairline-2: #1a2c3e;
+    --fertig-pill-bg: #172839;
+    --fertig-pill-bg-2: #22364a;
+    --fertig-accent: #24445f;
+    --fertig-accent-deep: #2f5a7d;
+    --fertig-accent-ink: #e2ecf5;
+    --fertig-accent-solid: #6fa8dc;
+  }
+
+  :root[data-theme="fertig-ember"] {
+    color-scheme: dark;
+    --fertig-bg: #1c120c;
+    --fertig-surface: #271a12;
+    --fertig-surface-2: #2f2016;
+    --fertig-ink: #f5ece4;
+    --fertig-ink-2: #d4c2b2;
+    --fertig-muted: #a08c7a;
+    --fertig-muted-2: #6e5a49;
+    --fertig-hairline: #3d2a1c;
+    --fertig-hairline-2: #332316;
+    --fertig-pill-bg: #2f2016;
+    --fertig-pill-bg-2: #3d2a1c;
+    --fertig-accent: #4a2c18;
+    --fertig-accent-deep: #5f3a20;
+    --fertig-accent-ink: #f5e6d8;
+    --fertig-accent-solid: #e8935a;
+  }
+
+  :root[data-theme="fertig-violet"] {
+    color-scheme: dark;
+    --fertig-bg: #161022;
+    --fertig-surface: #1f1730;
+    --fertig-surface-2: #271d3a;
+    --fertig-ink: #eee9f6;
+    --fertig-ink-2: #c9bfdd;
+    --fertig-muted: #9a8cb5;
+    --fertig-muted-2: #675a80;
+    --fertig-hairline: #32264a;
+    --fertig-hairline-2: #291e3e;
+    --fertig-pill-bg: #271d3a;
+    --fertig-pill-bg-2: #32264a;
+    --fertig-accent: #3a2a58;
+    --fertig-accent-deep: #4b3670;
+    --fertig-accent-ink: #ece4f8;
+    --fertig-accent-solid: #a78bda;
+  }
+
+  :root[data-theme="fertig-graphite"] {
+    color-scheme: dark;
+    --fertig-bg: #141414;
+    --fertig-surface: #1c1c1c;
+    --fertig-surface-2: #242424;
+    --fertig-ink: #f2f2f2;
+    --fertig-ink-2: #c6c6c6;
+    --fertig-muted: #9a9a9a;
+    --fertig-muted-2: #616161;
+    --fertig-hairline: #303030;
+    --fertig-hairline-2: #262626;
+    --fertig-pill-bg: #242424;
+    --fertig-pill-bg-2: #303030;
+    --fertig-accent: #3a3a3a;
+    --fertig-accent-deep: #4a4a4a;
+    --fertig-accent-ink: #f0f0f0;
+    --fertig-accent-solid: #a3a3a3;
+  }
+
+  :root[data-theme="fertig-lagoon"] {
+    color-scheme: dark;
+    --fertig-bg: #0b1c1c;
+    --fertig-surface: #102626;
+    --fertig-surface-2: #143030;
+    --fertig-ink: #e6f2f0;
+    --fertig-ink-2: #b6cfcb;
+    --fertig-muted: #82a5a0;
+    --fertig-muted-2: #527673;
+    --fertig-hairline: #1d3d3d;
+    --fertig-hairline-2: #173333;
+    --fertig-pill-bg: #143030;
+    --fertig-pill-bg-2: #1d3d3d;
+    --fertig-accent: #174a4a;
+    --fertig-accent-deep: #1f5f5f;
+    --fertig-accent-ink: #e0f2ef;
+    --fertig-accent-solid: #5fc4b8;
+  }
+
+  :root[data-theme="fertig-obsidian"] {
+    color-scheme: dark;
+    --fertig-bg: #0e0d12;
+    --fertig-surface: #16141c;
+    --fertig-surface-2: #1d1a24;
+    --fertig-ink: #eceaf2;
+    --fertig-ink-2: #c2bccd;
+    --fertig-muted: #8f88a0;
+    --fertig-muted-2: #5d566e;
+    --fertig-hairline: #2a2434;
+    --fertig-hairline-2: #221d2c;
+    --fertig-pill-bg: #1d1a24;
+    --fertig-pill-bg-2: #2a2434;
+    --fertig-accent: #2e2540;
+    --fertig-accent-deep: #3d3154;
+    --fertig-accent-ink: #e9e2f5;
+    --fertig-accent-solid: #9d8ac7;
+  }
+
+  :root[data-theme="fertig-paper"] {
+    color-scheme: light;
+    --fertig-bg: #f7f3ec;
+    --fertig-surface: #fffdf8;
+    --fertig-surface-2: #fbf7ef;
+    --fertig-ink: #1c1712;
+    --fertig-ink-2: #4a4036;
+    --fertig-muted: #6f6353;
+    --fertig-muted-2: #b0a490;
+    --fertig-hairline: #e9e0d2;
+    --fertig-hairline-2: #f1e9dc;
+    --fertig-pill-bg: #f1e9dc;
+    --fertig-pill-bg-2: #e9e0d2;
+    --fertig-accent: #e5d9bd;
+    --fertig-accent-deep: #d8c8a4;
+    --fertig-accent-ink: #3a2f1c;
+    --fertig-accent-solid: #7d6234;
+  }
+
+  :root[data-theme="fertig-mint"] {
+    color-scheme: light;
+    --fertig-bg: #f0f7f2;
+    --fertig-surface: #fbfefc;
+    --fertig-surface-2: #f4faf6;
+    --fertig-ink: #102018;
+    --fertig-ink-2: #35503f;
+    --fertig-muted: #54705e;
+    --fertig-muted-2: #9ab5a4;
+    --fertig-hairline: #dcebe0;
+    --fertig-hairline-2: #e8f2ea;
+    --fertig-pill-bg: #e8f2ea;
+    --fertig-pill-bg-2: #dcebe0;
+    --fertig-accent: #d2ead9;
+    --fertig-accent-deep: #bce0c8;
+    --fertig-accent-ink: #17351f;
+    --fertig-accent-solid: #3e7d52;
+  }
+
+  :root[data-theme="fertig-lavender"] {
+    color-scheme: light;
+    --fertig-bg: #f5f2fa;
+    --fertig-surface: #fdfcff;
+    --fertig-surface-2: #f8f5fc;
+    --fertig-ink: #1d1528;
+    --fertig-ink-2: #473a5c;
+    --fertig-muted: #6f6188;
+    --fertig-muted-2: #a496bd;
+    --fertig-hairline: #e6dff0;
+    --fertig-hairline-2: #eee8f5;
+    --fertig-pill-bg: #eee8f5;
+    --fertig-pill-bg-2: #e6dff0;
+    --fertig-accent: #e2d8f0;
+    --fertig-accent-deep: #d2c2e6;
+    --fertig-accent-ink: #2e2044;
+    --fertig-accent-solid: #6f4fa3;
+  }
+
+  :root[data-theme="fertig-blush"] {
+    color-scheme: light;
+    --fertig-bg: #faf1f2;
+    --fertig-surface: #fffbfb;
+    --fertig-surface-2: #fdf5f6;
+    --fertig-ink: #281417;
+    --fertig-ink-2: #543a3e;
+    --fertig-muted: #7f6166;
+    --fertig-muted-2: #b3969b;
+    --fertig-hairline: #f0dde0;
+    --fertig-hairline-2: #f6e7e9;
+    --fertig-pill-bg: #f6e7e9;
+    --fertig-pill-bg-2: #f0dde0;
+    --fertig-accent: #f0d9de;
+    --fertig-accent-deep: #e6c3cb;
+    --fertig-accent-ink: #401f26;
+    --fertig-accent-solid: #a34a5e;
+  }
+
+  :root[data-theme="fertig-sky"] {
+    color-scheme: light;
+    --fertig-bg: #f0f5fa;
+    --fertig-surface: #fbfdff;
+    --fertig-surface-2: #f4f8fc;
+    --fertig-ink: #101c28;
+    --fertig-ink-2: #354a5e;
+    --fertig-muted: #54687c;
+    --fertig-muted-2: #96aabc;
+    --fertig-hairline: #dce8f2;
+    --fertig-hairline-2: #e8f1f8;
+    --fertig-pill-bg: #e8f1f8;
+    --fertig-pill-bg-2: #dce8f2;
+    --fertig-accent: #d4e5f2;
+    --fertig-accent-deep: #bcd6ea;
+    --fertig-accent-ink: #16293c;
+    --fertig-accent-solid: #3a6ea5;
+  }
+
+  :root[data-theme="fertig-fog"] {
+    color-scheme: light;
+    --fertig-bg: #f2f4f5;
+    --fertig-surface: #fbfcfc;
+    --fertig-surface-2: #f6f8f9;
+    --fertig-ink: #14181a;
+    --fertig-ink-2: #3d474c;
+    --fertig-muted: #5b686f;
+    --fertig-muted-2: #9aa8af;
+    --fertig-hairline: #e2e8ea;
+    --fertig-hairline-2: #edf1f2;
+    --fertig-pill-bg: #edf1f2;
+    --fertig-pill-bg-2: #e2e8ea;
+    --fertig-accent: #dde5e8;
+    --fertig-accent-deep: #cbd7db;
+    --fertig-accent-ink: #1c262b;
+    --fertig-accent-solid: #5b7280;
+  }
 }

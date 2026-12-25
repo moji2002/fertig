@@ -21,6 +21,16 @@ test('the theme entry point exists', () => {
   assert.match(themes, /data-theme="fertig-dark"/);
 });
 
+test('fourteen explicit themes ship', () => {
+  for (const name of [
+    'fertig-light', 'fertig-dark', 'fertig-ocean', 'fertig-ember', 'fertig-violet',
+    'fertig-graphite', 'fertig-lagoon', 'fertig-obsidian', 'fertig-paper', 'fertig-mint',
+    'fertig-lavender', 'fertig-blush', 'fertig-sky', 'fertig-fog',
+  ]) {
+    assert.match(themes, new RegExp(`data-theme="${name}"`), `${name} missing from fertig-themes.css`);
+  }
+});
+
 const rgb = hex => {
   const value = Number.parseInt(hex.slice(1), 16);
   return [(value >> 16) & 255, (value >> 8) & 255, value & 255]
@@ -56,6 +66,28 @@ test('fertig semantic color pairs clear WCAG AA', () => {
     assert.ok(contrast(foreground, background) >= 4.5,
       `${foreground} on ${background} has contrast ${contrast(foreground, background)}`);
   }
+});
+
+test('every tinted theme clears WCAG AA', () => {
+  let checked = 0;
+  for (const [, name, body] of themes.matchAll(/:root\[data-theme="([^"]+)"\]\s*\{([^}]*)\}/g)) {
+    const token = tokenName => body.match(new RegExp(`--fertig-${tokenName}:\\s*(#[0-9a-f]{6})`))?.[1];
+    const bg = token('bg');
+    if (!bg) continue; // light/dark only set color-scheme; their pairs are covered above
+    const pairs = [
+      [token('ink'), bg, 'ink/bg'],
+      [token('ink-2'), token('surface'), 'ink-2/surface'],
+      [token('muted'), bg, 'muted/bg'],
+      [token('accent-solid'), bg, 'accent-solid/bg'],
+      [token('accent-ink'), token('accent'), 'accent-ink/accent'],
+    ];
+    for (const [foreground, background, label] of pairs) {
+      assert.ok(contrast(foreground, background) >= 4.5,
+        `${name} ${label}: ${foreground} on ${background} has contrast ${contrast(foreground, background).toFixed(2)}`);
+    }
+    checked += 1;
+  }
+  assert.equal(checked, 12, 'expected twelve tinted themes');
 });
 
 test('v7 classless component hooks are present', () => {

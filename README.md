@@ -79,8 +79,11 @@ fertig's `@layer fertig, fertig-a11y` and wins the cascade:
 ## Themes and tokens
 
 The base follows the operating system color scheme. Load `fertig-themes.css`
-and set `data-theme="fertig-light"` or `data-theme="fertig-dark"` on `<html>` for an
-explicit choice. No legacy named themes or token aliases are included.
+and set a `data-theme` attribute on `<html>` for an explicit choice:
+`fertig-light`, `fertig-dark`, `fertig-ocean`, `fertig-ember`, `fertig-violet`,
+`fertig-graphite`, `fertig-lagoon`, `fertig-obsidian`, `fertig-paper`,
+`fertig-mint`, `fertig-lavender`, `fertig-blush`, `fertig-sky`, or `fertig-fog`.
+No legacy named themes or token aliases are included.
 
 Override fertig tokens in your own unlayered CSS:
 

@@ -1,4 +1,6 @@
 ---
+import { themes } from "../lib/themes";
+
 interface Props {
   active?: "index" | "docs" | "components" | "blocks" | "playground";
 }
@@ -9,11 +11,6 @@ const links = [
   ["components.html", "Components", "components"],
   ["playground.html", "Playground", "playground"],
   ["blocks.html", "Blocks", "blocks"],
-] as const;
-
-const themes = [
-  ["fertig-light", "fertig light"],
-  ["fertig-dark", "fertig dark"],
 ] as const;
 ---
 
@@ -44,10 +41,10 @@ const themes = [
       <i class="fertig-theme-swatch" aria-hidden="true"></i>
     </button>
     <div id="theme-menu" class="fertig-theme-menu" popover="auto" role="menu" aria-label="Colour themes">
-      {themes.map(([value, label]) => (
-        <button type="button" class="fertig-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={value}>
-          <i class={`fertig-theme-swatch fertig-theme-swatch--${value}`} aria-hidden="true"></i>
-          <span>{label}</span>
+      {themes.map((theme) => (
+        <button type="button" class="fertig-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={theme.name} data-color={theme.color}>
+          <i class="fertig-theme-swatch" style={`background:${theme.color}`} aria-hidden="true"></i>
+          <span>{theme.label}</span>
           <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
         </button>
       ))}

@@ -2,6 +2,7 @@
 import PageHeader from "../components/PageHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteTopbar from "../components/SiteTopbar.astro";
+import { themes } from "../lib/themes";
 import { site } from "../lib/site";
 
 interface Props {
@@ -59,16 +60,17 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
     <meta name="twitter:image:alt" content="fertig — write HTML, it comes out finished" />
 
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-    <script is:inline>
+    <script define:vars={{ themes }}>
       try {
         const savedTheme = localStorage.getItem("fertig-theme");
+        const names = themes.map(theme => theme.name);
         document.documentElement.dataset.theme =
-          savedTheme === "fertig-light" || savedTheme === "fertig-dark" ? savedTheme : "fertig-dark";
+          names.includes(savedTheme) ? savedTheme : "fertig-dark";
       } catch {
         document.documentElement.dataset.theme = "fertig-dark";
       }
-      document.getElementById("theme-color").content =
-        document.documentElement.dataset.theme === "fertig-light" ? "#f4f4f3" : "#1a1c19";
+      const current = themes.find(theme => theme.name === document.documentElement.dataset.theme);
+      document.getElementById("theme-color").content = current ? current.color : "#1a1c19";
     </script>
     <link rel="stylesheet" href={`fertig.css?v=${site.hashes.fertig}`} />
     <link rel="stylesheet" href={`fertig-themes.css?v=${site.hashes.themes}`} />
