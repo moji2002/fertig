@@ -64,3 +64,27 @@ test('Sage semantic color pairs clear WCAG AA', () => {
       `${foreground} on ${background} has contrast ${contrast(foreground, background)}`);
   }
 });
+
+test('v7 classless component hooks are present', () => {
+  for (const selector of [
+    '[data-hero]', '[data-stats]', '[data-divider]',
+    '[data-breadcrumbs]', '[data-pagination]',
+    '[data-loading]', '[data-rating]', '[data-chat]', '[data-chat-bubble]', '[data-timeline]',
+    '[data-mockup]', '[data-mask]', '[data-indicator]',
+  ]) {
+    assert.ok(base.includes(selector), `missing ${selector}`);
+  }
+});
+
+test('the classes layer no longer ships utility classes', () => {
+  for (const utility of [
+    '.sage-row', '.sage-grid', '.sage-flex', '.sage-gap-', '.sage-items-',
+    '.sage-justify-', '.sage-mx-auto', '.sage-ms-auto', '.sage-me-auto',
+    '.sage-w-full', '.sage-max-w-prose', '.sage-hidden', '.sage-muted',
+    '.sage-center', '.sage-wide',
+  ]) {
+    assert.ok(!classes.includes(utility), `utility ${utility} must be removed`);
+  }
+  assert.match(classes, /\.sage-btn\s*\{/);
+  assert.match(classes, /\.sage-card\s*\{/);
+});

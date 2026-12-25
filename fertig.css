@@ -1,4 +1,4 @@
-/*! fertig v6.0.2 — Sage plain-CSS interface system. MIT */
+/*! fertig v6.0.3 — Sage plain-CSS interface system. MIT */
 
 /* A clean Sage-inspired contract for semantic HTML. No legacy token aliases,
    named-theme compatibility, runtime code, or consumer build step. */
@@ -496,6 +496,22 @@
   [data-row] select { width: auto; flex: 0 1 auto; min-width: 0; }
   [data-grid] { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
   [data-grid] + * { margin-top: 1.1rem; }
+
+  [data-hero] { display: grid; justify-items: center; gap: 1rem; padding-block: clamp(3rem, 10vw, 6rem); text-align: center; }
+  [data-hero] > * { max-inline-size: 42rem; margin-block: 0; }
+  [data-stats] { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-md); background: var(--sage-surface); box-shadow: var(--sage-shadow-1); overflow-x: auto; }
+  [data-stats] > * { padding: 1rem 1.25rem; }
+  [data-stats] > * + * { border-inline-start: 1px solid var(--sage-hairline); }
+  [data-stats] dt { color: var(--sage-muted); font: 500 11px/1.4 var(--sage-font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  [data-stats] dd { margin: .35rem 0 0; font: 600 1.6rem/1.1 var(--sage-font-mono); letter-spacing: -.02em; }
+  @media (width <= 40rem) {
+    [data-stats] { grid-auto-flow: row; grid-template-columns: 1fr; }
+    [data-stats] > * + * { border-inline-start: 0; border-block-start: 1px solid var(--sage-hairline); }
+  }
+  [data-divider] { display: flex; align-items: center; gap: .8rem; margin: 1.5rem 0; color: var(--sage-muted); font-size: .85em; }
+  [data-divider]::before, [data-divider]::after { content: ""; flex: 1; border-block-start: 1px solid var(--sage-hairline); }
+  [data-divider]:empty::after { display: none; }
+  hr[data-divider] { border: 0; }
 
   [hidden]:not([hidden=until-found]) { display: none; }
   @media (prefers-reduced-motion: no-preference) and (update: fast) { html { scroll-behavior: smooth; } }
