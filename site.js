@@ -135,7 +135,7 @@ addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* The docs and blocks sidebars mark the section you are actually in. An
+/* The docs and blocks section nav marks the section you are actually in. An
    IntersectionObserver rather than a scroll handler: the browser does the
    hit-testing, and it costs nothing while you are not scrolling.
    rootMargin (px only — it rejects rem) pulls the trigger line up under the
@@ -145,7 +145,7 @@ addEventListener("DOMContentLoaded", () => {
    right on the boundary, where sub-pixel rounding decides whether it counts,
    and the section above gets marked instead. */
 addEventListener("DOMContentLoaded", () => {
-  const links = document.querySelectorAll('.sidebar a[href^="#"]');
+  const links = document.querySelectorAll('.doc-nav a[href^="#"]');
   if (!links.length) return;
 
   const byId = new Map();
@@ -191,19 +191,6 @@ addEventListener("DOMContentLoaded", () => {
   }, { passive: true });
 
   byId.forEach((_, el) => io.observe(el));
-});
-
-/* The docs and blocks sidebar is a <details>. It ships open, so it works with
-   no JavaScript at any width — but open-by-default on a phone means scrolling
-   past the whole section list to reach the content. Collapse it there, and
-   keep it in step if the window is resized across the breakpoint. */
-addEventListener("DOMContentLoaded", () => {
-  const panel = document.querySelector(".sidebar details");
-  if (!panel) return;
-  const wide = matchMedia("(width >= 60rem)");
-  const sync = () => { panel.open = wide.matches };
-  wide.addEventListener("change", sync);
-  sync();
 });
 
 /* ARIA tabs are a behavior contract, not a visual hook. Every tab on the site

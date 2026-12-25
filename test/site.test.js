@@ -135,7 +135,7 @@ test('the shared navigation uses aligned controls', () => {
 
 test('block and catalogue previews keep usable code and dialog chrome', () => {
   const css = read('site.css');
-  assert.match(css, /\.sidebar details\s*\{[^}]*box-shadow:\s*none/);
+  assert.match(css, /\.doc-nav a\[aria-current\]/);
   assert.match(css, /\.block-preview > form\s*\{[^}]*inline-size:\s*min\(100%, 30rem\);[^}]*margin-inline:\s*auto/);
   assert.match(css, /\.block-preview dialog\s*\{[^}]*width:\s*min\(36rem,/);
   assert.match(css, /\.block-code > summary\s*\{[^}]*padding-inline-end:\s*6rem/);

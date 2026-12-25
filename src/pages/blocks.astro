@@ -14,27 +14,16 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
   pageIntro="Ready-to-use semantic HTML and fertig markup. Every preview is generated from the same DOM and the code cannot drift from what you see."
 >
 <main id="main-content" class="fertig-page">
-  <div class="fertig-blocks-layout">
+  <nav class="doc-nav" aria-label="Block categories">
+    <a href="#layout">Layout</a>
+    <a href="#data">Data</a>
+    <a href="#forms">Forms</a>
+    <a href="#feedback">Feedback</a>
+    <a href="#navigation">Navigation</a>
+    <a href="docs.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book-open"></use></svg>Documentation</a>
+  </nav>
 
-    <nav class="sidebar" aria-label="Block categories">
-      <details open>
-        <summary>Categories</summary>
-        <strong>Blocks</strong>
-        <ul>
-          <li><a href="#layout">Layout</a></li>
-          <li><a href="#data">Data</a></li>
-          <li><a href="#forms">Forms</a></li>
-          <li><a href="#feedback">Feedback</a></li>
-          <li><a href="#navigation">Navigation</a></li>
-        </ul>
-        <strong>Elsewhere</strong>
-        <ul>
-          <li><a href="docs.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book-open"></use></svg>Documentation</a></li>
-        </ul>
-      </details>
-    </nav>
-
-    <div class="fertig-blocks-content doc-body">
+  <div class="fertig-blocks-content doc-body">
 
   <section class="block-group">
   <h2 id="layout">Layout</h2>
@@ -384,7 +373,6 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
     </article>
   </section>
 
-    </div>
   </div>
 </main>
 
