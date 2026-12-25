@@ -104,8 +104,8 @@ const description = "Reference for fertig installation, layout, component behavi
 #shell &gt; header, #shell &gt; main, #shell &gt; footer &#123; background: var(--sage-bg) &#125;</code></pre>
 
         <h3>Width</h3>
-        <p>Body-level containers have no maximum width. Add a
-          <code>.sage-max-w-prose</code> utility to cap long-form copy at 38rem
+        <p>Body-level containers have no maximum width. Cap long-form copy
+          with <code>max-inline-size: 38rem</code> in your own CSS
           &mdash; about seventy characters. The <code>--sage-gutter</code> page
           gutter responds from 1.15rem on narrow phones to 1.9rem on larger
           screens. <code>--sage-content-width</code> (72rem by default)
@@ -115,7 +115,7 @@ const description = "Reference for fertig installation, layout, component behavi
 
       <section class="sage-doc-section" id="catalogue">
         <h2>Elements and components</h2>
-        <p>This page is the reference for behavior, tokens, utilities and
+        <p>This page is the reference for behavior, tokens, classes and
           accessibility. Live previews and copyable markup have one home in
           the component catalogue, so examples do not drift between pages.</p>
         <table>
@@ -164,44 +164,35 @@ const description = "Reference for fertig installation, layout, component behavi
       </section>
 
       <section class="sage-doc-section" id="classes">
-        <h2>Classes &amp; utilities</h2>
+        <h2>Classes</h2>
         <p>All optional. If you never type a class, nothing breaks. Load
           <code>fertig-classes.css</code> when class-based markup is more
           convenient &mdash; every class is prefixed <code>.sage-</code>.</p>
         <table>
           <thead><tr><th>Class</th><th>Does</th></tr></thead>
           <tbody>
-            <tr><td><code>.sage-row</code></td><td>Flex row, wrapping, gapped</td></tr>
-            <tr><td><code>.sage-grid</code></td><td>Auto-fit columns, min 11rem</td></tr>
             <tr><td><code>.sage-card</code></td><td>Raised panel</td></tr>
             <tr><td><code>.sage-pill</code></td><td>Small pill label</td></tr>
-            <tr><td><code>.sage-muted</code></td><td>Secondary text colour</td></tr>
-            <tr><td><code>.sage-center</code></td><td>Centre text</td></tr>
-            <tr><td><code>.sage-wide</code></td><td>Widen a container to 80rem</td></tr>
+            <tr><td><code>.sage-btn</code></td><td>Button and link styles</td></tr>
+            <tr><td><code>.sage-input</code></td><td>Compound text field</td></tr>
+            <tr><td><code>.sage-table</code></td><td>Rounded data table</td></tr>
           </tbody>
         </table>
         <p>Plus <code>.sage-btn--primary</code> for a filled button, which
           <code>type="submit"</code> already gets from the semantic base.</p>
 
-        <h3>Layout utilities</h3>
-        <p>A compact set of predictable layout helpers covers common flex,
-          grid, alignment, gap, margin and visibility needs.</p>
-        <pre><code class="language-plaintext">.sage-flex  .sage-flex-col  .sage-flex-wrap  .sage-flex-1
-.sage-grid-cols-2  .sage-grid-cols-3  .sage-grid-cols-4
-.sage-items-start  .sage-items-center  .sage-items-end
-.sage-justify-start  .sage-justify-center  .sage-justify-end  .sage-justify-between
-.sage-gap-0  .sage-gap-1  .sage-gap-2  .sage-gap-3  .sage-gap-4  .sage-gap-6
-.sage-mx-auto  .sage-ms-auto  .sage-me-auto  .sage-w-full  .sage-hidden</code></pre>
-        <p>Only the layout handful: no colour, type or sizing scale, and no
-          responsive variants, because those want a build step and this file
-          does not have one. The gap steps are <code>0</code>, 4, 8, 12, 16 and
-          24px. The margins are flow-relative &mdash; <code>sage-ms</code> and
-          <code>sage-me</code>, never <code>sage-ml</code>/<code>sage-mr</code>
-          &mdash; so a toolbar still lands correctly in Persian or Arabic.
-          <code>.sage-grid</code> is the auto-fit grid above; adding
-          <code>.sage-grid-cols-3</code> pins it to three columns.</p>
-        <pre><code class="language-html">&lt;p class="sage-row sage-justify-end"&gt;&lt;button&gt;Save&lt;/button&gt;&lt;/p&gt;
-&lt;div class="sage-grid sage-grid-cols-3 sage-gap-4"&gt;…&lt;/div&gt;</code></pre>
+        <h3>Utilities with Tailwind</h3>
+        <p>fertig ships components, not utilities. For one-off layout, spacing,
+          and visibility utilities, pair it with Tailwind CSS. Load Tailwind
+          after fertig so its utilities layer follows fertig's
+          <code>@layer fertig, fertig-a11y</code> and wins the cascade:</p>
+        <pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4/index.css"&gt;
+
+&lt;div data-card class="flex items-center gap-4"&gt;
+  &lt;h2&gt;Invoices&lt;/h2&gt;
+  &lt;span data-badge data-tone="warn"&gt;pending&lt;/span&gt;
+&lt;/div&gt;</code></pre>
       </section>
 
       <section class="sage-doc-section" id="tokens">
@@ -310,9 +301,9 @@ const description = "Reference for fertig installation, layout, component behavi
         <p>Two things cannot be said logically: <code>translate</code>, which
           moves the switch knob, and the fallback
           <code>&lt;select&gt;</code> chevron's background position. Both carry
-          a <code>:dir(rtl)</code> rule. The layout utilities follow the same
-          discipline — <code>.sage-ms-auto</code> and <code>.sage-me-auto</code>
-          exist, and there is deliberately no <code>.sage-ml-auto</code>.</p>
+          a <code>:dir(rtl)</code> rule. The layout hooks follow the same
+          discipline &mdash; <code>data-row</code> and <code>data-grid</code>
+          use flow-relative properties throughout.</p>
         <p>Verified by rendering a Persian page in both directions and
           measuring, not by reading the source.</p>
       </section>

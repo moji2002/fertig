@@ -41,7 +41,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
   <p>The containers a page is made of, and the controls that sit at the top of one.</p>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">01</p>
         <div>
           <h3>Page shell</h3>
@@ -54,7 +54,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
           <h3>Invoices</h3>
           <p>Three overdue, two awaiting approval.</p>
         </hgroup>
-        <p class="sage-row">
+        <p data-row>
           <button class="sage-btn sage-btn--primary">New invoice</button>
           <button class="sage-btn sage-btn--secondary">Import</button>
         </p>
@@ -63,16 +63,16 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">02</p>
         <div>
           <h3>Filter toolbar</h3>
-          <p>Controls inside <code>.sage-row</code> lay out horizontally.</p>
+          <p>Controls inside <code>data-row</code> lay out horizontally.</p>
         </div>
       </div>
       <div class="block-preview">
         <search>
-          <div class="sage-row">
+          <div data-row>
             <span role="group" aria-label="Invoice status">
               <button class="sage-btn sage-btn--sm" aria-pressed="true">All</button>
               <button class="sage-btn sage-btn--sm" aria-pressed="false">Open</button>
@@ -92,7 +92,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
   <p>Numbers, tables, and the empty states a table falls into with nothing to show.</p>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">03</p>
         <div>
           <h3>Stat row</h3>
@@ -100,7 +100,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
         </div>
       </div>
       <div class="block-preview">
-        <div class="sage-grid">
+        <div data-grid>
           <div class="sage-card"><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
           <div class="sage-card sage-card--flat"><header>Overdue <span class="sage-pill sage-pill--neg">err</span></header><h3>$9,400</h3><footer>3 invoices</footer></div>
         </div>
@@ -109,7 +109,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">04</p>
         <div>
           <h3>Table with statuses</h3>
@@ -132,7 +132,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">05</p>
         <div>
           <h3>Pagination</h3>
@@ -140,9 +140,9 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
         </div>
       </div>
       <div class="block-preview">
-        <p class="sage-row">
+        <p data-row>
           <button class="sage-btn sage-btn--sm">← Previous</button>
-          <span class="sage-muted">Page 1 of 3</span>
+          <small>Page 1 of 3</small>
           <button class="sage-btn sage-btn--sm">Next →</button>
           <progress value="0.33" aria-label="Page 1 of 3"></progress>
         </p>
@@ -151,7 +151,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">06</p>
         <div>
           <h3>Empty state</h3>
@@ -161,8 +161,8 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
       <div class="block-preview">
         <section class="sage-empty">
           <h3>No invoices yet</h3>
-          <p class="sage-muted">Create one, or import from a CSV to get started.</p>
-          <p class="sage-row sage-justify-center">
+          <p><small>Create one, or import from a CSV to get started.</small></p>
+          <p data-row>
             <button class="sage-btn sage-btn--primary">New invoice</button>
             <button class="sage-btn sage-btn--ghost">Import</button>
           </p>
@@ -177,7 +177,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
   <p>Inputs with their labels, their required marks and their assistive-tech wiring intact.</p>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">07</p>
         <div>
           <h3>Sign in</h3>
@@ -193,7 +193,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
             <label class="sage-field__label" for="bpw">Password</label>
             <input id="bpw" type="password" required autocomplete="current-password">
             <p><label><input type="checkbox"> Remember me</label></p>
-            <p class="sage-row"><button type="submit" class="sage-btn sage-btn--primary sage-btn--block">Sign in</button></p>
+            <p data-row><button type="submit" class="sage-btn sage-btn--primary sage-btn--block">Sign in</button></p>
           </fieldset>
         </form>
       </div>
@@ -201,7 +201,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">08</p>
         <div>
           <h3>Settings</h3>
@@ -226,7 +226,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
   <p>Telling someone what happened, what is happening, and what is about to happen.</p>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">09</p>
         <div>
           <h3>Alerts</h3>
@@ -242,7 +242,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">10</p>
         <div>
           <h3>Confirm dialog</h3>
@@ -253,7 +253,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
         <button class="sage-btn sage-btn--destructive" commandfor="bdlg" command="show-modal">Delete invoice</button>
         <dialog class="sage-dialog" id="bdlg" closedby="any" aria-labelledby="bdlg-title">
           <header><h3 id="bdlg-title">Delete INV-0231?</h3></header>
-          <p class="sage-muted">This cannot be undone.</p>
+          <p><small>This cannot be undone.</small></p>
           <footer>
             <button class="sage-btn sage-btn--outline" commandfor="bdlg" command="close">Cancel</button>
             <button class="sage-btn sage-btn--destructive" commandfor="bdlg" command="close">Delete</button>
@@ -264,7 +264,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">11</p>
         <div>
           <h3>Loading and progress</h3>
@@ -272,7 +272,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
         </div>
       </div>
       <div class="block-preview">
-        <p class="sage-row"><button class="sage-btn" aria-busy="true">Saving</button><button class="sage-btn" disabled>Disabled</button></p>
+        <p data-row><button class="sage-btn" aria-busy="true">Saving</button><button class="sage-btn" disabled>Disabled</button></p>
         <label class="sage-field__label" for="bup">Uploading</label>
         <progress id="bup" value="0.6"></progress>
       </div>
@@ -280,7 +280,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">12</p>
         <div>
           <h3>Activity timeline</h3>
@@ -303,7 +303,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
   <p>Moving between views, and the menus and shortcuts that get you there faster.</p>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">13</p>
         <div>
           <h3>Tabs</h3>
@@ -317,7 +317,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">14</p>
         <div>
           <h3>Account menu</h3>
@@ -339,7 +339,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">15</p>
         <div>
           <h3>Keyboard shortcuts</h3>
@@ -357,7 +357,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
     </article>
 
     <article class="block">
-      <div class="sage-block__rail sage-row">
+      <div class="sage-block__rail site-row">
         <p class="sage-pill sage-block__tag">16</p>
         <div>
           <h3>Pricing</h3>
@@ -365,7 +365,7 @@ const description = "Ready-to-use semantic HTML and Sage blocks for heroes, pric
         </div>
       </div>
       <div class="block-preview">
-        <div class="sage-grid">
+        <div data-grid>
           <div class="sage-card">
             <header>Free</header>
             <h3>$0</h3>

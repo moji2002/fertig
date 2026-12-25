@@ -171,7 +171,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">data</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <span class="sage-pill">default</span>
             <span class="sage-pill sage-pill--pos">passing</span>
             <span class="sage-pill sage-pill--neg">failing</span>
@@ -205,7 +205,7 @@ const description = "Browse every element, component, and utility fertig styles,
         <div class="sage-component-card__preview">
           <section data-surface style="margin:0">
             <strong>Workspace ready</strong>
-            <p class="sage-muted">A quiet elevated region without card anatomy.</p>
+            <p><small>A quiet elevated region without card anatomy.</small></p>
           </section>
         </div>
         <p class="sage-component-card__desc">A general-purpose surface with shared radius and elevation tokens. Use flat or outline when hierarchy should be quieter.</p>
@@ -224,7 +224,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <div class="sage-card sage-card--flat">
             <div class="sage-item">
               <span class="sage-avatar sage-avatar--sm">AM</span>
-              <div><strong>Ada Morris</strong><small class="sage-muted">Product design</small></div>
+              <div><strong>Ada Morris</strong><small>Product design</small></div>
               <button class="sage-icon-btn" aria-label="More actions">•••</button>
             </div>
           </div>
@@ -247,7 +247,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <section class="sage-empty">
             <span class="sage-avatar" aria-hidden="true">+</span>
             <h4>No projects yet</h4>
-            <p class="sage-muted">Create a project to start organizing your work.</p>
+            <p><small>Create a project to start organizing your work.</small></p>
             <button class="sage-btn sage-btn--primary">Create project</button>
           </section>
         </div>
@@ -463,7 +463,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">buttons</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <button class="sage-btn sage-btn--secondary">Default</button>
             <button class="sage-btn sage-btn--primary">Primary</button>
           </p>
@@ -480,7 +480,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">buttons</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <button class="sage-btn sage-btn--secondary">Secondary</button>
             <button class="sage-btn sage-btn--outline">Outline</button>
             <button class="sage-btn sage-btn--ghost">Ghost</button>
@@ -501,7 +501,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">buttons</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <button class="sage-btn sage-btn--sm">Small</button>
             <button class="sage-btn">Medium</button>
             <button class="sage-btn sage-btn--lg">Large</button>
@@ -520,7 +520,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">buttons</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <button class="sage-btn sage-btn--primary">Confirm</button>
             <button class="sage-btn sage-btn--outline">Caution</button>
             <button class="sage-btn sage-btn--destructive">Delete</button>
@@ -539,7 +539,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">navigation</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <span role="group" aria-label="View">
               <button class="sage-btn sage-btn--sm" aria-pressed="true">Day</button>
               <button class="sage-btn sage-btn--sm" aria-pressed="false">Week</button>
@@ -695,7 +695,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">feedback</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <span class="sage-pill sage-pill--pos">ok</span>
             <span class="sage-pill sage-pill--warn">warn</span>
             <span class="sage-pill sage-pill--neg">err</span>
@@ -725,21 +725,21 @@ const description = "Browse every element, component, and utility fertig styles,
 &lt;/details&gt;</code></div>
       </article>
 
-      <!-- Layout utilities -->
-      <article class="sage-card sage-component-card" data-category="layout" data-name="flex grid gap layout utilities">
+      <!-- Layout hooks -->
+      <article class="sage-card sage-component-card" data-category="layout" data-name="row grid layout hooks">
         <div class="sage-component-card__head">
-          <h3>Layout Utilities</h3>
+          <h3>Layout Hooks</h3>
           <span class="sage-pill">layout</span>
         </div>
         <div class="sage-component-card__preview">
-          <div class="sage-grid sage-grid-cols-2 sage-gap-4" style="margin:0">
+          <div data-grid style="margin:0">
             <div class="sage-card" style="margin:0"><header>A</header></div>
             <div class="sage-card" style="margin:0"><header>B</header></div>
           </div>
         </div>
-        <p class="sage-component-card__desc">Sage layout utilities include .sage-flex, .sage-grid, .sage-gap-*, .sage-mx-auto, .sage-ms-auto, .sage-me-auto, .sage-w-full, and .sage-hidden.</p>
-        <div class="sage-component-card__code"><code class="language-html">&lt;div class="sage-grid sage-grid-cols-2 sage-gap-4"&gt;…&lt;/div&gt;
-&lt;p class="sage-row sage-justify-end"&gt;…&lt;/p&gt;</code></div>
+        <p class="sage-component-card__desc">Semantic layout hooks: <code>data-row</code> for wrapping flex rows and <code>data-grid</code> for auto-fit columns. One-off utilities belong to Tailwind.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-grid&gt;…&lt;/div&gt;
+&lt;p data-row&gt;…&lt;/p&gt;</code></div>
       </article>
 
       <!-- Sage themes -->
@@ -749,7 +749,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="sage-pill">layout</span>
         </div>
         <div class="sage-component-card__preview">
-          <p class="sage-row" style="margin:0">
+          <p data-row style="margin:0">
             <span class="sage-pill sage-pill--outline">sage-light</span>
             <span class="sage-pill sage-pill--outline">sage-dark</span>
           </p>

@@ -597,3 +597,8 @@ body > * { margin: 0; padding-inline: 0; }
   #why [data-grid] { grid-template-columns: minmax(0, 1fr); }
   #why [data-grid] > div:last-child { grid-column: auto; }
 }
+
+/* Site-private helper for block rails. The published utility classes were
+   removed from fertig-classes.css; one-off utilities belong to Tailwind.
+   align-items is intentionally absent so .sage-block__rail keeps its start. */
+.site-row { display: flex; flex-wrap: wrap; gap: 11px; }

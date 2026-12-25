@@ -402,7 +402,7 @@ addEventListener("DOMContentLoaded", () => {
     const ok = Math.min(linkRatio, surfaceRatio) >= 4.5;
     verdict.innerHTML =
       `<span data-badge data-tone="${ok ? "ok" : "err"}">${ok ? "AA" : "fails AA"}</span> ` +
-      `<small class="sage-muted">link on page ${linkRatio.toFixed(2)}:1 · ` +
+      `<small>link on page ${linkRatio.toFixed(2)}:1 · ` +
       `accent on surface ${surfaceRatio.toFixed(2)}:1</small>`;
   };
 

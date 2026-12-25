@@ -168,36 +168,4 @@
   .sage-menu { list-style: none; padding: 6px; margin: 0; border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-lg); background: var(--sage-surface); box-shadow: var(--sage-shadow-3); }
   .sage-menu > li { padding: 7px 10px; border-radius: var(--sage-r-sm); }
   .sage-menu > li:hover { background: var(--sage-pill-bg); }
-
-  .sage-row { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
-  .sage-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
-  .sage-flex { display: flex; }
-  .sage-flex-col { flex-direction: column; }
-  .sage-flex-wrap { flex-wrap: wrap; }
-  .sage-flex-1 { flex: 1; min-width: 0; }
-  .sage-grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sage-grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sage-grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .sage-items-start { align-items: start; }
-  .sage-items-center { align-items: center; }
-  .sage-items-end { align-items: end; }
-  .sage-justify-start { justify-content: start; }
-  .sage-justify-center { justify-content: center; }
-  .sage-justify-end { justify-content: end; }
-  .sage-justify-between { justify-content: space-between; }
-  .sage-gap-0 { gap: 0; }
-  .sage-gap-1 { gap: 4px; }
-  .sage-gap-2 { gap: 8px; }
-  .sage-gap-3 { gap: 12px; }
-  .sage-gap-4 { gap: 16px; }
-  .sage-gap-6 { gap: 24px; }
-  .sage-mx-auto { margin-inline: auto; }
-  .sage-ms-auto { margin-inline-start: auto; }
-  .sage-me-auto { margin-inline-end: auto; }
-  .sage-w-full { width: 100%; }
-  .sage-max-w-prose { max-inline-size: 38rem; }
-  .sage-hidden { display: none; }
-  .sage-muted { color: var(--sage-muted); }
-  .sage-center { text-align: center; }
-  .sage-wide { max-width: 80rem; }
 }
