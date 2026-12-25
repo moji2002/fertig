@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fertig examples</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../fertig.css">
+</head>
+<body>
+  <nav aria-label="Primary">
+    <a href="index.html"><strong>fertig examples</strong></a>
+    <ul>
+      <li><a href="../dist/index.html">Documentation site</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>Example projects</h1>
+    <p>Five small projects built with fertig, used to find and verify framework fixes.
+      Each is a single HTML file — view source to see the markup.</p>
+
+    <div data-grid>
+      <section data-card>
+        <h2><a href="blog/">Blog</a></h2>
+        <p>Editorial layout: typography, figures, blockquotes, code, tables, comments, and a newsletter form.</p>
+      </section>
+      <section data-card>
+        <h2><a href="dashboard/">Dashboard</a></h2>
+        <p>Admin UI: sidebar layout, stats, data table, ARIA tabs, input group, pagination, and toasts.</p>
+      </section>
+      <section data-card>
+        <h2><a href="store/">Store</a></h2>
+        <p>E-commerce: product grid, ratings, carousel, and a right-side cart drawer dialog.</p>
+      </section>
+      <section data-card>
+        <h2><a href="docs/">Docs</a></h2>
+        <p>Documentation: sidebar, breadcrumbs, tabbed install commands, callouts, timeline, and pagination.</p>
+      </section>
+      <section data-card>
+        <h2><a href="landing/">Landing</a></h2>
+        <p>SaaS landing: hero, browser mockup, feature grid, stats, testimonials, pricing, and FAQ.</p>
+      </section>
+    </div>
+
+    <div data-divider>Framework fixes verified by these examples</div>
+    <ul>
+      <li>Input-group buttons keep a visible text color.</li>
+      <li>Card children no longer double their margins inside the flex gap.</li>
+      <li>Popover menu resets are scoped to menu containers, so action buttons keep their styling.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>Built with <a href="https://github.com/moji2002/fertig">fertig</a> — classless CSS, no JavaScript.</p>
+  </footer>
+</body>
+</html>
