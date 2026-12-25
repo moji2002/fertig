@@ -3,82 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import { site } from "../lib/site";
 
 const title = "fertig — classless CSS framework, no JavaScript, 9.2 KB";
-const description = "fertig styles semantic HTML as a finished interface: dialogs, popovers, forms, and data views in 9.2 KB gzipped, with no runtime or build step.";
-const heroMarkup = `<main>
-  <hgroup>
-    <p><small>ACME / BILLING</small></p>
-    <h1>Invoices</h1>
-    <p>September overview</p>
-  </hgroup>
-
-  <section data-surface>
-    <small>OUTSTANDING</small>
-    <h2>$48,200</h2>
-    <p>12 invoices · 72% collected</p>
-    <progress value="72" max="100">
-      72%
-    </progress>
-  </section>
-
-  <p>
-    <button commandfor="new" command="show-modal">
-      New invoice
-    </button>
-    <span data-badge data-tone="ok">
-      On track
-    </span>
-  </p>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Invoice</th>
-        <th>Status</th>
-        <th align="right">Amount</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>INV-0232</td>
-        <td><span data-badge
-          data-tone="ok">Paid</span></td>
-        <td align="right">$12,850</td>
-      </tr>
-      <tr>
-        <td>INV-0233</td>
-        <td><span data-badge>Sent</span></td>
-        <td align="right">$4,200</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <dialog id="new" closedby="any"
-    aria-labelledby="new-title">
-    <header>
-      <h3 id="new-title">New invoice</h3>
-    </header>
-    <form id="invoice-form" method="dialog">
-      <label>
-        Client
-        <input placeholder="Acme Corp" required>
-      </label>
-      <label>
-        Amount
-        <input type="number" value="1250" required>
-      </label>
-    </form>
-    <footer>
-      <button type="button"
-        commandfor="new" command="close">
-        Cancel
-      </button>
-      <button type="submit"
-        form="invoice-form" value="create">
-        Create invoice
-      </button>
-    </footer>
-  </dialog>
-</main>`;
+const description = "fertig turns semantic HTML into a finished interface: forms, data views, dialogs, and popovers in 9.2 KB gzipped, with no runtime or build step.";
 const schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -98,7 +23,7 @@ const schema = {
 <SiteLayout
   title={title}
   description={description}
-  ogTitle="fertig — classless CSS framework, no JavaScript"
+  ogTitle="fertig — classless CSS framework"
   ogDescription="Link one stylesheet and semantic HTML comes out designed. 9.2 KB gzipped, no build step, no runtime."
   active="index"
   langs={["bash"]}
@@ -106,409 +31,125 @@ const schema = {
 >
 <main id="main-content" class="fertig-page">
 <header class="fertig-hero">
-  <div class="fertig-hero__grid">
-    <div class="fertig-hero__copy">
-      <a class="fertig-btn fertig-btn--ghost fertig-btn--sm fertig-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
-        Version {site.version} is out
-      </a>
-      <p class="fertig-sc">FERTIG / PLAIN CSS</p>
-      <h1>Write HTML.<br />It comes out <span class="fertig-hero__accent">finished.</span></h1>
-      <p class="fertig-lede">A clean fertig interface system for semantic HTML.
-        Forms, data views, dialogs, and popovers arrive finished from one
-        stylesheet — no runtime, no build step.</p>
-      <p class="fertig-actions">
-        <a class="fertig-btn fertig-btn--primary" href="docs.html">Start building</a>
-        <a class="fertig-btn fertig-btn--outline" href="components.html">Browse components</a>
-      </p>
-      <div class="fertig-hero__install" aria-label="Install from npm">
-        <span>Terminal</span>
-        <code>npm install fertig</code>
-      </div>
-    </div>
-
-    <div class="fertig-workbench" aria-label="Plain HTML transformed into a finished interface">
-      <div class="fertig-workbench__chrome">
-        <span class="fertig-workbench__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="fertig-workbench__filename">invoice.html</span>
-        <span class="fertig-workbench__status"><i aria-hidden="true"></i>Live preview</span>
-      </div>
-      <div class="fertig-workbench__screen">
-        <div class="fertig-workbench__editor">
-          <div class="fertig-workbench__bar">
-            <label for="hero-editor">HTML in</label>
-            <button type="button" data-hero-reset>Reset</button>
-          </div>
-          <span id="hero-editor-help" class="sr-only">Edit the HTML to update the preview beside it.</span>
-          <div class="fertig-workbench__editor-stack" data-hero-editor-stack>
-            <pre class="fertig-workbench__highlight" aria-hidden="true"><code class="language-html" data-hero-highlight data-highlighted></code></pre>
-            <textarea
-              id="hero-editor"
-              class="fertig-workbench__input"
-              data-hero-editor
-              aria-describedby="hero-editor-help"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              wrap="soft"
-            >{heroMarkup}</textarea>
-          </div>
-        </div>
-        <div>
-          <div class="fertig-workbench__bar"><strong>Preview</strong><span>fertig.css</span></div>
-          <iframe
-            class="fertig-workbench__preview"
-            data-hero-preview
-            data-stylesheet={`fertig.css?v=${site.hashes.fertig}`}
-            data-themesheet={`fertig-themes.css?v=${site.hashes.themes}`}
-            title="Live rendered HTML preview"
-            sandbox="allow-same-origin"
-            srcdoc="<!doctype html><title>Live preview loading</title>"
-          ></iframe>
-        </div>
-      </div>
-      <p class="fertig-workbench__caption"><span>Edit HTML</span><span aria-hidden="true">→</span><span>Preview instantly</span></p>
-    </div>
+  <a class="fertig-btn fertig-btn--ghost fertig-btn--sm fertig-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
+    Version {site.version} is out
+  </a>
+  <p class="fertig-sc">FERTIG / PLAIN CSS</p>
+  <h1>Write HTML.<br />Get a <span class="fertig-hero__accent">finished interface.</span></h1>
+  <p class="fertig-lede">fertig styles semantic elements — forms, tables, dialogs, and popovers — into a polished, accessible interface from one stylesheet. No class names to learn, no JavaScript runtime.</p>
+  <p class="fertig-actions">
+    <a class="fertig-btn fertig-btn--primary" href="docs.html">Read the docs</a>
+    <a class="fertig-btn fertig-btn--outline" href="components.html">Browse 55 components</a>
+  </p>
+  <div class="fertig-hero__install" aria-label="Install from npm">
+    <span>Terminal</span>
+    <code>npm install fertig</code>
   </div>
-
   <dl class="fertig-proof">
     <div><dt>9.2 KB</dt><dd>gzipped</dd></div>
     <div><dt>0</dt><dd>JavaScript</dd></div>
-    <div><dt>0</dt><dd>dependencies</dd></div>
-    <div><dt>0</dt><dd>required classes</dd></div>
+    <div><dt>55</dt><dd>components</dd></div>
+    <div><dt>2</dt><dd>themes</dd></div>
   </dl>
 </header>
 
-<section class="fertig-landing-section fertig-landing-section--showcase">
-  <p class="fertig-sc">01 — Live system</p>
-  <h2>A finished UI, from one file.</h2>
-  <p>Try a category. Every control is real semantic HTML styled
-    by the same file you came here to download.</p>
-  <div class="fertig-tabs fertig-showcase__tabs" role="tablist" aria-label="Showcase">
-    <button type="button" class="fertig-tab" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
-    <button type="button" class="fertig-tab" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
-    <button type="button" class="fertig-tab" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
-  </div>
+<section class="fertig-landing-section" id="quick-start" aria-labelledby="quick-start-title">
+  <p class="fertig-sc">QUICK START</p>
+  <h2 id="quick-start-title">One stylesheet between you and a designed page</h2>
+  <p>Install from npm, link the stylesheet, and write ordinary semantic HTML. fertig does the rest.</p>
+  <pre><code class="language-bash">npm install fertig</code></pre>
+  <pre><code class="language-html">&lt;link rel="stylesheet" href="fertig.min.css"&gt;
 
-  <div class="fertig-stage" id="stage">
-    <div class="fertig-stage__panel" id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
-      <div data-card>
-        <header>Sign in</header>
-        <form>
-          <label for="s-email">Email</label>
-          <input id="s-email" type="email" placeholder="you@example.com" required>
-          <label for="s-pw">Password</label>
-          <input id="s-pw" type="password" required>
-          <p><label><input type="checkbox" checked> Remember me</label></p>
-          <button type="submit" data-block>Sign in</button>
-        </form>
-      </div>
-      <div data-card>
-        <header>Settings</header>
-        <p><label><input type="checkbox" role="switch" checked> Email digests</label></p>
-        <p><label><input type="checkbox" role="switch"> Push notifications</label></p>
-        <label for="s-freq">Frequency</label>
-        <select id="s-freq"><option>Daily</option><option>Weekly</option></select>
-        <label for="s-rng">Threshold</label>
-        <input id="s-rng" type="range" value="60">
-        <footer>Switches read as switches to assistive tech.</footer>
-      </div>
-      <div data-card>
-        <header>Controls</header>
-        <p data-row>
-          <span role="group">
-            <button type="button" aria-pressed="true">Day</button>
-            <button type="button" aria-pressed="false">Week</button>
-          </span>
-        </p>
-        <p data-row>
-          <button type="button" data-variant="primary">Primary</button>
-          <button type="button">Default</button>
-        </p>
-        <p data-row>
-          <button type="button" data-variant="ghost">Ghost</button>
-          <button type="button" popovertarget="s-menu">Menu ▾</button>
-        </p>
-        <div popover id="s-menu">
-          <menu>
-            <li><button type="button">New file</button></li>
-            <li><button type="button">Duplicate</button></li>
-          </menu>
-        </div>
-        <p data-row>
-          <span data-badge>default</span>
-          <span data-badge data-tone="ok">paid</span>
-          <span data-badge data-tone="err">overdue</span>
-        </p>
-        <footer>No classes on any of it.</footer>
-      </div>
+&lt;main&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+  &lt;p&gt;A paragraph, already styled.&lt;/p&gt;
+  &lt;button&gt;Save&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+  <p class="fertig-actions">
+    <a class="fertig-btn fertig-btn--outline" href="docs.html">Follow the guide</a>
+  </p>
+</section>
+
+<section class="fertig-landing-section" id="why" aria-labelledby="why-title">
+  <p class="fertig-sc">WHY FERTIG</p>
+  <h2 id="why-title">The browser's defaults, art-directed</h2>
+  <div data-grid>
+    <div class="fertig-card">
+      <h3>No class names</h3>
+      <p>Elements arrive styled by default. Add classes only when you want to override something.</p>
     </div>
-
-    <div class="fertig-stage__panel" id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
-      <div data-card><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
-      <aside data-tone="err" style="margin:0"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></aside>
-      <aside data-tone="ok" style="margin:0"><header>Collected</header><h3>94%</h3><footer>up from 91%</footer></aside>
-      <div data-card style="grid-column:1/-1">
-        <header>Invoices</header>
-        <table>
-          <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
-          <tbody>
-            <tr><td>INV-0231</td><td>Acme Corp</td><td align="right">$4,200.00</td><td><span data-badge data-tone="err">overdue</span></td></tr>
-            <tr><td>INV-0232</td><td>Globex</td><td align="right">$12,850.00</td><td><span data-badge data-tone="ok">paid</span></td></tr>
-            <tr><td>INV-0233</td><td>Initech</td><td align="right">$980.00</td><td><span data-badge>sent</span></td></tr>
-          </tbody>
-          <tfoot><tr><td colspan="2">Total</td><td align="right">$18,030.00</td><td></td></tr></tfoot>
-        </table>
-        <footer>A plain <code>&lt;table&gt;</code>, scrolling itself on a narrow screen.</footer>
-      </div>
+    <div class="fertig-card">
+      <h3>Native by default</h3>
+      <p>Dialogs, popovers, and form controls keep their built-in keyboard and screen-reader behavior.</p>
     </div>
-
-    <div class="fertig-stage__panel" id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
-      <div data-card>
-        <header>Alerts</header>
-        <aside data-tone="ok" style="margin:0"><strong>Payment received.</strong> INV-0232 is settled.</aside>
-        <aside data-tone="warn" style="margin:0"><strong>Three invoices overdue.</strong> Send reminders.</aside>
-        <aside data-tone="err" style="margin:0"><strong>Sync failed.</strong> Check your connection.</aside>
-        <footer>One attribute retints the whole callout.</footer>
-      </div>
-      <div data-card>
-        <header>Progress</header>
-        <p data-row><button type="button" aria-busy="true">Saving</button>
-          <button type="button" data-tooltip="One attribute, no JavaScript">Tooltip</button></p>
-        <label for="s-up">Uploading</label>
-        <progress id="s-up" value="0.6"></progress>
-        <p data-skeleton>This paragraph is a skeleton placeholder.</p>
-        <footer>Spinners, tooltips and skeletons, no library.</footer>
-      </div>
+    <div class="fertig-card">
+      <h3>Cascade layers</h3>
+      <p>Everything ships in explicit layers, so your own CSS always wins predictably.</p>
     </div>
   </div>
 </section>
 
-  <section class="fertig-landing-section" id="nojs">
-    <p class="fertig-sc">02 — Native behaviour</p>
-    <h2>No runtime. Real behaviour.</h2>
-    <p>fertig uses the browser features you already ship —
-      <code>popover</code>, <code>command</code>, anchor positioning — so
-      menus, dialogs, drawers, and disclosures work without a JavaScript
-      controller. The table records an audit with scripting disabled.</p>
-    <table>
-      <tbody>
-        <tr><th>Popover menu</th><td>works <span>— anchored to its button</span></td></tr>
-        <tr><th>Dialog</th><td>works <span>— opens and closes through <code>command</code></span></td></tr>
-        <tr><th>Drawer</th><td>works <span>— the same dialog, docked to an edge</span></td></tr>
-        <tr><th>Toast</th><td>works <span>— a non-modal popover in the corner</span></td></tr>
-        <tr><th>Tooltip</th><td>works <span>— one attribute, pure CSS</span></td></tr>
-        <tr><th>Disclosure</th><td>works <span>— native <code>&lt;details&gt;</code>, animated to auto height</span></td></tr>
-        <tr><th>Tabs</th><td>styled only <span>— honest selection and keyboard behavior need a controller</span></td></tr>
-      </tbody>
-    </table>
-    <p><small>Tabs are the deliberate exception:
-      CSS cannot update <code>aria-selected</code>, manage roving focus or
-      implement arrow-key navigation. The short controller is in
-      <a href="docs.html#tabs">the docs</a>.</small></p>
-  </section>
-
-  <section class="fertig-landing-section fertig-landing-section--quiet" id="why">
-    <p class="fertig-sc">03 — Design principles</p>
-    <h2>Small enough to forget. Finished enough to ship.</h2>
-    <p>Most are either too plain to ship or too heavy to justify. fertig
-      sits between them: opinionated enough to look finished, small enough
-      that you never think about it again.</p>
-    <div data-grid>
-      <div>
-        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#languages"></use></svg>Bidirectional</h3>
-        <p>Written in logical properties throughout, so <code>dir="rtl"</code>
-          mirrors the whole sheet — Persian and Arabic get the same layout,
-          not a patched one. Verified by rendering a Persian page in both
-          directions.</p>
+<section class="fertig-landing-section" id="showcase" aria-labelledby="showcase-title">
+  <p class="fertig-sc">COMPONENTS</p>
+  <h2 id="showcase-title">Fifty-five components, zero configuration</h2>
+  <p>Buttons, badges, forms, data views, and feedback patterns — all rendered by the same stylesheet you just linked.</p>
+  <div class="fertig-card">
+    <h3>Buttons and badges</h3>
+    <p class="fertig-actions">
+      <button class="fertig-btn fertig-btn--primary" type="button">Primary</button>
+      <button class="fertig-btn fertig-btn--outline" type="button">Outline</button>
+      <span data-badge data-tone="ok">Active</span>
+      <span data-badge>Neutral</span>
+    </p>
+    <h3>A small form</h3>
+    <form>
+      <div data-field>
+        <label for="home-email">Email</label>
+        <input id="home-email" type="email" placeholder="you@example.com" autocomplete="email">
       </div>
-      <div>
-        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Classless</h3>
-        <p>Semantic tags are styled directly. Optional <code>.fertig-*</code>
-          classes and a compact set of layout utilities exist if you want
-          them — you can ignore every one and the page still looks finished.</p>
-      </div>
-      <div>
-        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#zap"></use></svg>Modern only</h3>
-        <p><code>light-dark()</code>, <code>color-mix()</code>, cascade
-          layers, anchor positioning, <code>:has()</code>. No vendor
-          prefixes except the three no engine has replaced.</p>
-      </div>
-      <div>
-        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#accessibility"></use></svg>Accessible</h3>
-        <p>Every semantic colour pair the sheet uses clears WCAG AA in both
-          schemes, at rest and on hover — measured against the token values,
-          not assumed. The tightest pairing is muted text on the page ground
-          in light mode at 4.57:1.</p>
-      </div>
-      <div>
-        <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#layers"></use></svg>Overridable</h3>
-        <p>The sheet is wrapped in <code>@layer fertig</code>, so your own
-          unlayered CSS wins at any specificity. There is no
-          <code>!important</code> anywhere in it.</p>
-      </div>
-    </div>
-  </section>
+      <button class="fertig-btn fertig-btn--primary" type="submit">Subscribe</button>
+    </form>
+    <p><a href="components.html">Open the full catalogue</a></p>
+  </div>
+</section>
 
-  <section class="fertig-landing-section" id="components">
-    <p class="fertig-sc">04 — Component layer</p>
-    <h2>Modern primitives. Still just HTML.</h2>
-    <p>Compound fields, selectable lists, surfaces, items, and avatars use
-      native elements and ARIA as their API. The result feels like a UI kit
-      without adding a component runtime.</p>
-    <div data-grid>
-      <div data-card>
-        <header>Compound fields</header>
-        <div data-field>
-          <label for="home-workspace">Workspace URL</label>
-          <div data-input-group>
-            <span>https://</span>
-            <input id="home-workspace" placeholder="acme" aria-describedby="home-workspace-help">
-            <span>.com</span>
-          </div>
-          <small id="home-workspace-help">One focus surface, no wrapper library.</small>
-        </div>
-        <div data-field>
-          <label for="home-code">Verification code</label>
-          <input id="home-code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000">
-        </div>
-        <footer><code>data-input-group</code> · <code>data-otp</code></footer>
-      </div>
+<section class="fertig-landing-section" id="themes" aria-labelledby="themes-title">
+  <p class="fertig-sc">THEMES</p>
+  <h2 id="themes-title">Two themes, every design token exposed</h2>
+  <p>Switch between fertig light and fertig dark with a single attribute. Every color, radius, and shadow is a token you can override.</p>
+  <pre><code class="language-css">:root &#123;
+  --fertig-accent-solid: #5b6a3e;
+  --fertig-r-sm: 8px;
+&#125;</code></pre>
+  <p class="fertig-actions">
+    <a class="fertig-btn fertig-btn--outline" href="playground.html">Open the playground</a>
+  </p>
+</section>
 
-      <div data-card>
-        <header>Items &amp; surfaces</header>
-        <div data-surface="flat">
-          <div data-item>
-            <span data-avatar="sm">AM</span>
-            <div><strong>Ada Morris</strong><small>Product design</small></div>
-            <span data-badge data-tone="ok">online</span>
-          </div>
-          <div data-item>
-            <span data-avatar="sm">LK</span>
-            <div><strong>Lin Kim</strong><small>Engineering</small></div>
-            <button type="button" data-icon aria-label="More actions">•••</button>
-          </div>
-        </div>
-        <footer><code>data-surface</code> · <code>data-item</code></footer>
-      </div>
+<section class="fertig-landing-section" id="questions" aria-labelledby="questions-title">
+  <p class="fertig-sc">FAQ</p>
+  <h2 id="questions-title">Questions, answered</h2>
+  <details>
+    <summary>Do I have to write utility classes?</summary>
+    <p>No. Semantic HTML comes out designed. Optional utility classes exist for one-off adjustments, not as a requirement.</p>
+  </details>
+  <details>
+    <summary>Does it need JavaScript?</summary>
+    <p>No. fertig is a stylesheet. Native elements keep their built-in behavior without any runtime.</p>
+  </details>
+  <details>
+    <summary>Can I match my brand?</summary>
+    <p>Yes. Override the design tokens in your own layer and the whole interface follows.</p>
+  </details>
+</section>
 
-      <div data-card>
-        <header>Selectable lists</header>
-        <ul role="listbox" tabindex="0" aria-label="Assign owner" aria-activedescendant="home-option-ada">
-          <li id="home-option-ada" role="option" aria-selected="true"><span data-avatar="sm">AM</span>Ada Morris</li>
-          <li id="home-option-lin" role="option" aria-selected="false"><span data-avatar="sm">LK</span>Lin Kim</li>
-          <li id="home-option-sam" role="option" aria-selected="false"><span data-avatar="sm">SR</span>Sam Rivera</li>
-        </ul>
-        <footer><code>role="listbox"</code> · <code>aria-selected</code></footer>
-      </div>
-    </div>
-    <p><a href="components.html">Explore the full component catalogue →</a></p>
-  </section>
-
-  <section class="fertig-landing-section fertig-landing-section--quiet" id="customize">
-    <p class="fertig-sc">05 — Your system</p>
-    <h2>Tune the system, not every component.</h2>
-    <p>Move a few tokens and the live panel follows. Contrast is
-      measured as you go, so the result stays usable in both schemes.</p>
-
-    <div data-grid>
-      <form class="fertig-token-controls" id="tune" aria-label="Token controls">
-        <p class="fertig-sc">Accent</p>
-        <label for="t-accent">Solid accent <output for="t-accent" id="o-accent">#5b6a3e</output></label>
-        <input id="t-accent" type="color" value="#5b6a3e">
-
-        <p class="fertig-sc">Shape</p>
-        <label for="t-r">Control radius <output for="t-r" id="o-r">8px</output></label>
-        <input id="t-r" type="range" min="0" max="16" step="1" value="8">
-
-        <p data-row>
-          <button type="button" id="t-reset" data-variant="ghost">Reset</button>
-          <button type="button" id="t-copy" class="fertig-btn fertig-btn--primary">Copy the CSS</button>
-        </p>
-      </form>
-
-      <div class="fertig-token-preview" id="t-preview">
-        <div class="fertig-token-preview__bar"><span>Live tokens</span><span class="fertig-pill">fertig</span></div>
-        <div class="fertig-token-preview__controls">
-          <hgroup>
-            <h3>Invoices</h3>
-            <p>Three overdue, two awaiting approval.</p>
-          </hgroup>
-          <p data-row>
-            <button type="button" data-variant="primary">New invoice</button>
-            <button type="button" data-variant="outline">Import</button>
-            <span data-badge data-tone="ok">paid</span>
-          </p>
-          <p><label><input type="checkbox" role="switch" checked> Send reminders</label></p>
-          <label for="t-demo">Client</label>
-          <input id="t-demo" type="text" value="Acme Corp">
-          <p><a href="#customize">A link, in the accent</a></p>
-          <progress value="0.4"></progress>
-        </div>
-        <div class="fertig-token-preview__output">
-          <pre><code id="t-css" class="language-css"></code></pre>
-        </div>
-        <p class="fertig-token-preview__verdict" id="t-contrast" role="status" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="fertig-landing-section" id="questions">
-    <p class="fertig-sc">06 — Questions</p>
-    <div>
-      <details>
-        <summary>Does it really need no classes?</summary>
-        <p>None. Every element in the semantic set is styled by its tag. The
-          optional <code>.fertig-*</code> classes and the layout utilities are
-          there for the cases where HTML has no element for what you mean — a
-          row of buttons, a card — and you can build a whole site without
-          touching them.</p>
-      </details>
-      <details>
-        <summary>How do I override something?</summary>
-        <p>Write ordinary CSS. The sheet lives in <code>@layer fertig</code>,
-          so any unlayered rule of yours wins regardless of specificity. Most
-          customisation is a token: set <code>--fertig-accent-solid</code> for
-          the accent, <code>--fertig-content-width</code> for the content
-          column, <code>--fertig-font-sans</code> for the type.</p>
-      </details>
-      <details>
-        <summary>What about older browsers?</summary>
-        <p>They get plain but readable HTML. The sheet runs in any browser
-          released since August 2024 — Chrome 123, Safari 17.5, Firefox 129 —
-          and the only thing it carries for the ones before them is a flat
-          sRGB palette, so a missing <code>light-dark()</code> cannot leave a
-          page unreadable. No polyfills, no fallback build. That policy is the
-          reason it is 9.2 KB rather than 20.</p>
-      </details>
-      <details>
-        <summary>Can I change the colours?</summary>
-        <p>Yes. Every colour is a fertig token built with
-          <code>light-dark()</code>, so one override follows the active
-          scheme. Set <code>--fertig-accent-solid</code> alone and the links,
-          focus rings, caret, checkboxes and progress all follow; set
-          <code>--fertig-accent</code> and <code>--fertig-accent-ink</code> with
-          it to retint the selection and soft buttons too.</p>
-      </details>
-    </div>
-  </section>
-
-  <section class="fertig-landing-section fertig-landing-section--install" id="install">
-    <p class="fertig-sc">07 — Install</p>
-    <div>
-      <h2>One stylesheet. Start shipping.</h2>
-      <div data-grid>
-        <div>
-          <p class="fertig-sc">Package</p>
-          <pre><code class="language-bash">npm install fertig</code></pre>
-        </div>
-        <div>
-          <p class="fertig-sc">CDN</p>
-          <pre><code class="language-html">&lt;link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css"&gt;</code></pre>
-        </div>
-      </div>
-      <p><a class="fertig-btn fertig-btn--primary" href="docs.html">Read the documentation<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a></p>
-    </div>
-  </section>
+<section class="fertig-landing-section fertig-landing-section--install" id="install" aria-labelledby="install-title">
+  <p class="fertig-sc">INSTALL</p>
+  <h2 id="install-title">Add fertig to your project</h2>
+  <pre><code class="language-bash">npm install fertig</code></pre>
+  <p class="fertig-actions">
+    <a class="fertig-btn fertig-btn--primary" href="docs.html">Start building</a>
+    <a class="fertig-btn fertig-btn--ghost" href="https://github.com/moji2002/fertig">Star on GitHub</a>
+  </p>
+</section>
 </main>
-</SiteLayout>

@@ -153,27 +153,20 @@ test('catalogue and block dialog examples have accessible names', () => {
   }
 });
 
-test('the landing page keeps its dialog example escaped and sandboxed', () => {
+test('the landing page teaches an escaped quick start without the old workbench', () => {
   assert.equal(build.status, 0, build.stderr || build.stdout);
   const source = html('index.html');
   const script = read('site.js');
   const css = read('site.css');
   assert.doesNotMatch(source, /<dialog\b/);
-  assert.match(source, /&lt;section data-surface&gt;/);
-  assert.match(source, /&lt;span data-badge/);
-  assert.match(source, /&lt;button commandfor=&quot;new&quot; command=&quot;show-modal&quot;&gt;/);
-  const preview = source.match(/<iframe\b[^>]*data-hero-preview[^>]*>/)?.[0];
-  assert.ok(preview, 'the hero preview iframe is missing');
-  assert.match(preview, /title="Live rendered HTML preview"/);
-  assert.match(preview, /\ssandbox="allow-same-origin"/);
-  assert.doesNotMatch(preview, /allow-scripts/);
-  assert.match(script, /editor\.closest\("\.fertig-workbench"\)/);
-  assert.match(script, /preview\.srcdoc =/);
-  assert.match(script, /Content-Security-Policy/);
-  assert.match(script, /const idleStages = \["<\/hgroup>", "<\/section>", "<\/table>"\]/);
-  assert.match(css, /\.fertig-workbench__editor-stack\[data-highlighted\] \.fertig-workbench__input/);
-  assert.match(css, /\.fertig-workbench__screen/);
-  assert.match(css, /\.fertig-proof/);
+  assert.match(source, /&lt;link rel="stylesheet" href="fertig\.min\.css"&gt;/);
+  assert.match(source, /<h1>/);
+  assert.match(source, /href="docs\.html"/);
+  assert.match(source, /href="components\.html"/);
+  assert.doesNotMatch(script, /data-hero-editor/);
+  assert.doesNotMatch(script, /getElementById\("tune"\)/);
+  assert.doesNotMatch(css, /\.fertig-workbench/);
+  assert.doesNotMatch(css, /\.fertig-token-controls/);
 });
 
 test('block copy markup removes Astro development metadata', () => {
@@ -205,13 +198,14 @@ test('the theme and token controls use only the fertig contract', () => {
   const topbar = read('src/components/SiteTopbar.astro');
   const playground = read('src/pages/playground.astro');
   const script = read('site.js');
+  const css = read('site.css');
   assert.match(topbar, /fertig-light/);
   assert.match(topbar, /fertig-dark/);
   assert.match(playground, /value="fertig-light"/);
   assert.match(playground, /value="fertig-dark"/);
   assert.doesNotMatch(playground, /value="(?:dark|light|forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
   assert.match(script, /STORAGE_KEY = "fertig-theme"/);
-  assert.match(script, /--fertig-accent-solid/);
-  assert.match(script, /--fertig-r-sm/);
+  assert.match(css, /--fertig-accent-solid/);
+  assert.match(css, /--fertig-r-sm/);
   assert.doesNotMatch(script, /data-accent/);
 });

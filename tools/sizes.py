@@ -42,10 +42,9 @@ CLAIMS = {
     ),
     'src/pages/index.astro': (
         ('const title = "fertig — classless CSS framework, no JavaScript, {min_gzip}";', 1),
-        ('interface: dialogs, popovers, forms, and data views in {min_gzip} gzipped', 1),
+        ('dialogs, and popovers in {min_gzip} gzipped', 1),
         ('semantic HTML comes out designed. {min_gzip} gzipped', 1),
         ('<div><dt>{min_gzip}</dt><dd>gzipped</dd></div>', 1),
-        ('reason it is {min_gzip} rather than 20', 1),
     ),
     'src/components/SiteFooter.astro': (
         ('<span>{min_gzip} gzipped</span>', 1),
