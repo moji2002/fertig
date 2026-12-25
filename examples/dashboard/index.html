@@ -33,6 +33,14 @@
       </dl>
 
       <h2 id="invoices">Recent invoices</h2>
+      <p>
+        <span role="group" aria-label="Filter invoices">
+          <button type="button" aria-pressed="true">All</button>
+          <button type="button" aria-pressed="false">Paid</button>
+          <button type="button" aria-pressed="false">Pending</button>
+          <button type="button" aria-pressed="false">Overdue</button>
+        </span>
+      </p>
       <table>
         <thead><tr><th>Invoice</th><th>Client</th><th align="right">Amount</th><th>Status</th></tr></thead>
         <tbody>
@@ -42,7 +50,7 @@
         </tbody>
       </table>
 
-      <h2 id="customers">Reports</h2>
+      <h2 id="reports">Reports</h2>
       <div role="tablist" aria-label="Report type">
         <button role="tab" id="tab-revenue" aria-controls="panel-revenue" aria-selected="true">Revenue</button>
         <button role="tab" id="tab-traffic" aria-controls="panel-traffic" aria-selected="false" tabindex="-1">Traffic</button>
@@ -58,13 +66,39 @@
         <p>Three teammates joined; churn stayed flat.</p>
       </div>
 
-      <h2 id="settings">Invite a teammate</h2>
+      <h2 id="settings">Settings</h2>
       <form>
         <div data-input-group>
           <input type="email" placeholder="teammate@example.com" aria-label="Teammate email" required>
           <button type="submit">Send invite</button>
         </div>
       </form>
+      <div data-grid>
+        <div data-field>
+          <label for="accent">Accent color</label>
+          <input type="color" id="accent" value="#5b6a3e">
+        </div>
+        <div>
+          <p><strong>Email notifications</strong></p>
+          <label data-swap>
+            <input type="checkbox" role="switch" checked aria-label="Email notifications">
+            <span data-swap-off>Off</span>
+            <span data-swap-on>On</span>
+          </label>
+        </div>
+      </div>
+
+      <h2>Calendar</h2>
+      <table data-calendar>
+        <thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead>
+        <tbody>
+          <tr><td data-outside>30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td data-today>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td>31</td><td data-outside>1</td><td data-outside>2</td><td data-outside>3</td></tr>
+        </tbody>
+      </table>
 
       <nav data-pagination aria-label="Invoice pages">
         <ul>
@@ -82,6 +116,13 @@
       </div>
     </main>
   </div>
+
+  <nav data-dock aria-label="Quick actions">
+    <a href="#overview" aria-current="page">Home</a>
+    <a href="#invoices">Invoices</a>
+    <a href="#reports">Reports</a>
+    <a href="#settings">Settings</a>
+  </nav>
 
   <script>
     const list = document.querySelector('[role=tablist]');

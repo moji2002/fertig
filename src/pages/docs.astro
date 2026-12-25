@@ -65,7 +65,7 @@ const description = "Reference for fertig installation, layout, component behavi
         <table>
           <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
           <tbody>
-            <tr><td><code>fertig.min.css</code></td><td>42.9 KB</td><td>9.4 KB</td></tr>
+            <tr><td><code>fertig.min.css</code></td><td>42.7 KB</td><td>9.1 KB</td></tr>
           </tbody>
         </table>
       </section>
@@ -350,14 +350,10 @@ const description = "Reference for fertig installation, layout, component behavi
           <code>-webkit-text-size-adjust</code>, the
           <code>-webkit-text-fill-color</code> autofill repaint, and the
           <code>progress</code> pseudo-elements.</p>
-        <p>One thing is carried for browsers below the floor. Every colour token
-          is a <code>light-dark()</code>, and in an engine without it those
-          tokens are invalid at computed-value time — backgrounds go
-          transparent and colour is inherited, so the page lands unreadable
-          rather than plain. A <code>@supports not (color: light-dark(…))</code>
-          block at the end of the layer restates the palette in flat sRGB, in
-          both schemes. Below the floor you get plain, perfectly readable
-          HTML.</p>
+        <p>Below the floor there is no fallback palette. Every colour token is a
+          <code>light-dark()</code>, and an engine without it gets invalid
+          tokens rather than a restated palette — the sheet targets evergreen
+          engines only, matching its no-legacy stance.</p>
 
         <h3>Where the floor comes from</h3>
         <table>

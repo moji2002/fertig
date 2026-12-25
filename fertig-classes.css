@@ -1,4 +1,4 @@
-/*! fertig-classes v6.0.9 — optional Sage classes for fertig. MIT */
+/*! fertig-classes v6.0.12 — optional Sage classes for fertig. MIT */
 
 /* Optional class-based components. Every rule uses the Sage tokens from
    fertig.css; semantic HTML remains the default when this file is omitted. */
@@ -168,4 +168,27 @@
   .sage-menu { list-style: none; padding: 6px; margin: 0; border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-lg); background: var(--sage-surface); box-shadow: var(--sage-shadow-3); }
   .sage-menu > li { padding: 7px 10px; border-radius: var(--sage-r-sm); }
   .sage-menu > li:hover { background: var(--sage-pill-bg); }
+
+  /* Syntax highlighting requires classes from a highlighter,
+     so it lives in the optional classes layer. */
+  :root {
+    --sage-syn-comment: light-dark(#6b7280, #8b949e);
+    --sage-syn-key: light-dark(#7c3aed, #c4a7fb);
+    --sage-syn-str: var(--sage-pos-ink);
+    --sage-syn-num: var(--sage-warn-ink);
+    --sage-syn-fn: var(--sage-info-ink);
+    --sage-syn-attr: var(--sage-neg-ink);
+  }
+  :is(.hljs-comment, .hljs-quote, .token.comment, .token.prolog, .token.doctype) { color: var(--sage-syn-comment); font-style: italic; }
+  :is(.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-type, .hljs-built_in, .token.keyword, .token.atrule, .token.rule, .token.important, .token.selector) { color: var(--sage-syn-key); }
+  :is(.hljs-string, .hljs-meta-string, .token.string, .token.attr-value, .token.char) { color: var(--sage-syn-str); }
+  :is(.hljs-number, .hljs-symbol, .hljs-bullet, .token.number, .token.boolean, .token.constant, .token.unit) { color: var(--sage-syn-num); }
+  :is(.hljs-title, .hljs-name, .hljs-section, .hljs-function, .token.tag, .token.function, .token.class-name) { color: var(--sage-syn-fn); }
+  :is(.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .token.attr-name, .token.property, .token.variable) { color: var(--sage-syn-attr); }
+  :is(.hljs-punctuation, .hljs-operator, .token.punctuation, .token.operator) { color: var(--sage-muted); }
+  :is(.hljs-emphasis, .token.italic) { font-style: italic; }
+  :is(.hljs-strong, .token.bold) { font-weight: 700; }
+  :is(.hljs-deletion, .token.deleted) { color: var(--sage-neg-ink); }
+  :is(.hljs-addition, .token.inserted) { color: var(--sage-pos-ink); }
+
 }

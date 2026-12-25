@@ -82,3 +82,16 @@ test('popover menu reset is scoped to menu containers', () => {
   assert.doesNotMatch(css, /\[popover\] :is\(a, button\):not\(:disabled\)/);
   assert.match(css, /\[popover\] :is\(ul, menu, \[role=menu\]\) :is\(a, button\):not\(:disabled\)/);
 });
+
+test('focus ring outranks component box-shadows', () => {
+  assert.match(css, /:focus-visible:focus-visible \{ outline: 0; box-shadow: var\(--sage-focus-ring\); \}/);
+});
+
+test('additional classless components are present', () => {
+  for (const selector of [
+    'input[type=color]', ':user-invalid', '[data-swap]', '[data-swap-on]',
+    '[role=group]', 'nav[data-dock]', 'table[data-calendar]', '[data-stack]',
+  ]) {
+    assert.ok(css.includes(selector), `missing ${selector}`);
+  }
+});

@@ -6,6 +6,10 @@
   <title>Fieldnotes — a fertig blog example</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../../fertig.css">
+  <style>
+    /* Unlayered CSS wins — cap the article at a comfortable reading measure. */
+    article { max-inline-size: 68ch; }
+  </style>
 </head>
 <body>
   <nav aria-label="Primary">
@@ -83,6 +87,12 @@
           <input id="news-email" type="email" placeholder="you@example.com" required>
           <small>One email a month. No spam, ever.</small>
         </div>
+        <p><strong>Weekly digest</strong></p>
+        <label data-swap>
+          <input type="checkbox" role="switch" checked aria-label="Weekly digest">
+          <span data-swap-off>Off</span>
+          <span data-swap-on>On</span>
+        </label>
         <p><button type="submit">Subscribe</button></p>
       </form>
     </article>

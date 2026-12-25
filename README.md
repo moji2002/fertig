@@ -7,7 +7,7 @@ A Sage-inspired plain-CSS interface system for semantic HTML. Link one file and
 write ordinary markup; fertig styles typography, forms, tables, dialogs,
 popovers, navigation, feedback, and common layout patterns.
 
-**42.9 KB raw · 9.4 KB gzipped · no build step · no dependencies · no JavaScript.**
+**42.7 KB raw · 9.1 KB gzipped · no build step · no dependencies · no JavaScript.**
 
 ## Use
 
@@ -46,6 +46,10 @@ when a component needs additional behavior or anatomy:
   `[data-breadcrumbs]` and `[data-pagination]` for navigation;
   `[data-loading]`, `[data-rating]`, `[data-chat]`, and `[data-timeline]` for
   feedback; `[data-mockup]`, `[data-mask]`, and `[data-indicator]` for media.
+- `[data-stack]` for stacked cards, `nav[data-dock]` for bottom navigation, and
+  `table[data-calendar]` for calendars; `[data-swap]` for on/off toggles.
+  Style `input[type=color]` directly, and use `:user-invalid` for validation.
+  `role="group"` with `aria-pressed` buttons gives a segmented filter.
 - ARIA hooks for tabs, listboxes, segmented controls, menus, dialogs, and switches.
 
 ```html
@@ -62,7 +66,9 @@ when a component needs additional behavior or anatomy:
 Load `fertig-classes.css` when class-based markup is more convenient. The layer
 includes `.sage-btn`, `.sage-icon-btn`, `.sage-pill`, `.sage-input`,
 `.sage-field`, `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`,
-`.sage-tabs`, and `.sage-table`.
+`.sage-tabs`, and `.sage-table`. The layer also carries syntax highlighting
+for hljs and Prism token classes, since highlighting requires classes from a
+highlighter anyway.
 
 ```html
 <button class="sage-btn sage-btn--primary">Save</button>

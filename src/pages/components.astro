@@ -34,7 +34,7 @@ const description = "Browse every element, component, and utility fertig styles,
       </div>
     </div>
 
-    <p class="sage-component-count" role="status" aria-live="polite"><span id="comp-count-num">50</span> components</p>
+    <p class="sage-component-count" role="status" aria-live="polite"><span id="comp-count-num">55</span> components</p>
 
     <h2 class="sr-only">All components</h2>
     <div class="sage-component-grid" id="comp-grid">
@@ -132,7 +132,7 @@ const description = "Browse every element, component, and utility fertig styles,
           <table style="margin:0">
             <thead><tr><th>Name</th><th align="right">Size</th></tr></thead>
             <tbody>
-              <tr><td>fertig</td><td align="right">9.4 KB</td></tr>
+              <tr><td>fertig</td><td align="right">9.1 KB</td></tr>
               <tr><td>Other</td><td align="right">12 KB</td></tr>
             </tbody>
           </table>
@@ -939,6 +939,86 @@ const description = "Browse every element, component, and utility fertig styles,
         </div>
         <p class="sage-component-card__desc">Pins the first child (usually a badge) to the corner of the wrapped element.</p>
         <div class="sage-component-card__code"><code class="language-html">&lt;span data-indicator&gt;&lt;span data-badge&gt;5&lt;/span&gt;&lt;img src="…" alt=""&gt;&lt;/span&gt;</code></div>
+      </article>
+
+      <!-- Color input -->
+      <article class="sage-card sage-component-card" data-category="forms" data-name="color input color picker">
+        <div class="sage-component-card__head">
+          <h3>Color Input</h3>
+          <span class="sage-pill">forms</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <p><input type="color" value="#5b6a3e" aria-label="Accent color"></p>
+        </div>
+        <p class="sage-component-card__desc">Native color wells are styled directly — no class or hook required.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;input type="color" value="#5b6a3e"&gt;</code></div>
+      </article>
+
+      <!-- Validation -->
+      <article class="sage-card sage-component-card" data-category="forms" data-name="validation validator user-invalid">
+        <div class="sage-component-card__head">
+          <h3>Validation</h3>
+          <span class="sage-pill">forms</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-field>
+            <label for="cat-email">Email</label>
+            <input id="cat-email" type="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <p class="sage-component-card__desc">After interaction, <code>:user-invalid</code> retints the control and its field label — no JavaScript needed.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-field&gt;&lt;label&gt;…&lt;/label&gt;&lt;input type="email" required&gt;&lt;/div&gt;</code></div>
+      </article>
+
+      <!-- Swap -->
+      <article class="sage-card sage-component-card" data-category="forms" data-name="swap toggle switch on off">
+        <div class="sage-component-card__head">
+          <h3>Swap</h3>
+          <span class="sage-pill">forms</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <label data-swap>
+            <input type="checkbox" role="switch" checked aria-label="Notifications">
+            <span data-swap-off>Off</span>
+            <span data-swap-on>On</span>
+          </label>
+        </div>
+        <p class="sage-component-card__desc">A checkbox restyled as a two-face toggle; the input stays focusable and labelled.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;label data-swap&gt;&lt;input type="checkbox" role="switch"&gt;&lt;span data-swap-off&gt;Off&lt;/span&gt;&lt;span data-swap-on&gt;On&lt;/span&gt;&lt;/label&gt;</code></div>
+      </article>
+
+      <!-- Calendar -->
+      <article class="sage-card sage-component-card" data-category="data" data-name="calendar month grid">
+        <div class="sage-component-card__head">
+          <h3>Calendar</h3>
+          <span class="sage-pill">data</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <table data-calendar>
+            <thead><tr><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th><th>Su</th></tr></thead>
+            <tbody>
+              <tr><td data-outside>30</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+              <tr><td>7</td><td>8</td><td>9</td><td>10</td><td data-today>11</td><td>12</td><td>13</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sage-component-card__desc">A table restyled as a month grid; `data-outside` mutes adjacent-month days and `data-today` marks today.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;table data-calendar&gt;&lt;thead&gt;…&lt;/thead&gt;&lt;tbody&gt;…&lt;/tbody&gt;&lt;/table&gt;</code></div>
+      </article>
+
+      <!-- Stack -->
+      <article class="sage-card sage-component-card" data-category="layout" data-name="stack cards layered">
+        <div class="sage-component-card__head">
+          <h3>Stack</h3>
+          <span class="sage-pill">layout</span>
+        </div>
+        <div class="sage-component-card__preview">
+          <div data-stack>
+            <div data-card><strong>Top card</strong><p>Layers peek out below.</p></div>
+          </div>
+        </div>
+        <p class="sage-component-card__desc">Wraps a card in two offset layers for a stacked-cards effect.</p>
+        <div class="sage-component-card__code"><code class="language-html">&lt;div data-stack&gt;&lt;div data-card&gt;…&lt;/div&gt;&lt;/div&gt;</code></div>
       </article>
 
     </div>

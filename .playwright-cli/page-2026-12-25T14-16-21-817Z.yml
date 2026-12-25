@@ -1,0 +1,94 @@
+- generic [ref=f10e2]:
+  - navigation "Documentation" [ref=f10e3]:
+    - paragraph [ref=f10e4]:
+      - strong [ref=f10e5]: Gardening
+      - generic [ref=f10e6]: v2.1
+    - list [ref=f10e7]:
+      - listitem [ref=f10e8]:
+        - link "Install" [ref=f10e9] [cursor=pointer]:
+          - /url: "#install"
+      - listitem [ref=f10e10]:
+        - link "Usage" [ref=f10e11] [cursor=pointer]:
+          - /url: "#usage"
+      - listitem [ref=f10e12]:
+        - link "API" [ref=f10e13] [cursor=pointer]:
+          - /url: "#api"
+      - listitem [ref=f10e14]:
+        - link "Changelog" [ref=f10e15] [cursor=pointer]:
+          - /url: "#changelog"
+  - main [ref=f10e16]:
+    - navigation "Breadcrumb" [ref=f10e17]:
+      - list [ref=f10e18]:
+        - listitem [ref=f10e19]:
+          - link "Gardening" [ref=f10e20] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f10e21]:
+          - text: /
+          - link "Guides" [ref=f10e22] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f10e23]:
+          - text: /
+          - generic [ref=f10e24]: Usage
+    - heading "Usage" [level=1] [ref=f10e25]
+    - paragraph [ref=f10e26]:
+      - text: Gardening grows plants from a single
+      - code [ref=f10e27]: plant()
+      - text: call. This guide covers the everyday workflow.
+    - complementary [ref=f10e28]:
+      - strong [ref=f10e29]: "Tip:"
+      - text: press Ctrl + K to open the command palette.
+    - heading "Install" [level=2] [ref=f10e30]
+    - tablist "Package manager" [ref=f10e31]:
+      - tab "npm" [selected] [ref=f10e32] [cursor=pointer]
+      - tab "Yarn" [ref=f10e33] [cursor=pointer]
+      - tab "pnpm" [ref=f10e34] [cursor=pointer]
+    - tabpanel "npm" [ref=f10e35]:
+      - code [ref=f10e37]: npm install gardening
+    - heading "Plant your first seed" [level=2] [ref=f10e38]
+    - code [ref=f10e40]: "import { plant } from \"gardening\"; plant(\"sunflower\", { soil: \"loam\", water: \"weekly\" });"
+    - generic [ref=f10e41]: Next steps
+    - paragraph [ref=f10e42]:
+      - text: Ready to go further? Read the
+      - link "API reference" [ref=f10e43] [cursor=pointer]:
+        - /url: "#api"
+      - text: or browse the
+      - link "changelog" [ref=f10e44] [cursor=pointer]:
+        - /url: "#changelog"
+      - text: .
+    - heading "API" [level=2] [ref=f10e45]
+    - table [ref=f10e46]:
+      - rowgroup [ref=f10e47]:
+        - row [ref=f10e48]:
+          - columnheader "Function" [ref=f10e49]
+          - columnheader "Description" [ref=f10e50]
+      - rowgroup [ref=f10e51]:
+        - row [ref=f10e52]:
+          - cell [ref=f10e53]:
+            - code [ref=f10e54]: plant(name, options)
+          - cell "Plants a seed and returns a plant handle." [ref=f10e55]
+        - row [ref=f10e56]:
+          - cell [ref=f10e57]:
+            - code [ref=f10e58]: water(handle)
+          - cell "Waters a plant. Returns the handle." [ref=f10e59]
+    - heading "Changelog" [level=2] [ref=f10e60]
+    - list [ref=f10e61]:
+      - listitem [ref=f10e62]:
+        - time [ref=f10e63]: Dec 1, 2026
+        - paragraph [ref=f10e64]: 2.1 — command palette and faster watering.
+      - listitem [ref=f10e65]:
+        - time [ref=f10e66]: Oct 15, 2026
+        - paragraph [ref=f10e67]: 2.0 — loam soil support.
+      - listitem [ref=f10e68]:
+        - time [ref=f10e69]: Jun 2, 2026
+        - paragraph [ref=f10e70]: 1.0 — first stable release.
+    - navigation "Docs pages" [ref=f10e71]:
+      - list [ref=f10e72]:
+        - listitem [ref=f10e73]:
+          - 'link "Previous: Install" [ref=f10e74] [cursor=pointer]':
+            - /url: "#"
+        - listitem [ref=f10e75]:
+          - link "2" [ref=f10e76] [cursor=pointer]:
+            - /url: "#"
+        - listitem [ref=f10e77]:
+          - 'link "Next: API" [ref=f10e78] [cursor=pointer]':
+            - /url: "#"
