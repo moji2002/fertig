@@ -32,7 +32,7 @@ Optional layer:
 fertig styles native elements directly. There is no required wrapper or class.
 Use these hooks when you need component anatomy:
 
-- `[data-card]` and `[data-surface]`: panels, with `flat` and `outline` variants.
+- `[data-card]` and `[data-surface]`: panels, with `spartan` and `outline` variants.
 - `[data-badge]`: pill labels; combine with `data-tone="ok|warn|err|info"`.
 - `[data-field]` and `[data-input-group]`: labels, controls, addons, help, and errors.
 - `[data-row]` and `[data-grid]`: flex and grid layout hooks.
@@ -83,8 +83,8 @@ load `fertig-themes.css` and set a `data-theme` attribute on `<html>`:
 `graphite`, `lagoon`, `obsidian`, `paper`,
 `mint`, `lavender`, `blush`, `sky`, `fog`,
 `sakura`, `moss`, `noir`, `solar`, `arctic`,
-`terracotta`, `classic`, `flat`, `elegant`,
-`sharp`, or `windows-98`.
+`terracotta`, `vintage`, `spartan`, `gilded`,
+`faceted`, or `dial-up`.
 
 No legacy named themes or token aliases are included. Override tokens in your
 own unlayered CSS:

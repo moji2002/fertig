@@ -36,7 +36,7 @@ The optional explicit-scheme layer is a separate file:
 The base stylesheet works without classes. Use native elements and these hooks
 when a component needs additional behavior or anatomy:
 
-- `[data-card]` and `[data-surface]` for panels; use `flat` or `outline` for quieter surfaces.
+- `[data-card]` and `[data-surface]` for panels; use `spartan` or `outline` for quieter surfaces.
 - `[data-badge]` for pill labels and `data-tone="ok|warn|err|info"` for status colors.
 - `[data-field]` and `[data-input-group]` for compound fields.
 - `[data-row]` and `[data-grid]` for layout when semantic HTML is not enough.
@@ -84,8 +84,8 @@ and set a `data-theme` attribute on `<html>` for an explicit choice:
 `graphite`, `lagoon`, `obsidian`, `paper`,
 `mint`, `lavender`, `blush`, `sky`, `fog`,
 `sakura`, `moss`, `noir`, `solar`, `arctic`,
-`terracotta`, `classic`, `flat`, `elegant`,
-`sharp`, or `windows-98`.
+`terracotta`, `vintage`, `spartan`, `gilded`,
+`faceted`, or `dial-up`.
 No legacy named themes or token aliases are included.
 
 Override fertig tokens in your own unlayered CSS:

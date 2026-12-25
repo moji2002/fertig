@@ -1,4 +1,4 @@
-/*! fertig-themes v6.0.37 — explicit fertig schemes for fertig. MIT */
+/*! fertig-themes v6.0.38 — explicit fertig schemes for fertig. MIT */
 
 /* The base stylesheet follows the operating system by default. Load this
    file when an explicit scheme is needed. Twenty-five schemes ship: the two
@@ -351,9 +351,9 @@
     --fertig-accent-solid: #5b7280;
   }
 
-  /* Classic: a familiar desktop gray with a traditional blue accent and
+  /* Vintage: a familiar desktop gray with a traditional blue accent and
      slightly squared corners. */
-  :root[data-theme="classic"] {
+  :root[data-theme="vintage"] {
     color-scheme: light;
     --fertig-bg: #ececec;
     --fertig-surface: #ffffff;
@@ -376,8 +376,8 @@
     --fertig-r-lg: 8px;
   }
 
-  /* Flat: no depth at all — shadows are removed and corners stay tight. */
-  :root[data-theme="flat"] {
+  /* Spartan: no depth at all — shadows are removed and corners stay tight. */
+  :root[data-theme="spartan"] {
     color-scheme: light;
     --fertig-bg: #fafafa;
     --fertig-surface: #ffffff;
@@ -403,8 +403,8 @@
     --fertig-shadow-3: none;
   }
 
-  /* Elegant: charcoal and gold. */
-  :root[data-theme="elegant"] {
+  /* Gilded: charcoal and gold. */
+  :root[data-theme="gilded"] {
     color-scheme: dark;
     --fertig-bg: #141210;
     --fertig-surface: #1d1a16;
@@ -423,8 +423,8 @@
     --fertig-accent-solid: #d4af37;
   }
 
-  /* Sharp: every radius token is zero, pills included. */
-  :root[data-theme="sharp"] {
+  /* Faceted: every radius token is zero, pills included. */
+  :root[data-theme="faceted"] {
     color-scheme: light;
     --fertig-bg: #f5f5f5;
     --fertig-surface: #ffffff;
@@ -448,9 +448,9 @@
     --fertig-r-pill: 0;
   }
 
-  /* Win98, a little: classic gray, navy title-bar accent, square corners,
+  /* Dial-up, a little: classic gray, navy title-bar accent, square corners,
      no shadows, and the period-appropriate fonts. */
-  :root[data-theme="windows-98"] {
+  :root[data-theme="dial-up"] {
     color-scheme: light;
     --fertig-bg: #c0c0c0;
     --fertig-surface: #c0c0c0;

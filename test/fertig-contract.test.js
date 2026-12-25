@@ -27,7 +27,7 @@ test('twenty-five explicit themes ship', () => {
     'graphite', 'lagoon', 'obsidian', 'paper', 'mint',
     'lavender', 'blush', 'sky', 'fog', 'sakura',
     'moss', 'noir', 'solar', 'arctic', 'terracotta',
-    'classic', 'flat', 'elegant', 'sharp', 'windows-98',
+    'vintage', 'spartan', 'gilded', 'faceted', 'dial-up',
   ]) {
     assert.match(themes, new RegExp(`data-theme="${name}"`), `${name} missing from fertig-themes.css`);
   }
@@ -95,21 +95,21 @@ test('every tinted theme clears WCAG AA', () => {
 test('shape themes restyle radii, shadows, and fonts', () => {
   const block = name =>
     themes.match(new RegExp(`:root\\[data-theme="${name}"\\]\\s*\\{([^}]*)\\}`))?.[1] ?? '';
-  for (const name of ['sharp', 'windows-98']) {
+  for (const name of ['faceted', 'dial-up']) {
     const body = block(name);
     for (const token of ['r-xs', 'r-sm', 'r-md', 'r-lg', 'r-pill']) {
       assert.match(body, new RegExp(`--fertig-${token}:\\s*0\\b`),
         `${name} should zero --fertig-${token}`);
     }
   }
-  for (const name of ['flat', 'windows-98']) {
+  for (const name of ['spartan', 'dial-up']) {
     const body = block(name);
     for (const token of ['shadow-1', 'shadow-2', 'shadow-3']) {
       assert.match(body, new RegExp(`--fertig-${token}:\\s*none\\b`),
         `${name} should remove --fertig-${token}`);
     }
   }
-  assert.match(block('windows-98'), /--fertig-font-sans:\s*Tahoma/);
+  assert.match(block('dial-up'), /--fertig-font-sans:\s*Tahoma/);
 });
 
 test('v7 classless component hooks are present', () => {
