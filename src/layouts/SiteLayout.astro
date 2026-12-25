@@ -1,7 +1,6 @@
 ---
 import PageHeader from "../components/PageHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import SiteNav from "../components/SiteNav.astro";
 import SiteTopbar from "../components/SiteTopbar.astro";
 import { site } from "../lib/site";
 
@@ -11,7 +10,7 @@ interface Props {
   canonical?: string;
   ogTitle?: string;
   ogDescription?: string;
-  active?: "index" | "customize" | "docs" | "components" | "blocks" | "playground";
+  active?: "index" | "docs" | "components" | "blocks" | "playground";
   pageTitle?: string;
   pageIntro?: string;
   langs?: string[];
@@ -81,13 +80,10 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="fertig-app">
-      <SiteNav active={active} />
-      <div class="fertig-app__main">
-        <SiteTopbar />
-        {pageTitle && pageIntro && <PageHeader title={pageTitle} intro={pageIntro} />}
-        <slot />
-      </div>
+    <SiteTopbar active={active} />
+    <div class="fertig-app__main">
+      {pageTitle && pageIntro && <PageHeader title={pageTitle} intro={pageIntro} />}
+      <slot />
     </div>
     <SiteFooter />
 

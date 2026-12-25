@@ -132,7 +132,7 @@ const publicFiles = [
   'src/pages/components.astro', 'src/pages/blocks.astro',
   'src/pages/playground.astro',
   'src/layouts/SiteLayout.astro', 'src/components/PageHeader.astro',
-  'src/components/SiteFooter.astro', 'src/components/SiteNav.astro',
+  'src/components/SiteFooter.astro', 'src/components/SiteTopbar.astro',
 ];
 const forbiddenCopy = [
   ['platform-specific command symbol', '⌘'],

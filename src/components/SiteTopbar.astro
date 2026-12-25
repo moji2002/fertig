@@ -1,4 +1,16 @@
 ---
+interface Props {
+  active?: "index" | "docs" | "components" | "blocks" | "playground";
+}
+const { active } = Astro.props;
+
+const links = [
+  ["docs.html", "Docs", "docs"],
+  ["components.html", "Components", "components"],
+  ["playground.html", "Playground", "playground"],
+  ["blocks.html", "Blocks", "blocks"],
+] as const;
+
 const themes = [
   ["fertig-light", "fertig light"],
   ["fertig-dark", "fertig dark"],
@@ -6,9 +18,17 @@ const themes = [
 ---
 
 <header class="fertig-topbar">
-  <div class="fertig-topbar__context">
-    <span class="fertig-sc">PLAIN CSS / FERTIG</span>
-  </div>
+  <a class="fertig-topbar__brand" href="index.html" aria-current={active === "index" ? "page" : undefined}>
+    <img src="favicon.svg" alt="" width="20" height="20" class="fertig-topbar__mark" />
+    <span>fertig</span>
+  </a>
+  <nav class="fertig-topbar__nav" aria-label="Primary">
+    <ul>
+      {links.map(([href, label, key]) => (
+        <li><a href={href} aria-current={active === key ? "page" : undefined}>{label}</a></li>
+      ))}
+    </ul>
+  </nav>
   <div class="fertig-theme-control">
     <button
       type="button"
@@ -33,4 +53,8 @@ const themes = [
       ))}
     </div>
   </div>
+  <a class="fertig-topbar__github" href="https://github.com/moji2002/fertig">
+    GitHub
+    <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg>
+  </a>
 </header>

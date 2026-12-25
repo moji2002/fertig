@@ -130,7 +130,7 @@ test('catalogue search keeps a visible keyboard focus ring', () => {
 
 test('the shared navigation uses aligned controls', () => {
   const css = read('site.css');
-  assert.match(css, /\.fertig-sidebar__nav a\s*\{[^}]*display:\s*inline-flex;[^}]*align-items:\s*center/);
+  assert.match(css, /\.fertig-topbar__nav a\s*\{[^}]*display:\s*inline-flex;[^}]*align-items:\s*center/);
 });
 
 test('block and catalogue previews keep usable code and dialog chrome', () => {
