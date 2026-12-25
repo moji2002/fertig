@@ -1,4 +1,4 @@
-/*! fertig v6.0.36 — fertig plain-CSS interface system. MIT */
+/*! fertig v6.0.37 — fertig plain-CSS interface system. MIT */
 
 /* A clean fertig contract for semantic HTML. No legacy token aliases,
    named-theme compatibility, runtime code, or consumer build step. */
@@ -73,8 +73,8 @@
     --fertig-font-display: "Geist Variable", Geist, Inter, ui-sans-serif, system-ui, sans-serif;
   }
 
-  :root[data-theme="fertig-light"] { color-scheme: light; }
-  :root[data-theme="fertig-dark"] { color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
 
   *, ::before, ::after { box-sizing: border-box; }
   html {

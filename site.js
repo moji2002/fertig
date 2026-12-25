@@ -18,7 +18,7 @@ const THEME_COLORS = Object.fromEntries(themeOptions.map(button => [
 ]));
 const currentTheme = () => {
   const theme = document.documentElement.dataset.theme;
-  return BASE_THEMES.includes(theme) ? theme : "fertig-dark";
+  return BASE_THEMES.includes(theme) ? theme : "dark";
 };
 const themeButton = document.querySelector("[data-theme-toggle]");
 
@@ -356,7 +356,7 @@ addEventListener("DOMContentLoaded", () => {
     const origins = [...new Set(sheets.map(sheet => sheet.origin))].join(" ");
     const policy = `default-src 'none'; style-src 'unsafe-inline' ${origins}; form-action 'none'; base-uri 'none'`;
     preview.srcdoc = `<!doctype html>
-<html data-theme="${themeSelect?.value || "fertig-dark"}">
+<html data-theme="${themeSelect?.value || "dark"}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -386,7 +386,7 @@ addEventListener("DOMContentLoaded", () => {
     htmlEditor.value = initialHtml;
     cssEditor.value = initialCss;
     if (themesToggle) themesToggle.checked = false;
-    if (themeSelect) themeSelect.value = "fertig-dark";
+    if (themeSelect) themeSelect.value = "dark";
     update();
   });
 

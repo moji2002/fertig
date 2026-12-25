@@ -48,7 +48,7 @@ const description = "Reference for fertig installation, layout, component behavi
       <p>The package ships four CSS files. <code>fertig.css</code> is commented
         source meant to be read and edited, and <code>fertig.min.css</code> is
         what you serve. The optional <code>fertig-themes.css</code> layer adds
-        twenty explicit schemes, each with a minified twin.</p>
+        twenty-five explicit schemes, each with a minified twin.</p>
       <table>
         <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
         <tbody>
@@ -211,17 +211,19 @@ const description = "Reference for fertig installation, layout, component behavi
         <code>data-tone</code> badges and asides.</p>
 
       <h3 id="themes">Themes</h3>
-      <p>Twenty explicit schemes ship: <code>fertig-light</code> and
-        <code>fertig-dark</code>, plus eighteen tints — <code>fertig-ocean</code>,
-        <code>fertig-ember</code>, <code>fertig-violet</code>, <code>fertig-graphite</code>,
-        <code>fertig-lagoon</code>, <code>fertig-obsidian</code>, <code>fertig-paper</code>,
-        <code>fertig-mint</code>, <code>fertig-lavender</code>, <code>fertig-blush</code>,
-        <code>fertig-sky</code>, <code>fertig-fog</code>, <code>fertig-sakura</code>,
-        <code>fertig-moss</code>, <code>fertig-noir</code>, <code>fertig-solar</code>,
-        <code>fertig-arctic</code>, and <code>fertig-terracotta</code>. Load
+      <p>Twenty-five explicit schemes ship: <code>light</code> and
+        <code>dark</code>, plus twenty-three tints — <code>ocean</code>,
+        <code>ember</code>, <code>violet</code>, <code>graphite</code>,
+        <code>lagoon</code>, <code>obsidian</code>, <code>paper</code>,
+        <code>mint</code>, <code>lavender</code>, <code>blush</code>,
+        <code>sky</code>, <code>fog</code>, <code>sakura</code>,
+        <code>moss</code>, <code>noir</code>, <code>solar</code>,
+        <code>arctic</code>, <code>terracotta</code>, <code>classic</code>,
+        <code>flat</code>, <code>elegant</code>, <code>sharp</code>,
+        and <code>windows-98</code>. Load
         <code>fertig-themes.css</code> and put one on <code>&lt;html&gt;</code>; omit it and the base follows the
         operating system.</p>
-      <pre><code class="language-html">&lt;html data-theme="fertig-ocean"&gt;
+      <pre><code class="language-html">&lt;html data-theme="ocean"&gt;
 &lt;!-- or any other scheme; omit to follow the OS --&gt;</code></pre>
       <p>No legacy theme values or token aliases. To retint a
         region, override the fertig tokens on that element — or use
@@ -265,8 +267,8 @@ const description = "Reference for fertig installation, layout, component behavi
           <h3>Narrower content column</h3>
           <pre><code class="language-css">:root &#123; --fertig-content-width: 52rem &#125;</code></pre>
           <h3>Force a scheme</h3>
-          <pre><code class="language-html">&lt;html data-theme="fertig-dark"&gt;
-&lt;!-- or "fertig-light"; omit to follow the OS --&gt;</code></pre>
+          <pre><code class="language-html">&lt;html data-theme="dark"&gt;
+&lt;!-- or "light"; omit to follow the OS --&gt;</code></pre>
         </div>
       </div>
     </section>

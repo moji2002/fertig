@@ -19,7 +19,7 @@ import { site } from "../lib/site";
         Theme
         <select data-pg-theme aria-label="Preview theme">
           {themes.map((theme) => (
-            <option value={theme.name} selected={theme.name === "fertig-dark"}>{theme.label}</option>
+            <option value={theme.name} selected={theme.name === "dark"}>{theme.label}</option>
           ))}
         </select>
       </label>
@@ -75,7 +75,7 @@ import { site } from "../lib/site";
         &lt;dt&gt;Layer&lt;/dt&gt;
         &lt;dd&gt;A CSS cascade layer — unlayered code beats layered code without &lt;code&gt;!important&lt;/code&gt;.&lt;/dd&gt;
         &lt;dt&gt;Theme&lt;/dt&gt;
-        &lt;dd&gt;Choose &lt;code&gt;fertig-light&lt;/code&gt; or &lt;code&gt;fertig-dark&lt;/code&gt; to restyle the preview.&lt;/dd&gt;
+        &lt;dd&gt;Choose &lt;code&gt;light&lt;/code&gt; or &lt;code&gt;dark&lt;/code&gt; to restyle the preview.&lt;/dd&gt;
       &lt;/dl&gt;
     &lt;/div&gt;
   &lt;/section&gt;

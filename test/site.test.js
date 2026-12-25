@@ -35,7 +35,7 @@ test('every generated page uses the shared fertig shell and footer', () => {
   const layout = read('src/layouts/SiteLayout.astro');
   assert.doesNotMatch(layout, /fertig-classes\.css/);
   assert.match(layout, /fertig-theme/);
-  assert.match(layout, /fertig-dark/);
+  assert.match(layout, /dark/);
 });
 
 test('documentation links to the visual catalogue instead of repeating it', () => {
@@ -214,13 +214,13 @@ test('the theme and token controls use only the fertig contract', () => {
   const script = read('site.js');
   const css = read('site.css');
   const topbarHtml = html('docs.html');
-  assert.match(topbarHtml, /data-theme-pick="fertig-light"/);
-  assert.match(topbarHtml, /data-theme-pick="fertig-dark"/);
-  assert.match(topbarHtml, /data-theme-pick="fertig-ocean"/);
+  assert.match(topbarHtml, /data-theme-pick="light"/);
+  assert.match(topbarHtml, /data-theme-pick="dark"/);
+  assert.match(topbarHtml, /data-theme-pick="ocean"/);
   const playgroundHtml = html('playground.html');
-  assert.match(playgroundHtml, /value="fertig-light"/);
-  assert.match(playgroundHtml, /value="fertig-dark"/);
-  assert.doesNotMatch(playgroundHtml, /value="(?:dark|light|forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
+  assert.match(playgroundHtml, /value="light"/);
+  assert.match(playgroundHtml, /value="dark"/);
+  assert.doesNotMatch(playgroundHtml, /value="(?:forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
   assert.match(script, /STORAGE_KEY = "fertig-theme"/);
   assert.match(css, /--fertig-accent-solid/);
   assert.match(css, /--fertig-r-sm/);

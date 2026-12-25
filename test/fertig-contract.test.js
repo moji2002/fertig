@@ -17,16 +17,17 @@ test('fertig tokens replace the old visual contract', () => {
 });
 
 test('the theme entry point exists', () => {
-  assert.match(themes, /data-theme="fertig-light"/);
-  assert.match(themes, /data-theme="fertig-dark"/);
+  assert.match(themes, /data-theme="light"/);
+  assert.match(themes, /data-theme="dark"/);
 });
 
-test('twenty explicit themes ship', () => {
+test('twenty-five explicit themes ship', () => {
   for (const name of [
-    'fertig-light', 'fertig-dark', 'fertig-ocean', 'fertig-ember', 'fertig-violet',
-    'fertig-graphite', 'fertig-lagoon', 'fertig-obsidian', 'fertig-paper', 'fertig-mint',
-    'fertig-lavender', 'fertig-blush', 'fertig-sky', 'fertig-fog', 'fertig-sakura',
-    'fertig-moss', 'fertig-noir', 'fertig-solar', 'fertig-arctic', 'fertig-terracotta',
+    'light', 'dark', 'ocean', 'ember', 'violet',
+    'graphite', 'lagoon', 'obsidian', 'paper', 'mint',
+    'lavender', 'blush', 'sky', 'fog', 'sakura',
+    'moss', 'noir', 'solar', 'arctic', 'terracotta',
+    'classic', 'flat', 'elegant', 'sharp', 'windows-98',
   ]) {
     assert.match(themes, new RegExp(`data-theme="${name}"`), `${name} missing from fertig-themes.css`);
   }
@@ -88,7 +89,27 @@ test('every tinted theme clears WCAG AA', () => {
     }
     checked += 1;
   }
-  assert.equal(checked, 18, 'expected eighteen tinted themes');
+  assert.equal(checked, 23, 'expected twenty-three tinted themes');
+});
+
+test('shape themes restyle radii, shadows, and fonts', () => {
+  const block = name =>
+    themes.match(new RegExp(`:root\\[data-theme="${name}"\\]\\s*\\{([^}]*)\\}`))?.[1] ?? '';
+  for (const name of ['sharp', 'windows-98']) {
+    const body = block(name);
+    for (const token of ['r-xs', 'r-sm', 'r-md', 'r-lg', 'r-pill']) {
+      assert.match(body, new RegExp(`--fertig-${token}:\\s*0\\b`),
+        `${name} should zero --fertig-${token}`);
+    }
+  }
+  for (const name of ['flat', 'windows-98']) {
+    const body = block(name);
+    for (const token of ['shadow-1', 'shadow-2', 'shadow-3']) {
+      assert.match(body, new RegExp(`--fertig-${token}:\\s*none\\b`),
+        `${name} should remove --fertig-${token}`);
+    }
+  }
+  assert.match(block('windows-98'), /--fertig-font-sans:\s*Tahoma/);
 });
 
 test('v7 classless component hooks are present', () => {

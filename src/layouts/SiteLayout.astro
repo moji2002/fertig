@@ -65,9 +65,9 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
         const savedTheme = localStorage.getItem("fertig-theme");
         const names = themes.map(theme => theme.name);
         document.documentElement.dataset.theme =
-          names.includes(savedTheme) ? savedTheme : "fertig-dark";
+          names.includes(savedTheme) ? savedTheme : "dark";
       } catch {
-        document.documentElement.dataset.theme = "fertig-dark";
+        document.documentElement.dataset.theme = "dark";
       }
       const current = themes.find(theme => theme.name === document.documentElement.dataset.theme);
       document.getElementById("theme-color").content = current ? current.color : "#1a1c19";

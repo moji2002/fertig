@@ -1,15 +1,15 @@
-/*! fertig-themes v6.0.36 — explicit fertig schemes for fertig. MIT */
+/*! fertig-themes v6.0.37 — explicit fertig schemes for fertig. MIT */
 
 /* The base stylesheet follows the operating system by default. Load this
-   file when an explicit scheme is needed. Twenty schemes ship: the two
-   base schemes plus eighteen tinted variants. No legacy named themes or
+   file when an explicit scheme is needed. Twenty-five schemes ship: the two
+   base schemes plus twenty-three tinted variants. No legacy named themes or
    token aliases are included. */
 
 @layer fertig {
-  :root[data-theme="fertig-light"] { color-scheme: light; }
-  :root[data-theme="fertig-dark"] { color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
 
-  :root[data-theme="fertig-ocean"] {
+  :root[data-theme="ocean"] {
     color-scheme: dark;
     --fertig-bg: #0c1622;
     --fertig-surface: #12202f;
@@ -28,7 +28,7 @@
     --fertig-accent-solid: #6fa8dc;
   }
 
-  :root[data-theme="fertig-ember"] {
+  :root[data-theme="ember"] {
     color-scheme: dark;
     --fertig-bg: #1c120c;
     --fertig-surface: #271a12;
@@ -47,7 +47,7 @@
     --fertig-accent-solid: #e8935a;
   }
 
-  :root[data-theme="fertig-violet"] {
+  :root[data-theme="violet"] {
     color-scheme: dark;
     --fertig-bg: #161022;
     --fertig-surface: #1f1730;
@@ -66,7 +66,7 @@
     --fertig-accent-solid: #a78bda;
   }
 
-  :root[data-theme="fertig-graphite"] {
+  :root[data-theme="graphite"] {
     color-scheme: dark;
     --fertig-bg: #141414;
     --fertig-surface: #1c1c1c;
@@ -85,7 +85,7 @@
     --fertig-accent-solid: #a3a3a3;
   }
 
-  :root[data-theme="fertig-lagoon"] {
+  :root[data-theme="lagoon"] {
     color-scheme: dark;
     --fertig-bg: #0b1c1c;
     --fertig-surface: #102626;
@@ -104,7 +104,7 @@
     --fertig-accent-solid: #5fc4b8;
   }
 
-  :root[data-theme="fertig-obsidian"] {
+  :root[data-theme="obsidian"] {
     color-scheme: dark;
     --fertig-bg: #0e0d12;
     --fertig-surface: #16141c;
@@ -123,7 +123,7 @@
     --fertig-accent-solid: #9d8ac7;
   }
 
-  :root[data-theme="fertig-paper"] {
+  :root[data-theme="paper"] {
     color-scheme: light;
     --fertig-bg: #f7f3ec;
     --fertig-surface: #fffdf8;
@@ -142,7 +142,7 @@
     --fertig-accent-solid: #7d6234;
   }
 
-  :root[data-theme="fertig-mint"] {
+  :root[data-theme="mint"] {
     color-scheme: light;
     --fertig-bg: #f0f7f2;
     --fertig-surface: #fbfefc;
@@ -161,7 +161,7 @@
     --fertig-accent-solid: #3e7d52;
   }
 
-  :root[data-theme="fertig-lavender"] {
+  :root[data-theme="lavender"] {
     color-scheme: light;
     --fertig-bg: #f5f2fa;
     --fertig-surface: #fdfcff;
@@ -180,7 +180,7 @@
     --fertig-accent-solid: #6f4fa3;
   }
 
-  :root[data-theme="fertig-blush"] {
+  :root[data-theme="blush"] {
     color-scheme: light;
     --fertig-bg: #faf1f2;
     --fertig-surface: #fffbfb;
@@ -199,7 +199,7 @@
     --fertig-accent-solid: #a34a5e;
   }
 
-  :root[data-theme="fertig-sky"] {
+  :root[data-theme="sky"] {
     color-scheme: light;
     --fertig-bg: #f0f5fa;
     --fertig-surface: #fbfdff;
@@ -218,7 +218,7 @@
     --fertig-accent-solid: #3a6ea5;
   }
 
-  :root[data-theme="fertig-sakura"] {
+  :root[data-theme="sakura"] {
     color-scheme: dark;
     --fertig-bg: #1d1218;
     --fertig-surface: #281a22;
@@ -237,7 +237,7 @@
     --fertig-accent-solid: #d98aa8;
   }
 
-  :root[data-theme="fertig-moss"] {
+  :root[data-theme="moss"] {
     color-scheme: dark;
     --fertig-bg: #101a10;
     --fertig-surface: #182418;
@@ -256,7 +256,7 @@
     --fertig-accent-solid: #8fbc6a;
   }
 
-  :root[data-theme="fertig-noir"] {
+  :root[data-theme="noir"] {
     color-scheme: dark;
     --fertig-bg: #000000;
     --fertig-surface: #0a0a0a;
@@ -275,7 +275,7 @@
     --fertig-accent-solid: #d4d4d4;
   }
 
-  :root[data-theme="fertig-solar"] {
+  :root[data-theme="solar"] {
     color-scheme: light;
     --fertig-bg: #faf5e8;
     --fertig-surface: #fffdf4;
@@ -294,7 +294,7 @@
     --fertig-accent-solid: #7d5f16;
   }
 
-  :root[data-theme="fertig-arctic"] {
+  :root[data-theme="arctic"] {
     color-scheme: light;
     --fertig-bg: #eef7f8;
     --fertig-surface: #fbfeff;
@@ -313,7 +313,7 @@
     --fertig-accent-solid: #23707f;
   }
 
-  :root[data-theme="fertig-terracotta"] {
+  :root[data-theme="terracotta"] {
     color-scheme: light;
     --fertig-bg: #faf0e9;
     --fertig-surface: #fffaf5;
@@ -332,7 +332,7 @@
     --fertig-accent-solid: #94491f;
   }
 
-  :root[data-theme="fertig-fog"] {
+  :root[data-theme="fog"] {
     color-scheme: light;
     --fertig-bg: #f2f4f5;
     --fertig-surface: #fbfcfc;
@@ -349,5 +349,134 @@
     --fertig-accent-deep: #cbd7db;
     --fertig-accent-ink: #1c262b;
     --fertig-accent-solid: #5b7280;
+  }
+
+  /* Classic: a familiar desktop gray with a traditional blue accent and
+     slightly squared corners. */
+  :root[data-theme="classic"] {
+    color-scheme: light;
+    --fertig-bg: #ececec;
+    --fertig-surface: #ffffff;
+    --fertig-surface-2: #f5f5f5;
+    --fertig-ink: #1a1a1a;
+    --fertig-ink-2: #404040;
+    --fertig-muted: #666666;
+    --fertig-muted-2: #a0a0a0;
+    --fertig-hairline: #d4d4d4;
+    --fertig-hairline-2: #e4e4e4;
+    --fertig-pill-bg: #e4e4e4;
+    --fertig-pill-bg-2: #d4d4d4;
+    --fertig-accent: #d6e4f5;
+    --fertig-accent-deep: #b9d0ec;
+    --fertig-accent-ink: #0b2e59;
+    --fertig-accent-solid: #1a5fb4;
+    --fertig-r-xs: 2px;
+    --fertig-r-sm: 4px;
+    --fertig-r-md: 6px;
+    --fertig-r-lg: 8px;
+  }
+
+  /* Flat: no depth at all — shadows are removed and corners stay tight. */
+  :root[data-theme="flat"] {
+    color-scheme: light;
+    --fertig-bg: #fafafa;
+    --fertig-surface: #ffffff;
+    --fertig-surface-2: #f0f0f0;
+    --fertig-ink: #111111;
+    --fertig-ink-2: #3d3d3d;
+    --fertig-muted: #666666;
+    --fertig-muted-2: #9e9e9e;
+    --fertig-hairline: #e0e0e0;
+    --fertig-hairline-2: #eeeeee;
+    --fertig-pill-bg: #eeeeee;
+    --fertig-pill-bg-2: #e0e0e0;
+    --fertig-accent: #dbe7fd;
+    --fertig-accent-deep: #c2d7fb;
+    --fertig-accent-ink: #0b2e59;
+    --fertig-accent-solid: #1d4ed8;
+    --fertig-r-xs: 2px;
+    --fertig-r-sm: 2px;
+    --fertig-r-md: 4px;
+    --fertig-r-lg: 4px;
+    --fertig-shadow-1: none;
+    --fertig-shadow-2: none;
+    --fertig-shadow-3: none;
+  }
+
+  /* Elegant: charcoal and gold. */
+  :root[data-theme="elegant"] {
+    color-scheme: dark;
+    --fertig-bg: #141210;
+    --fertig-surface: #1d1a16;
+    --fertig-surface-2: #26221c;
+    --fertig-ink: #f2ede4;
+    --fertig-ink-2: #cfc6b8;
+    --fertig-muted: #a89e8c;
+    --fertig-muted-2: #726a5c;
+    --fertig-hairline: #3a342b;
+    --fertig-hairline-2: #2e2822;
+    --fertig-pill-bg: #26221c;
+    --fertig-pill-bg-2: #3a342b;
+    --fertig-accent: #3a3226;
+    --fertig-accent-deep: #4d4232;
+    --fertig-accent-ink: #f5eeda;
+    --fertig-accent-solid: #d4af37;
+  }
+
+  /* Sharp: every radius token is zero, pills included. */
+  :root[data-theme="sharp"] {
+    color-scheme: light;
+    --fertig-bg: #f5f5f5;
+    --fertig-surface: #ffffff;
+    --fertig-surface-2: #ececec;
+    --fertig-ink: #141414;
+    --fertig-ink-2: #3d3d3d;
+    --fertig-muted: #696969;
+    --fertig-muted-2: #a3a3a3;
+    --fertig-hairline: #d9d9d9;
+    --fertig-hairline-2: #e8e8e8;
+    --fertig-pill-bg: #e8e8e8;
+    --fertig-pill-bg-2: #d9d9d9;
+    --fertig-accent: #dbe4f0;
+    --fertig-accent-deep: #c3d2e8;
+    --fertig-accent-ink: #102a43;
+    --fertig-accent-solid: #1a5fb4;
+    --fertig-r-xs: 0;
+    --fertig-r-sm: 0;
+    --fertig-r-md: 0;
+    --fertig-r-lg: 0;
+    --fertig-r-pill: 0;
+  }
+
+  /* Win98, a little: classic gray, navy title-bar accent, square corners,
+     no shadows, and the period-appropriate fonts. */
+  :root[data-theme="windows-98"] {
+    color-scheme: light;
+    --fertig-bg: #c0c0c0;
+    --fertig-surface: #c0c0c0;
+    --fertig-surface-2: #ffffff;
+    --fertig-ink: #000000;
+    --fertig-ink-2: #1a1a1a;
+    --fertig-muted: #404040;
+    --fertig-muted-2: #707070;
+    --fertig-hairline: #808080;
+    --fertig-hairline-2: #dfdfdf;
+    --fertig-pill-bg: #c0c0c0;
+    --fertig-pill-bg-2: #b0b0b0;
+    --fertig-accent: #000080;
+    --fertig-accent-deep: #000080;
+    --fertig-accent-ink: #ffffff;
+    --fertig-accent-solid: #000080;
+    --fertig-r-xs: 0;
+    --fertig-r-sm: 0;
+    --fertig-r-md: 0;
+    --fertig-r-lg: 0;
+    --fertig-r-pill: 0;
+    --fertig-shadow-1: none;
+    --fertig-shadow-2: none;
+    --fertig-shadow-3: none;
+    --fertig-font-sans: Tahoma, "MS Sans Serif", "Segoe UI", sans-serif;
+    --fertig-font-mono: "Courier New", Courier, monospace;
+    --fertig-font-display: Tahoma, "MS Sans Serif", sans-serif;
   }
 }
