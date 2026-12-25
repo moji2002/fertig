@@ -15,27 +15,27 @@ const build = spawnSync('npm', ['run', 'site', '--silent'], {
 const read = file => readFileSync(path.join(root, file), 'utf8');
 const html = page => read(path.join('dist', page));
 
-test('every generated page uses the shared Sage shell and footer', () => {
+test('every generated page uses the shared fertig shell and footer', () => {
   assert.equal(build.status, 0, build.stderr || build.stdout);
   const footers = pages.map(page => {
-    const footer = html(page).match(/<footer class="sage-footer">[\s\S]*?<\/footer>/)?.[0];
-    assert.ok(footer, `${page} has no Sage footer`);
+    const footer = html(page).match(/<footer class="fertig-footer">[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, `${page} has no fertig footer`);
     return footer.replace(/\s+/g, ' ').trim();
   });
   assert.equal(new Set(footers).size, 1, 'generated footers have drifted apart');
 
   for (const page of pages.slice(1)) {
     const source = html(page);
-    assert.match(source, /<header class="sage-page-head">/, `${page} has no Sage page header`);
+    assert.match(source, /<header class="fertig-page-head">/, `${page} has no fertig page header`);
     assert.match(source, /<nav aria-label="Breadcrumb">/, `${page} has no breadcrumb`);
-    assert.match(source, /<h1 class="sage-page-head__title">/, `${page} has no page title`);
-    assert.match(source, /<p class="sage-page-head__intro">/, `${page} has no page introduction`);
+    assert.match(source, /<h1 class="fertig-page-head__title">/, `${page} has no page title`);
+    assert.match(source, /<p class="fertig-page-head__intro">/, `${page} has no page introduction`);
   }
 
   const layout = read('src/layouts/SiteLayout.astro');
   assert.match(layout, /fertig-classes\.css/);
-  assert.match(layout, /sage-theme/);
-  assert.match(layout, /sage-dark/);
+  assert.match(layout, /fertig-theme/);
+  assert.match(layout, /fertig-dark/);
 });
 
 test('documentation links to the visual catalogue instead of repeating it', () => {
@@ -46,20 +46,20 @@ test('documentation links to the visual catalogue instead of repeating it', () =
 test('catalogue filters hide cards and the initial count is accurate', () => {
   assert.equal(build.status, 0, build.stderr || build.stdout);
   const source = html('components.html');
-  const cards = (source.match(/class="sage-card sage-component-card"/g) || []).length;
+  const cards = (source.match(/class="fertig-card fertig-component-card"/g) || []).length;
   const initialCount = Number(source.match(/id="comp-count-num">(\d+)</)?.[1]);
   assert.equal(initialCount, cards, 'the catalogue count has drifted from its cards');
 
   const css = read('site.css');
-  assert.match(css, /\.sage-component-card\[hidden\][^{]*\{[^}]*display:\s*none/);
-  assert.match(css, /@media \(width <= 46rem\)[\s\S]*?\.sage-component-search-wrap\s*\{[^}]*flex-basis:\s*auto/);
-  assert.match(css, /@media \(width <= 46rem\)[\s\S]*?\.sage-component-filters\s*\{[^}]*overflow:\s*visible/);
+  assert.match(css, /\.fertig-component-card\[hidden\][^{]*\{[^}]*display:\s*none/);
+  assert.match(css, /@media \(width <= 46rem\)[\s\S]*?\.fertig-component-search-wrap\s*\{[^}]*flex-basis:\s*auto/);
+  assert.match(css, /@media \(width <= 46rem\)[\s\S]*?\.fertig-component-filters\s*\{[^}]*overflow:\s*visible/);
 });
 
 test('documentation code reflows and the CDN pin follows the package major', () => {
   const css = read('site.css');
   const source = read('src/pages/docs.astro');
-  assert.match(css, /\.sage-doc-section pre\s*\{[^}]*white-space:\s*pre-wrap;[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.fertig-doc-section pre\s*\{[^}]*white-space:\s*pre-wrap;[^}]*overflow-wrap:\s*anywhere/);
   assert.match(source, new RegExp(`https://cdn\\.jsdelivr\\.net/npm/fertig@${major}/fertig\\.min\\.css`));
 });
 
@@ -68,13 +68,13 @@ test('every catalogue component exposes a working copy action', () => {
   const source = html('components.html');
   const script = read('site.js');
   const css = read('site.css');
-  const cards = (source.match(/class="sage-card sage-component-card"/g) || []).length;
-  const snippets = (source.match(/class="sage-component-card__code"/g) || []).length;
+  const cards = (source.match(/class="fertig-card fertig-component-card"/g) || []).length;
+  const snippets = (source.match(/class="fertig-component-card__code"/g) || []).length;
   assert.equal(snippets, cards, 'every component card needs copyable markup');
-  assert.match(script, /document\.querySelectorAll\("\.sage-component-card__code"\)\.forEach/);
+  assert.match(script, /document\.querySelectorAll\("\.fertig-component-card__code"\)\.forEach/);
   assert.match(script, /navigator\.clipboard\.writeText\(code\.textContent\)/);
   assert.match(script, /button\.dataset\.copyComponent = ""/);
-  assert.match(css, /\.sage-component-copy\[data-copied\]/);
+  assert.match(css, /\.fertig-component-copy\[data-copied\]/);
 });
 
 test('every code example declares its language and uses one highlighter', () => {
@@ -82,14 +82,14 @@ test('every code example declares its language and uses one highlighter', () => 
   const script = read('site.js');
   let examples = 0;
   for (const page of pages) {
-    const blocks = [...html(page).matchAll(/<(?:pre\b[^>]*|div class="sage-component-card__code")>\s*<code\b([^>]*)>/g)];
+    const blocks = [...html(page).matchAll(/<(?:pre\b[^>]*|div class="fertig-component-card__code")>\s*<code\b([^>]*)>/g)];
     examples += blocks.length;
     blocks.forEach(([, attributes]) => {
       assert.match(attributes, /class="[^"]*language-[^"]+"/, `${page} has a code example without a language`);
     });
   }
   assert.ok(examples >= 70, 'the code example inventory unexpectedly shrank');
-  assert.match(script, /pre > code:not\(\[data-highlighted\]\), \.sage-component-card__code > code:not\(\[data-highlighted\]\)/);
+  assert.match(script, /pre > code:not\(\[data-highlighted\]\), \.fertig-component-card__code > code:not\(\[data-highlighted\]\)/);
   assert.equal((script.match(/hljs\.highlight(?:Element)?\(/g) || []).length, 1);
 });
 
@@ -98,7 +98,7 @@ test('the catalogue retains accessible form and list primitives', () => {
   assert.match(source, /data-name="checkbox radio switch toggle"/);
   assert.match(source, /<input type="checkbox" role="switch" checked> Email updates/);
   assert.match(source, /&lt;input type="checkbox" role="switch" checked&gt;/);
-  assert.match(source, /<div class="sage-field">[\s\S]*?<label[^>]*for="c-workspace"[\s\S]*?<div data-input-group>/);
+  assert.match(source, /<div class="fertig-field">[\s\S]*?<label[^>]*for="c-workspace"[\s\S]*?<div data-input-group>/);
   assert.match(source, /<input\b[^>]*\bdata-otp\b[^>]*>/);
   assert.match(source, /autocomplete="one-time-code"/);
   assert.match(source, /inputmode="numeric"/);
@@ -123,14 +123,14 @@ test('navigation, skip links, and social metadata remain intact', () => {
 
 test('catalogue search keeps a visible keyboard focus ring', () => {
   const css = read('site.css');
-  assert.doesNotMatch(css, /\.sage-component-search:focus\s*\{/);
-  assert.match(css, /\.sage-component-search:focus-visible\s*\{/);
-  assert.doesNotMatch(css, /\.sage-component-search:focus-visible\s*\{[^}]*outline:\s*none/);
+  assert.doesNotMatch(css, /\.fertig-component-search:focus\s*\{/);
+  assert.match(css, /\.fertig-component-search:focus-visible\s*\{/);
+  assert.doesNotMatch(css, /\.fertig-component-search:focus-visible\s*\{[^}]*outline:\s*none/);
 });
 
 test('the shared navigation uses aligned controls', () => {
   const css = read('site.css');
-  assert.match(css, /\.sage-sidebar__nav a\s*\{[^}]*display:\s*inline-flex;[^}]*align-items:\s*center/);
+  assert.match(css, /\.fertig-sidebar__nav a\s*\{[^}]*display:\s*inline-flex;[^}]*align-items:\s*center/);
 });
 
 test('block and catalogue previews keep usable code and dialog chrome', () => {
@@ -141,7 +141,7 @@ test('block and catalogue previews keep usable code and dialog chrome', () => {
   assert.match(css, /\.block-code > summary\s*\{[^}]*padding-inline-end:\s*6rem/);
   assert.match(css, /\.block-code > button\s*\{[^}]*inset-block-start:\s*\.3rem/);
   assert.match(css, /\.block-code pre\s*\{[^}]*white-space:\s*pre-wrap;[^}]*overflow-wrap:\s*anywhere/);
-  assert.match(css, /\.sage-component-card__code code\s*\{[^}]*min-width:\s*0;[^}]*white-space:\s*pre-wrap;[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.fertig-component-card__code code\s*\{[^}]*min-width:\s*0;[^}]*white-space:\s*pre-wrap;[^}]*overflow-wrap:\s*anywhere/);
 });
 
 test('catalogue and block dialog examples have accessible names', () => {
@@ -167,13 +167,13 @@ test('the landing page keeps its dialog example escaped and sandboxed', () => {
   assert.match(preview, /title="Live rendered HTML preview"/);
   assert.match(preview, /\ssandbox="allow-same-origin"/);
   assert.doesNotMatch(preview, /allow-scripts/);
-  assert.match(script, /editor\.closest\("\.sage-workbench"\)/);
+  assert.match(script, /editor\.closest\("\.fertig-workbench"\)/);
   assert.match(script, /preview\.srcdoc =/);
   assert.match(script, /Content-Security-Policy/);
   assert.match(script, /const idleStages = \["<\/hgroup>", "<\/section>", "<\/table>"\]/);
-  assert.match(css, /\.sage-workbench__editor-stack\[data-highlighted\] \.sage-workbench__input/);
-  assert.match(css, /\.sage-workbench__screen/);
-  assert.match(css, /\.sage-proof/);
+  assert.match(css, /\.fertig-workbench__editor-stack\[data-highlighted\] \.fertig-workbench__input/);
+  assert.match(css, /\.fertig-workbench__screen/);
+  assert.match(css, /\.fertig-proof/);
 });
 
 test('block copy markup removes Astro development metadata', () => {
@@ -188,7 +188,7 @@ test('block copy markup removes Astro development metadata', () => {
 
 test('the catalogue teaches complete keyboard-operable tabs', () => {
   const source = read('src/pages/components.astro');
-  const sample = source.match(/<!-- Tabs -->[\s\S]*?<div class="sage-component-card__code"><code\b[^>]*>([\s\S]*?)<\/code>/)?.[1];
+  const sample = source.match(/<!-- Tabs -->[\s\S]*?<div class="fertig-component-card__code"><code\b[^>]*>([\s\S]*?)<\/code>/)?.[1];
   assert.ok(sample, 'the Tabs code sample is missing');
   assert.match(sample, /aria-controls=/);
   assert.match(sample, /role="tabpanel"/);
@@ -201,18 +201,17 @@ test('the catalogue teaches complete keyboard-operable tabs', () => {
   assert.match(script, /event\.key === "End"/);
 });
 
-test('the theme and token controls use only the Sage contract', () => {
+test('the theme and token controls use only the fertig contract', () => {
   const topbar = read('src/components/SiteTopbar.astro');
   const playground = read('src/pages/playground.astro');
   const script = read('site.js');
-  assert.match(topbar, /sage-light/);
-  assert.match(topbar, /sage-dark/);
-  assert.match(playground, /value="sage-light"/);
-  assert.match(playground, /value="sage-dark"/);
+  assert.match(topbar, /fertig-light/);
+  assert.match(topbar, /fertig-dark/);
+  assert.match(playground, /value="fertig-light"/);
+  assert.match(playground, /value="fertig-dark"/);
   assert.doesNotMatch(playground, /value="(?:dark|light|forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)"/);
-  assert.match(script, /STORAGE_KEY = "sage-theme"/);
-  assert.match(script, /--sage-accent-solid/);
-  assert.match(script, /--sage-r-sm/);
-  assert.doesNotMatch(script, /--fertig-/);
+  assert.match(script, /STORAGE_KEY = "fertig-theme"/);
+  assert.match(script, /--fertig-accent-solid/);
+  assert.match(script, /--fertig-r-sm/);
   assert.doesNotMatch(script, /data-accent/);
 });

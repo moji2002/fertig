@@ -6,13 +6,13 @@ interface Props {
 const { active } = Astro.props;
 ---
 
-<aside class="sage-sidebar">
-  <a class="sage-sidebar__brand" href="index.html" aria-current={active === "index" ? "page" : undefined}>
-    <img src="favicon.svg" alt="" width="20" height="20" class="sage-sidebar__mark" />
+<aside class="fertig-sidebar">
+  <a class="fertig-sidebar__brand" href="index.html" aria-current={active === "index" ? "page" : undefined}>
+    <img src="favicon.svg" alt="" width="20" height="20" class="fertig-sidebar__mark" />
     <span>fertig</span>
   </a>
   <nav aria-label="Primary">
-    <ul class="sage-sidebar__nav">
+    <ul class="fertig-sidebar__nav">
       <li><a href="index.html#customize" aria-current={active === "customize" ? "page" : undefined}>Customise</a></li>
       <li><a href="docs.html" aria-current={active === "docs" ? "page" : undefined}>Docs</a></li>
       <li><a href="components.html" aria-current={active === "components" ? "page" : undefined}>Components</a></li>
@@ -20,7 +20,7 @@ const { active } = Astro.props;
       <li><a href="blocks.html" aria-current={active === "blocks" ? "page" : undefined}>Blocks</a></li>
     </ul>
   </nav>
-  <a class="sage-sidebar__github" href="https://github.com/moji2002/fertig">
+  <a class="fertig-sidebar__github" href="https://github.com/moji2002/fertig">
     GitHub<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg>
   </a>
 </aside>

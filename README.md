@@ -3,11 +3,11 @@
 [![minified size](https://img.shields.io/bundlephobia/min/fertig?label=minified&cacheSeconds=86400)](https://bundlephobia.com/package/fertig)
 [![min+gzip size](https://img.shields.io/bundlephobia/minzip/fertig?label=min%2Bgzip&cacheSeconds=86400)](https://bundlephobia.com/package/fertig)
 
-A Sage-inspired plain-CSS interface system for semantic HTML. Link one file and
+A fertig plain-CSS interface system for semantic HTML. Link one file and
 write ordinary markup; fertig styles typography, forms, tables, dialogs,
 popovers, navigation, feedback, and common layout patterns.
 
-**42.7 KB raw · 9.1 KB gzipped · no build step · no dependencies · no JavaScript.**
+**43.7 KB raw · 9.1 KB gzipped · no build step · no dependencies · no JavaScript.**
 
 ## Use
 
@@ -61,19 +61,19 @@ when a component needs additional behavior or anatomy:
 </section>
 ```
 
-## Optional Sage classes
+## Optional fertig classes
 
 Load `fertig-classes.css` when class-based markup is more convenient. The layer
-includes `.sage-btn`, `.sage-icon-btn`, `.sage-pill`, `.sage-input`,
-`.sage-field`, `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`,
-`.sage-tabs`, and `.sage-table`. The layer also carries syntax highlighting
+includes `.fertig-btn`, `.fertig-icon-btn`, `.fertig-pill`, `.fertig-input`,
+`.fertig-field`, `.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`,
+`.fertig-tabs`, and `.fertig-table`. The layer also carries syntax highlighting
 for hljs and Prism token classes, since highlighting requires classes from a
 highlighter anyway.
 
 ```html
-<button class="sage-btn sage-btn--primary">Save</button>
-<span class="sage-pill sage-pill--pos">Active</span>
-<div class="sage-card">Content</div>
+<button class="fertig-btn fertig-btn--primary">Save</button>
+<span class="fertig-pill fertig-pill--pos">Active</span>
+<div class="fertig-card">Content</div>
 ```
 
 ## Utilities with Tailwind
@@ -95,22 +95,22 @@ fertig's `@layer fertig, fertig-a11y` and wins the cascade:
 ## Themes and tokens
 
 The base follows the operating system color scheme. Load `fertig-themes.css`
-and set `data-theme="sage-light"` or `data-theme="sage-dark"` on `<html>` for an
+and set `data-theme="fertig-light"` or `data-theme="fertig-dark"` on `<html>` for an
 explicit choice. No legacy named themes or token aliases are included.
 
-Override Sage tokens in your own unlayered CSS:
+Override fertig tokens in your own unlayered CSS:
 
 ```css
 :root {
-  --sage-accent-solid: #5b6a3e;
-  --sage-r-sm: 8px;
-  --sage-content-width: 72rem;
+  --fertig-accent-solid: #5b6a3e;
+  --fertig-r-sm: 8px;
+  --fertig-content-width: 72rem;
 }
 ```
 
-The main tokens are `--sage-bg`, `--sage-surface`, `--sage-ink`, `--sage-muted`,
-`--sage-accent-solid`, `--sage-focus-ring`, `--sage-r-sm`, `--sage-r-md`,
-`--sage-r-lg`, and `--sage-r-pill`.
+The main tokens are `--fertig-bg`, `--fertig-surface`, `--fertig-ink`, `--fertig-muted`,
+`--fertig-accent-solid`, `--fertig-focus-ring`, `--fertig-r-sm`, `--fertig-r-md`,
+`--fertig-r-lg`, and `--fertig-r-pill`.
 
 ## Development
 
@@ -123,7 +123,7 @@ npm run check:package
 ```
 
 The package publishes all six CSS outputs, this README, and the MIT license.
-The Astro documentation site uses the same Sage tokens, semantic hooks, and
+The Astro documentation site uses the same fertig tokens, semantic hooks, and
 optional classes as the published package.
 
 ## License

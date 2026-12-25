@@ -3,18 +3,18 @@
    Everything here is delegated from the document, so the markup stays free of
    event attributes and the pages work with a strict Content-Security-Policy. */
 
-/* The only public schemes are the two explicit Sage color schemes. */
-const BASE_THEMES = ["sage-light", "sage-dark"];
+/* The only public schemes are the two explicit fertig color schemes. */
+const BASE_THEMES = ["fertig-light", "fertig-dark"];
 const THEME_LABELS = {
-  "sage-light": "Sage light",
-  "sage-dark": "Sage dark",
+  "fertig-light": "fertig light",
+  "fertig-dark": "fertig dark",
 };
-const STORAGE_KEY = "sage-theme";
+const STORAGE_KEY = "fertig-theme";
 const currentTheme = () => {
   const theme = document.documentElement.dataset.theme;
-  return BASE_THEMES.includes(theme) ? theme : "sage-dark";
+  return BASE_THEMES.includes(theme) ? theme : "fertig-dark";
 };
-const isDarkTheme = () => currentTheme() === "sage-dark";
+const isDarkTheme = () => currentTheme() === "fertig-dark";
 const themeButton = document.querySelector("[data-theme-toggle]");
 
 const syncThemeMenu = () => {
@@ -23,7 +23,7 @@ const syncThemeMenu = () => {
     button.setAttribute("aria-checked", String(button.dataset.themePick === theme));
   });
   const themeColor = document.getElementById("theme-color");
-  if (themeColor) themeColor.content = theme === "sage-light" ? "#f4f4f3" : "#1a1c19";
+  if (themeColor) themeColor.content = theme === "fertig-light" ? "#f4f4f3" : "#1a1c19";
   if (themeButton) {
     const label = THEME_LABELS[theme];
     themeButton.setAttribute("aria-label", label
@@ -85,7 +85,7 @@ const highlightCode = (code, source = code.textContent, language = codeLanguage(
 
 addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(
-    "pre > code:not([data-highlighted]), .sage-component-card__code > code:not([data-highlighted])",
+    "pre > code:not([data-highlighted]), .fertig-component-card__code > code:not([data-highlighted])",
   ).forEach(code => highlightCode(code));
 });
 
@@ -93,16 +93,16 @@ addEventListener("DOMContentLoaded", () => {
    button lives in the card header while its source remains a plain code block,
    so the catalogue is still useful if Clipboard access is unavailable. */
 addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".sage-component-card__code").forEach(block => {
-    const card = block.closest(".sage-component-card");
-    const head = card?.querySelector(".sage-component-card__head");
+  document.querySelectorAll(".fertig-component-card__code").forEach(block => {
+    const card = block.closest(".fertig-component-card");
+    const head = card?.querySelector(".fertig-component-card__head");
     const code = block.querySelector(":scope > code");
     if (!head || !code || head.querySelector("[data-copy-component]")) return;
 
     const name = head.querySelector("h3")?.textContent.trim() || "component";
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "sage-btn sage-btn--sm sage-component-copy";
+    button.className = "fertig-btn fertig-btn--sm fertig-component-copy";
     button.dataset.copyComponent = "";
     button.textContent = "Copy";
     button.setAttribute("aria-label", `Copy ${name} markup`);
@@ -206,7 +206,7 @@ addEventListener("DOMContentLoaded", () => {
   const idleStages = ["</hgroup>", "</section>", "</table>"]
     .map(stageThrough)
     .concat(initialMarkup);
-  const workbench = editor.closest(".sage-workbench");
+  const workbench = editor.closest(".fertig-workbench");
   let idleTimer = 0;
   let idleObserver;
   let idleStopped = false;
@@ -352,7 +352,7 @@ addEventListener("DOMContentLoaded", () => {
   byId.forEach((_, el) => io.observe(el));
 });
 
-/* The homepage token preview edits the same Sage tokens consumers use. */
+/* The homepage token preview edits the same fertig tokens consumers use. */
 addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("tune");
   if (!form) return;
@@ -388,12 +388,12 @@ addEventListener("DOMContentLoaded", () => {
     const page = dark ? "#1a1c19" : "#f4f4f3";
     const surface = dark ? "#232620" : "#ffffff";
 
-    preview.style.setProperty("--sage-accent-solid", accentValue);
-    preview.style.setProperty("--sage-r-sm", `${radiusValue}px`);
+    preview.style.setProperty("--fertig-accent-solid", accentValue);
+    preview.style.setProperty("--fertig-r-sm", `${radiusValue}px`);
     $("o-accent").textContent = accentValue;
     $("o-r").textContent = `${radiusValue}px`;
 
-    const css = `:root {\n  --sage-accent-solid: ${accentValue};\n  --sage-r-sm: ${radiusValue}px;\n}`;
+    const css = `:root {\n  --fertig-accent-solid: ${accentValue};\n  --fertig-r-sm: ${radiusValue}px;\n}`;
     out.textContent = css;
     highlightCode(out, css, "css");
 
@@ -536,7 +536,7 @@ addEventListener("DOMContentLoaded", () => {
     const origins = [...new Set(sheets.map(sheet => sheet.origin))].join(" ");
     const policy = `default-src 'none'; style-src 'unsafe-inline' ${origins}; form-action 'none'; base-uri 'none'`;
     preview.srcdoc = `<!doctype html>
-<html data-theme="${themeSelect?.value || "sage-dark"}">
+<html data-theme="${themeSelect?.value || "fertig-dark"}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -567,7 +567,7 @@ addEventListener("DOMContentLoaded", () => {
     cssEditor.value = initialCss;
     if (classesToggle) classesToggle.checked = false;
     if (themesToggle) themesToggle.checked = false;
-    if (themeSelect) themeSelect.value = "sage-dark";
+    if (themeSelect) themeSelect.value = "fertig-dark";
     update();
   });
 

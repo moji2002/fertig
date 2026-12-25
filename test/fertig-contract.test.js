@@ -8,24 +8,21 @@ const base = readFileSync(path.join(root, 'fertig.css'), 'utf8');
 const classes = readFileSync(path.join(root, 'fertig-classes.css'), 'utf8');
 const themes = readFileSync(path.join(root, 'fertig-themes.css'), 'utf8');
 
-test('Sage tokens replace the old visual contract', () => {
-  assert.match(base, /--sage-bg:\s*light-dark\(#f4f4f3, #1a1c19\)/);
-  assert.match(base, /--sage-surface:\s*light-dark\(#ffffff, #232620\)/);
-  assert.match(base, /--sage-accent-solid:\s*light-dark\(#5b6a3e, #8aa05a\)/);
-  assert.match(base, /--sage-muted:\s*light-dark\(#6f6f6f, #999790\)/);
-  assert.doesNotMatch(base, /--fertig-/);
+test('fertig tokens replace the old visual contract', () => {
+  assert.match(base, /--fertig-bg:\s*light-dark\(#f4f4f3, #1a1c19\)/);
+  assert.match(base, /--fertig-surface:\s*light-dark\(#ffffff, #232620\)/);
+  assert.match(base, /--fertig-accent-solid:\s*light-dark\(#5b6a3e, #8aa05a\)/);
+  assert.match(base, /--fertig-muted:\s*light-dark\(#6f6f6f, #999790\)/);
   assert.doesNotMatch(base, /\[data-accent=/);
-  assert.doesNotMatch(classes, /--fertig-/);
-  assert.doesNotMatch(themes, /--fertig-/);
   assert.doesNotMatch(themes, /data-theme=["']?(?:forest|aqua|retro|coffee|night|cyberpunk|synthwave|blossom)/);
 });
 
 test('the new class and theme entry points exist', () => {
-  assert.match(classes, /\.sage-btn\s*\{/);
-  assert.match(classes, /\.sage-btn--primary\s*\{/);
-  assert.match(classes, /\.sage-pill\s*\{/);
-  assert.match(themes, /data-theme="sage-light"/);
-  assert.match(themes, /data-theme="sage-dark"/);
+  assert.match(classes, /\.fertig-btn\s*\{/);
+  assert.match(classes, /\.fertig-btn--primary\s*\{/);
+  assert.match(classes, /\.fertig-pill\s*\{/);
+  assert.match(themes, /data-theme="fertig-light"/);
+  assert.match(themes, /data-theme="fertig-dark"/);
 });
 
 const rgb = hex => {
@@ -43,7 +40,7 @@ const contrast = (a, b) => {
   return (high + 0.05) / (low + 0.05);
 };
 
-test('Sage semantic color pairs clear WCAG AA', () => {
+test('fertig semantic color pairs clear WCAG AA', () => {
   const pairs = [
     ['#0a0a0a', '#f4f4f3'],
     ['#6f6f6f', '#f4f4f3'],
@@ -78,13 +75,13 @@ test('v7 classless component hooks are present', () => {
 
 test('the classes layer no longer ships utility classes', () => {
   for (const utility of [
-    '.sage-row', '.sage-grid', '.sage-flex', '.sage-gap-', '.sage-items-',
-    '.sage-justify-', '.sage-mx-auto', '.sage-ms-auto', '.sage-me-auto',
-    '.sage-w-full', '.sage-max-w-prose', '.sage-hidden', '.sage-muted',
-    '.sage-center', '.sage-wide',
+    '.fertig-row', '.fertig-grid', '.fertig-flex', '.fertig-gap-', '.fertig-items-',
+    '.fertig-justify-', '.fertig-mx-auto', '.fertig-ms-auto', '.fertig-me-auto',
+    '.fertig-w-full', '.fertig-max-w-prose', '.fertig-hidden', '.fertig-muted',
+    '.fertig-center', '.fertig-wide',
   ]) {
     assert.ok(!classes.includes(utility), `utility ${utility} must be removed`);
   }
-  assert.match(classes, /\.sage-btn\s*\{/);
-  assert.match(classes, /\.sage-card\s*\{/);
+  assert.match(classes, /\.fertig-btn\s*\{/);
+  assert.match(classes, /\.fertig-card\s*\{/);
 });

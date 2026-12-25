@@ -1,18 +1,18 @@
 ---
 const themes = [
-  ["sage-light", "Sage light"],
-  ["sage-dark", "Sage dark"],
+  ["fertig-light", "fertig light"],
+  ["fertig-dark", "fertig dark"],
 ] as const;
 ---
 
-<header class="sage-topbar">
-  <div class="sage-topbar__context">
-    <span class="sage-sc">PLAIN CSS / SAGE</span>
+<header class="fertig-topbar">
+  <div class="fertig-topbar__context">
+    <span class="fertig-sc">PLAIN CSS / FERTIG</span>
   </div>
-  <div class="sage-theme-control">
+  <div class="fertig-theme-control">
     <button
       type="button"
-      class="sage-btn sage-btn--outline sage-theme-toggle"
+      class="fertig-btn fertig-btn--outline fertig-theme-toggle"
       data-theme-toggle
       popovertarget="theme-menu"
       aria-haspopup="menu"
@@ -21,12 +21,12 @@ const themes = [
     >
       <svg class="icon" aria-hidden="true"><use href="icons.svg#palette"></use></svg>
       <span>Theme</span>
-      <i class="sage-theme-swatch" aria-hidden="true"></i>
+      <i class="fertig-theme-swatch" aria-hidden="true"></i>
     </button>
-    <div id="theme-menu" class="sage-theme-menu" popover="auto" role="menu" aria-label="Colour themes">
+    <div id="theme-menu" class="fertig-theme-menu" popover="auto" role="menu" aria-label="Colour themes">
       {themes.map(([value, label]) => (
-        <button type="button" class="sage-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={value}>
-          <i class={`sage-theme-swatch sage-theme-swatch--${value}`} aria-hidden="true"></i>
+        <button type="button" class="fertig-theme-option" role="menuitemradio" aria-checked="false" data-theme-pick={value}>
+          <i class={`fertig-theme-swatch fertig-theme-swatch--${value}`} aria-hidden="true"></i>
           <span>{label}</span>
           <svg class="icon" aria-hidden="true"><use href="icons.svg#check"></use></svg>
         </button>

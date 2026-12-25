@@ -62,14 +62,14 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       try {
-        const savedTheme = localStorage.getItem("sage-theme");
+        const savedTheme = localStorage.getItem("fertig-theme");
         document.documentElement.dataset.theme =
-          savedTheme === "sage-light" || savedTheme === "sage-dark" ? savedTheme : "sage-dark";
+          savedTheme === "fertig-light" || savedTheme === "fertig-dark" ? savedTheme : "fertig-dark";
       } catch {
-        document.documentElement.dataset.theme = "sage-dark";
+        document.documentElement.dataset.theme = "fertig-dark";
       }
       document.getElementById("theme-color").content =
-        document.documentElement.dataset.theme === "sage-light" ? "#f4f4f3" : "#1a1c19";
+        document.documentElement.dataset.theme === "fertig-light" ? "#f4f4f3" : "#1a1c19";
     </script>
     <link rel="stylesheet" href={`fertig.css?v=${site.hashes.fertig}`} />
     <link rel="stylesheet" href={`fertig-classes.css?v=${site.hashes.classes}`} />
@@ -82,9 +82,9 @@ const canonicalUrl = `https://moji2002.github.io/fertig/${canonical}`;
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <div class="sage-app">
+    <div class="fertig-app">
       <SiteNav active={active} />
-      <div class="sage-app__main">
+      <div class="fertig-app__main">
         <SiteTopbar />
         {pageTitle && pageIntro && <PageHeader title={pageTitle} intro={pageIntro} />}
         <slot />

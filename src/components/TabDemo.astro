@@ -9,11 +9,11 @@ const { prefix, labels, label } = Astro.props;
 ---
 
 <div>
-  <div class="sage-tabs" role="tablist" aria-label={label}>
+  <div class="fertig-tabs" role="tablist" aria-label={label}>
     {labels.map((text, index) => (
       <button
         type="button"
-        class="sage-tab"
+        class="fertig-tab"
         role="tab"
         id={`${prefix}-tab-${index + 1}`}
         aria-controls={`${prefix}-panel-${index + 1}`}

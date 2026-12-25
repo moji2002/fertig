@@ -104,46 +104,46 @@ const schema = {
   langs={["bash"]}
   schema={schema}
 >
-<main id="main-content" class="sage-page">
-<header class="sage-hero">
-  <div class="sage-hero__grid">
-    <div class="sage-hero__copy">
-      <a class="sage-btn sage-btn--ghost sage-btn--sm sage-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
+<main id="main-content" class="fertig-page">
+<header class="fertig-hero">
+  <div class="fertig-hero__grid">
+    <div class="fertig-hero__copy">
+      <a class="fertig-btn fertig-btn--ghost fertig-btn--sm fertig-hero__release" href={`https://www.npmjs.com/package/fertig/v/${site.version}`}>
         Version {site.version} is out
       </a>
-      <p class="sage-sc">FERTIG / PLAIN CSS</p>
-      <h1>Write HTML.<br />It comes out <span class="sage-hero__accent">finished.</span></h1>
-      <p class="sage-lede">A clean Sage-inspired interface system for semantic HTML.
+      <p class="fertig-sc">FERTIG / PLAIN CSS</p>
+      <h1>Write HTML.<br />It comes out <span class="fertig-hero__accent">finished.</span></h1>
+      <p class="fertig-lede">A clean fertig interface system for semantic HTML.
         Forms, data views, dialogs, and popovers arrive finished from one
         stylesheet — no runtime, no build step.</p>
-      <p class="sage-actions">
-        <a class="sage-btn sage-btn--primary" href="docs.html">Start building</a>
-        <a class="sage-btn sage-btn--outline" href="components.html">Browse components</a>
+      <p class="fertig-actions">
+        <a class="fertig-btn fertig-btn--primary" href="docs.html">Start building</a>
+        <a class="fertig-btn fertig-btn--outline" href="components.html">Browse components</a>
       </p>
-      <div class="sage-hero__install" aria-label="Install from npm">
+      <div class="fertig-hero__install" aria-label="Install from npm">
         <span>Terminal</span>
         <code>npm install fertig</code>
       </div>
     </div>
 
-    <div class="sage-workbench" aria-label="Plain HTML transformed into a finished interface">
-      <div class="sage-workbench__chrome">
-        <span class="sage-workbench__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="sage-workbench__filename">invoice.html</span>
-        <span class="sage-workbench__status"><i aria-hidden="true"></i>Live preview</span>
+    <div class="fertig-workbench" aria-label="Plain HTML transformed into a finished interface">
+      <div class="fertig-workbench__chrome">
+        <span class="fertig-workbench__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="fertig-workbench__filename">invoice.html</span>
+        <span class="fertig-workbench__status"><i aria-hidden="true"></i>Live preview</span>
       </div>
-      <div class="sage-workbench__screen">
-        <div class="sage-workbench__editor">
-          <div class="sage-workbench__bar">
+      <div class="fertig-workbench__screen">
+        <div class="fertig-workbench__editor">
+          <div class="fertig-workbench__bar">
             <label for="hero-editor">HTML in</label>
             <button type="button" data-hero-reset>Reset</button>
           </div>
           <span id="hero-editor-help" class="sr-only">Edit the HTML to update the preview beside it.</span>
-          <div class="sage-workbench__editor-stack" data-hero-editor-stack>
-            <pre class="sage-workbench__highlight" aria-hidden="true"><code class="language-html" data-hero-highlight data-highlighted></code></pre>
+          <div class="fertig-workbench__editor-stack" data-hero-editor-stack>
+            <pre class="fertig-workbench__highlight" aria-hidden="true"><code class="language-html" data-hero-highlight data-highlighted></code></pre>
             <textarea
               id="hero-editor"
-              class="sage-workbench__input"
+              class="fertig-workbench__input"
               data-hero-editor
               aria-describedby="hero-editor-help"
               autocomplete="off"
@@ -154,9 +154,9 @@ const schema = {
           </div>
         </div>
         <div>
-          <div class="sage-workbench__bar"><strong>Preview</strong><span>fertig.css</span></div>
+          <div class="fertig-workbench__bar"><strong>Preview</strong><span>fertig.css</span></div>
           <iframe
-            class="sage-workbench__preview"
+            class="fertig-workbench__preview"
             data-hero-preview
             data-stylesheet={`fertig.css?v=${site.hashes.fertig}`}
             data-themesheet={`fertig-themes.css?v=${site.hashes.themes}`}
@@ -166,11 +166,11 @@ const schema = {
           ></iframe>
         </div>
       </div>
-      <p class="sage-workbench__caption"><span>Edit HTML</span><span aria-hidden="true">→</span><span>Preview instantly</span></p>
+      <p class="fertig-workbench__caption"><span>Edit HTML</span><span aria-hidden="true">→</span><span>Preview instantly</span></p>
     </div>
   </div>
 
-  <dl class="sage-proof">
+  <dl class="fertig-proof">
     <div><dt>9.1 KB</dt><dd>gzipped</dd></div>
     <div><dt>0</dt><dd>JavaScript</dd></div>
     <div><dt>0</dt><dd>dependencies</dd></div>
@@ -178,19 +178,19 @@ const schema = {
   </dl>
 </header>
 
-<section class="sage-landing-section sage-landing-section--showcase">
-  <p class="sage-sc">01 — Live system</p>
+<section class="fertig-landing-section fertig-landing-section--showcase">
+  <p class="fertig-sc">01 — Live system</p>
   <h2>A finished UI, from one file.</h2>
   <p>Try a category. Every control is real semantic HTML styled
     by the same file you came here to download.</p>
-  <div class="sage-tabs sage-showcase__tabs" role="tablist" aria-label="Showcase">
-    <button type="button" class="sage-tab" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
-    <button type="button" class="sage-tab" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
-    <button type="button" class="sage-tab" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
+  <div class="fertig-tabs fertig-showcase__tabs" role="tablist" aria-label="Showcase">
+    <button type="button" class="fertig-tab" role="tab" aria-selected="true" aria-controls="s-form" id="tab-form" tabindex="0">Forms</button>
+    <button type="button" class="fertig-tab" role="tab" aria-selected="false" aria-controls="s-data" id="tab-data" tabindex="-1">Data</button>
+    <button type="button" class="fertig-tab" role="tab" aria-selected="false" aria-controls="s-feedback" id="tab-feedback" tabindex="-1">Feedback</button>
   </div>
 
-  <div class="sage-stage" id="stage">
-    <div class="sage-stage__panel" id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
+  <div class="fertig-stage" id="stage">
+    <div class="fertig-stage__panel" id="s-form" role="tabpanel" aria-labelledby="tab-form" data-grid>
       <div data-card>
         <header>Sign in</header>
         <form>
@@ -243,7 +243,7 @@ const schema = {
       </div>
     </div>
 
-    <div class="sage-stage__panel" id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
+    <div class="fertig-stage__panel" id="s-data" role="tabpanel" aria-labelledby="tab-data" data-grid hidden>
       <div data-card><header>Outstanding</header><h3>$48,200</h3><footer>12 invoices</footer></div>
       <aside data-tone="err" style="margin:0"><header>Overdue</header><h3>$9,400</h3><footer>3 invoices</footer></aside>
       <aside data-tone="ok" style="margin:0"><header>Collected</header><h3>94%</h3><footer>up from 91%</footer></aside>
@@ -262,7 +262,7 @@ const schema = {
       </div>
     </div>
 
-    <div class="sage-stage__panel" id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
+    <div class="fertig-stage__panel" id="s-feedback" role="tabpanel" aria-labelledby="tab-feedback" data-grid hidden>
       <div data-card>
         <header>Alerts</header>
         <aside data-tone="ok" style="margin:0"><strong>Payment received.</strong> INV-0232 is settled.</aside>
@@ -283,8 +283,8 @@ const schema = {
   </div>
 </section>
 
-  <section class="sage-landing-section" id="nojs">
-    <p class="sage-sc">02 — Native behaviour</p>
+  <section class="fertig-landing-section" id="nojs">
+    <p class="fertig-sc">02 — Native behaviour</p>
     <h2>No runtime. Real behaviour.</h2>
     <p>fertig uses the browser features you already ship —
       <code>popover</code>, <code>command</code>, anchor positioning — so
@@ -307,8 +307,8 @@ const schema = {
       <a href="docs.html#tabs">the docs</a>.</small></p>
   </section>
 
-  <section class="sage-landing-section sage-landing-section--quiet" id="why">
-    <p class="sage-sc">03 — Design principles</p>
+  <section class="fertig-landing-section fertig-landing-section--quiet" id="why">
+    <p class="fertig-sc">03 — Design principles</p>
     <h2>Small enough to forget. Finished enough to ship.</h2>
     <p>Most are either too plain to ship or too heavy to justify. fertig
       sits between them: opinionated enough to look finished, small enough
@@ -323,7 +323,7 @@ const schema = {
       </div>
       <div>
         <h3><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Classless</h3>
-        <p>Semantic tags are styled directly. Optional <code>.sage-*</code>
+        <p>Semantic tags are styled directly. Optional <code>.fertig-*</code>
           classes and a compact set of layout utilities exist if you want
           them — you can ignore every one and the page still looks finished.</p>
       </div>
@@ -349,8 +349,8 @@ const schema = {
     </div>
   </section>
 
-  <section class="sage-landing-section" id="components">
-    <p class="sage-sc">04 — Component layer</p>
+  <section class="fertig-landing-section" id="components">
+    <p class="fertig-sc">04 — Component layer</p>
     <h2>Modern primitives. Still just HTML.</h2>
     <p>Compound fields, selectable lists, surfaces, items, and avatars use
       native elements and ARIA as their API. The result feels like a UI kit
@@ -404,31 +404,31 @@ const schema = {
     <p><a href="components.html">Explore the full component catalogue →</a></p>
   </section>
 
-  <section class="sage-landing-section sage-landing-section--quiet" id="customize">
-    <p class="sage-sc">05 — Your system</p>
+  <section class="fertig-landing-section fertig-landing-section--quiet" id="customize">
+    <p class="fertig-sc">05 — Your system</p>
     <h2>Tune the system, not every component.</h2>
     <p>Move a few tokens and the live panel follows. Contrast is
       measured as you go, so the result stays usable in both schemes.</p>
 
     <div data-grid>
-      <form class="sage-token-controls" id="tune" aria-label="Token controls">
-        <p class="sage-sc">Accent</p>
+      <form class="fertig-token-controls" id="tune" aria-label="Token controls">
+        <p class="fertig-sc">Accent</p>
         <label for="t-accent">Solid accent <output for="t-accent" id="o-accent">#5b6a3e</output></label>
         <input id="t-accent" type="color" value="#5b6a3e">
 
-        <p class="sage-sc">Shape</p>
+        <p class="fertig-sc">Shape</p>
         <label for="t-r">Control radius <output for="t-r" id="o-r">8px</output></label>
         <input id="t-r" type="range" min="0" max="16" step="1" value="8">
 
         <p data-row>
           <button type="button" id="t-reset" data-variant="ghost">Reset</button>
-          <button type="button" id="t-copy" class="sage-btn sage-btn--primary">Copy the CSS</button>
+          <button type="button" id="t-copy" class="fertig-btn fertig-btn--primary">Copy the CSS</button>
         </p>
       </form>
 
-      <div class="sage-token-preview" id="t-preview">
-        <div class="sage-token-preview__bar"><span>Live tokens</span><span class="sage-pill">Sage</span></div>
-        <div class="sage-token-preview__controls">
+      <div class="fertig-token-preview" id="t-preview">
+        <div class="fertig-token-preview__bar"><span>Live tokens</span><span class="fertig-pill">fertig</span></div>
+        <div class="fertig-token-preview__controls">
           <hgroup>
             <h3>Invoices</h3>
             <p>Three overdue, two awaiting approval.</p>
@@ -444,21 +444,21 @@ const schema = {
           <p><a href="#customize">A link, in the accent</a></p>
           <progress value="0.4"></progress>
         </div>
-        <div class="sage-token-preview__output">
+        <div class="fertig-token-preview__output">
           <pre><code id="t-css" class="language-css"></code></pre>
         </div>
-        <p class="sage-token-preview__verdict" id="t-contrast" role="status" aria-live="polite"></p>
+        <p class="fertig-token-preview__verdict" id="t-contrast" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
-  <section class="sage-landing-section" id="questions">
-    <p class="sage-sc">06 — Questions</p>
+  <section class="fertig-landing-section" id="questions">
+    <p class="fertig-sc">06 — Questions</p>
     <div>
       <details>
         <summary>Does it really need no classes?</summary>
         <p>None. Every element in the semantic set is styled by its tag. The
-          optional <code>.sage-*</code> classes and the layout utilities are
+          optional <code>.fertig-*</code> classes and the layout utilities are
           there for the cases where HTML has no element for what you mean — a
           row of buttons, a card — and you can build a whole site without
           touching them.</p>
@@ -467,9 +467,9 @@ const schema = {
         <summary>How do I override something?</summary>
         <p>Write ordinary CSS. The sheet lives in <code>@layer fertig</code>,
           so any unlayered rule of yours wins regardless of specificity. Most
-          customisation is a token: set <code>--sage-accent-solid</code> for
-          the accent, <code>--sage-content-width</code> for the content
-          column, <code>--sage-font-sans</code> for the type.</p>
+          customisation is a token: set <code>--fertig-accent-solid</code> for
+          the accent, <code>--fertig-content-width</code> for the content
+          column, <code>--fertig-font-sans</code> for the type.</p>
       </details>
       <details>
         <summary>What about older browsers?</summary>
@@ -482,32 +482,32 @@ const schema = {
       </details>
       <details>
         <summary>Can I change the colours?</summary>
-        <p>Yes. Every colour is a Sage token built with
+        <p>Yes. Every colour is a fertig token built with
           <code>light-dark()</code>, so one override follows the active
-          scheme. Set <code>--sage-accent-solid</code> alone and the links,
+          scheme. Set <code>--fertig-accent-solid</code> alone and the links,
           focus rings, caret, checkboxes and progress all follow; set
-          <code>--sage-accent</code> and <code>--sage-accent-ink</code> with
+          <code>--fertig-accent</code> and <code>--fertig-accent-ink</code> with
           it to retint the selection and soft buttons too.</p>
       </details>
     </div>
   </section>
 
-  <section class="sage-landing-section sage-landing-section--install" id="install">
-    <p class="sage-sc">07 — Install</p>
+  <section class="fertig-landing-section fertig-landing-section--install" id="install">
+    <p class="fertig-sc">07 — Install</p>
     <div>
       <h2>One stylesheet. Start shipping.</h2>
       <div data-grid>
         <div>
-          <p class="sage-sc">Package</p>
+          <p class="fertig-sc">Package</p>
           <pre><code class="language-bash">npm install fertig</code></pre>
         </div>
         <div>
-          <p class="sage-sc">CDN</p>
+          <p class="fertig-sc">CDN</p>
           <pre><code class="language-html">&lt;link rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css"&gt;</code></pre>
         </div>
       </div>
-      <p><a class="sage-btn sage-btn--primary" href="docs.html">Read the documentation<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a></p>
+      <p><a class="fertig-btn fertig-btn--primary" href="docs.html">Read the documentation<svg class="icon" aria-hidden="true"><use href="icons.svg#arrow-right"></use></svg></a></p>
     </div>
   </section>
 </main>

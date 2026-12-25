@@ -13,8 +13,8 @@ const description = "Reference for fertig installation, layout, component behavi
   pageIntro="Installation, layout, component behavior, design tokens, accessibility and browser support. Visual examples live in the component catalogue."
   langs={["javascript", "bash"]}
 >
-<main id="main-content" class="sage-page">
-  <div class="sage-docs-layout">
+<main id="main-content" class="fertig-page">
+  <div class="fertig-docs-layout">
     <nav class="sidebar" aria-label="Documentation sections">
       <details open>
       <summary>On this page</summary>
@@ -40,8 +40,8 @@ const description = "Reference for fertig installation, layout, component behavi
       </details>
     </nav>
 
-    <div class="sage-docs-content doc-body">
-      <section class="sage-doc-section" id="install">
+    <div class="fertig-docs-content doc-body">
+      <section class="fertig-doc-section" id="install">
         <h2>Install</h2>
         <div data-grid>
           <div>
@@ -60,17 +60,17 @@ const description = "Reference for fertig installation, layout, component behavi
         <p>The package ships six CSS files. <code>fertig.css</code> is commented
           source meant to be read and edited, and <code>fertig.min.css</code> is
           what you serve. The optional <code>fertig-classes.css</code> and
-          <code>fertig-themes.css</code> layers add the Sage classes and the
+          <code>fertig-themes.css</code> layers add the fertig classes and the
           explicit schemes, each with a minified twin.</p>
         <table>
           <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
           <tbody>
-            <tr><td><code>fertig.min.css</code></td><td>42.7 KB</td><td>9.1 KB</td></tr>
+            <tr><td><code>fertig.min.css</code></td><td>43.7 KB</td><td>9.1 KB</td></tr>
           </tbody>
         </table>
       </section>
 
-      <section class="sage-doc-section" id="layout">
+      <section class="fertig-doc-section" id="layout">
         <h2>Layout</h2>
         <p>fertig has no <code>.container</code>. Direct children of
           <code>&lt;body&gt;</code> are the containers, so page structure
@@ -100,20 +100,20 @@ const description = "Reference for fertig installation, layout, component behavi
         <p>Deeper than that, or a mount node named something else, and you
           re-point the shell yourself &mdash; it is the only place
           <code>body &gt;</code> appears:</p>
-        <pre><code class="language-css">#shell &gt; * &#123; padding-inline: var(--sage-gutter) &#125;
-#shell &gt; header, #shell &gt; main, #shell &gt; footer &#123; background: var(--sage-bg) &#125;</code></pre>
+        <pre><code class="language-css">#shell &gt; * &#123; padding-inline: var(--fertig-gutter) &#125;
+#shell &gt; header, #shell &gt; main, #shell &gt; footer &#123; background: var(--fertig-bg) &#125;</code></pre>
 
         <h3>Width</h3>
         <p>Body-level containers have no maximum width. Cap long-form copy
           with <code>max-inline-size: 38rem</code> in your own CSS
-          &mdash; about seventy characters. The <code>--sage-gutter</code> page
+          &mdash; about seventy characters. The <code>--fertig-gutter</code> page
           gutter responds from 1.15rem on narrow phones to 1.9rem on larger
-          screens. <code>--sage-content-width</code> (72rem by default)
-          controls the content column, and <code>--sage-nav-width</code>
+          screens. <code>--fertig-content-width</code> (72rem by default)
+          controls the content column, and <code>--fertig-nav-width</code>
           follows it for the toolbar.</p>
       </section>
 
-      <section class="sage-doc-section" id="catalogue">
+      <section class="fertig-doc-section" id="catalogue">
         <h2>Elements and components</h2>
         <p>This page is the reference for behavior, tokens, classes and
           accessibility. Live previews and copyable markup have one home in
@@ -128,7 +128,7 @@ const description = "Reference for fertig installation, layout, component behavi
             <tr><td>Feedback</td><td>Tones, tooltips, dialogs and disclosures</td></tr>
           </tbody>
         </table>
-        <p><a class="sage-btn sage-btn--primary" href="components.html">Browse the component catalogue</a></p>
+        <p><a class="fertig-btn fertig-btn--primary" href="components.html">Browse the component catalogue</a></p>
 
         <h3 id="tabs">Tabs need a controller</h3>
         <p>CSS can style an ARIA tab widget, but it cannot update
@@ -163,22 +163,22 @@ const description = "Reference for fertig installation, layout, component behavi
           be given tab roles or tab-like styling.</aside>
       </section>
 
-      <section class="sage-doc-section" id="classes">
+      <section class="fertig-doc-section" id="classes">
         <h2>Classes</h2>
         <p>All optional. If you never type a class, nothing breaks. Load
           <code>fertig-classes.css</code> when class-based markup is more
-          convenient &mdash; every class is prefixed <code>.sage-</code>.</p>
+          convenient &mdash; every class is prefixed <code>.fertig-</code>.</p>
         <table>
           <thead><tr><th>Class</th><th>Does</th></tr></thead>
           <tbody>
-            <tr><td><code>.sage-card</code></td><td>Raised panel</td></tr>
-            <tr><td><code>.sage-pill</code></td><td>Small pill label</td></tr>
-            <tr><td><code>.sage-btn</code></td><td>Button and link styles</td></tr>
-            <tr><td><code>.sage-input</code></td><td>Compound text field</td></tr>
-            <tr><td><code>.sage-table</code></td><td>Rounded data table</td></tr>
+            <tr><td><code>.fertig-card</code></td><td>Raised panel</td></tr>
+            <tr><td><code>.fertig-pill</code></td><td>Small pill label</td></tr>
+            <tr><td><code>.fertig-btn</code></td><td>Button and link styles</td></tr>
+            <tr><td><code>.fertig-input</code></td><td>Compound text field</td></tr>
+            <tr><td><code>.fertig-table</code></td><td>Rounded data table</td></tr>
           </tbody>
         </table>
-        <p>Plus <code>.sage-btn--primary</code> for a filled button, which
+        <p>Plus <code>.fertig-btn--primary</code> for a filled button, which
           <code>type="submit"</code> already gets from the semantic base.</p>
 
         <h3>Utilities with Tailwind</h3>
@@ -195,7 +195,7 @@ const description = "Reference for fertig installation, layout, component behavi
 &lt;/div&gt;</code></pre>
       </section>
 
-      <section class="sage-doc-section" id="tokens">
+      <section class="fertig-doc-section" id="tokens">
         <h2>Tokens</h2>
         <p>The core tokens cover most theming. Set them in your own
           <code>:root</code> after the sheet &mdash; unlayered CSS wins over the
@@ -203,90 +203,90 @@ const description = "Reference for fertig installation, layout, component behavi
         <table>
           <thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead>
           <tbody>
-            <tr><td><code>--sage-bg</code></td><td><code>light-dark(#f4f4f3, #1a1c19)</code></td><td>Page ground</td></tr>
-            <tr><td><code>--sage-surface</code></td><td><code>light-dark(#ffffff, #232620)</code></td><td>Content and field surfaces</td></tr>
-            <tr><td><code>--sage-surface-2</code></td><td><code>light-dark(#fafafa, #2a2d27)</code></td><td>Quiet surfaces, code blocks, table headers</td></tr>
-            <tr><td><code>--sage-ink</code></td><td><code>light-dark(#0a0a0a, #f0eee8)</code></td><td>Primary text; filled buttons sit on it</td></tr>
-            <tr><td><code>--sage-ink-2</code></td><td><code>light-dark(#404040, #c4c1b6)</code></td><td>Secondary text and button labels</td></tr>
-            <tr><td><code>--sage-muted</code></td><td><code>light-dark(#6f6f6f, #999790)</code></td><td>Muted text, AA-corrected; <code>--sage-muted-2</code> is decorative only</td></tr>
-            <tr><td><code>--sage-hairline</code></td><td><code>light-dark(#ececea, #353830)</code></td><td>Hairline borders</td></tr>
-            <tr><td><code>--sage-pill-bg</code></td><td><code>light-dark(#f1f1ef, #2a2d27)</code></td><td>Buttons, badges, tabs, switches</td></tr>
-            <tr><td><code>--sage-accent</code></td><td><code>light-dark(#dde3cf, #4a5c34)</code></td><td>Accent wash: selection, soft buttons, pressed states</td></tr>
-            <tr><td><code>--sage-accent-ink</code></td><td><code>light-dark(#2a3318, #e2e8d2)</code></td><td>Text sitting on the accent wash</td></tr>
-            <tr><td><code>--sage-accent-solid</code></td><td><code>light-dark(#5b6a3e, #8aa05a)</code></td><td>Accent: links, focus rings, caret, checkboxes, progress</td></tr>
-            <tr><td><code>--sage-focus-ring</code></td><td>surface and accent-solid rings</td><td><code>:focus-visible</code> outline</td></tr>
-            <tr><td><code>--sage-r-sm</code> / <code>--sage-r-md</code> / <code>--sage-r-lg</code></td><td>8 / 10 / 14px</td><td>Control, card and dialog radii</td></tr>
-            <tr><td><code>--sage-r-xs</code> / <code>--sage-r-pill</code></td><td>6px / 999px</td><td>Inline code radius and pill radius</td></tr>
-            <tr><td><code>--sage-shadow-1</code> … <code>--sage-shadow-3</code></td><td>soft elevation</td><td>Cards, popovers, dialogs</td></tr>
-            <tr><td><code>--sage-font-sans</code> / <code>--sage-font-mono</code> / <code>--sage-font-display</code></td><td>Inter / Geist Mono / Geist</td><td>Text, code and display type</td></tr>
-            <tr><td><code>--sage-content-width</code></td><td>72rem</td><td>Content column; <code>--sage-nav-width</code> follows it</td></tr>
-            <tr><td><code>--sage-gutter</code></td><td><code>clamp(1.15rem, 4vw, 1.9rem)</code></td><td>Responsive page gutter</td></tr>
+            <tr><td><code>--fertig-bg</code></td><td><code>light-dark(#f4f4f3, #1a1c19)</code></td><td>Page ground</td></tr>
+            <tr><td><code>--fertig-surface</code></td><td><code>light-dark(#ffffff, #232620)</code></td><td>Content and field surfaces</td></tr>
+            <tr><td><code>--fertig-surface-2</code></td><td><code>light-dark(#fafafa, #2a2d27)</code></td><td>Quiet surfaces, code blocks, table headers</td></tr>
+            <tr><td><code>--fertig-ink</code></td><td><code>light-dark(#0a0a0a, #f0eee8)</code></td><td>Primary text; filled buttons sit on it</td></tr>
+            <tr><td><code>--fertig-ink-2</code></td><td><code>light-dark(#404040, #c4c1b6)</code></td><td>Secondary text and button labels</td></tr>
+            <tr><td><code>--fertig-muted</code></td><td><code>light-dark(#6f6f6f, #999790)</code></td><td>Muted text, AA-corrected; <code>--fertig-muted-2</code> is decorative only</td></tr>
+            <tr><td><code>--fertig-hairline</code></td><td><code>light-dark(#ececea, #353830)</code></td><td>Hairline borders</td></tr>
+            <tr><td><code>--fertig-pill-bg</code></td><td><code>light-dark(#f1f1ef, #2a2d27)</code></td><td>Buttons, badges, tabs, switches</td></tr>
+            <tr><td><code>--fertig-accent</code></td><td><code>light-dark(#dde3cf, #4a5c34)</code></td><td>Accent wash: selection, soft buttons, pressed states</td></tr>
+            <tr><td><code>--fertig-accent-ink</code></td><td><code>light-dark(#2a3318, #e2e8d2)</code></td><td>Text sitting on the accent wash</td></tr>
+            <tr><td><code>--fertig-accent-solid</code></td><td><code>light-dark(#5b6a3e, #8aa05a)</code></td><td>Accent: links, focus rings, caret, checkboxes, progress</td></tr>
+            <tr><td><code>--fertig-focus-ring</code></td><td>surface and accent-solid rings</td><td><code>:focus-visible</code> outline</td></tr>
+            <tr><td><code>--fertig-r-sm</code> / <code>--fertig-r-md</code> / <code>--fertig-r-lg</code></td><td>8 / 10 / 14px</td><td>Control, card and dialog radii</td></tr>
+            <tr><td><code>--fertig-r-xs</code> / <code>--fertig-r-pill</code></td><td>6px / 999px</td><td>Inline code radius and pill radius</td></tr>
+            <tr><td><code>--fertig-shadow-1</code> … <code>--fertig-shadow-3</code></td><td>soft elevation</td><td>Cards, popovers, dialogs</td></tr>
+            <tr><td><code>--fertig-font-sans</code> / <code>--fertig-font-mono</code> / <code>--fertig-font-display</code></td><td>Inter / Geist Mono / Geist</td><td>Text, code and display type</td></tr>
+            <tr><td><code>--fertig-content-width</code></td><td>72rem</td><td>Content column; <code>--fertig-nav-width</code> follows it</td></tr>
+            <tr><td><code>--fertig-gutter</code></td><td><code>clamp(1.15rem, 4vw, 1.9rem)</code></td><td>Responsive page gutter</td></tr>
           </tbody>
         </table>
-        <p>Status tones ship as four families &mdash; <code>--sage-pos-*</code>,
-          <code>--sage-neg-*</code>, <code>--sage-warn-*</code> and
-          <code>--sage-info-*</code> &mdash; each with <code>-bg</code>,
+        <p>Status tones ship as four families &mdash; <code>--fertig-pos-*</code>,
+          <code>--fertig-neg-*</code>, <code>--fertig-warn-*</code> and
+          <code>--fertig-info-*</code> &mdash; each with <code>-bg</code>,
           <code>-ink</code> and <code>-line</code> parts, used directly by
           <code>data-tone</code> badges, banners and asides.</p>
 
         <h3 id="themes">Themes</h3>
-        <p>Two explicit schemes ship: <code>sage-light</code> and
-          <code>sage-dark</code>. Load <code>fertig-themes.css</code> and put
+        <p>Two explicit schemes ship: <code>fertig-light</code> and
+          <code>fertig-dark</code>. Load <code>fertig-themes.css</code> and put
           one on <code>&lt;html&gt;</code>; omit it and the base follows the
           operating system.</p>
-        <pre><code class="language-html">&lt;html data-theme="sage-light"&gt;
-&lt;!-- or "sage-dark"; omit to follow the OS --&gt;</code></pre>
+        <pre><code class="language-html">&lt;html data-theme="fertig-light"&gt;
+&lt;!-- or "fertig-dark"; omit to follow the OS --&gt;</code></pre>
         <p>There are no named accents and no legacy theme values. To retint a
-          region, override the Sage tokens on that element &mdash; or use
+          region, override the fertig tokens on that element &mdash; or use
           <code>data-tone="ok|warn|err|info"</code>, which repoints the accent
           tokens locally.</p>
 
         <p><a href="index.html#customize">Try these live on the homepage →</a>
           Move the accent and the radius and watch real components restyle.</p>
 
-        <aside data-tone="warn">If you override <code>--sage-accent-solid</code>,
-          check it against <code>--sage-bg</code> and <code>--sage-surface</code>:
+        <aside data-tone="warn">If you override <code>--fertig-accent-solid</code>,
+          check it against <code>--fertig-bg</code> and <code>--fertig-surface</code>:
           links and focus rings read it directly, and it needs at least 4.5:1
           to stay readable. The default pairs are measured in
           <a href="#a11y">Accessibility</a>.</aside>
       </section>
 
-      <section class="sage-doc-section" id="recipes">
+      <section class="fertig-doc-section" id="recipes">
         <h2>Recipes</h2>
         <div data-grid>
           <div>
             <h3>Your brand accent</h3>
             <pre><code class="language-css">:root &#123;
-  --sage-accent-solid: light-dark(#5b6a3e, #8aa05a);
-  --sage-accent:       light-dark(#dde3cf, #4a5c34);
-  --sage-accent-ink:   light-dark(#2a3318, #e2e8d2);
+  --fertig-accent-solid: light-dark(#5b6a3e, #8aa05a);
+  --fertig-accent:       light-dark(#dde3cf, #4a5c34);
+  --fertig-accent-ink:   light-dark(#2a3318, #e2e8d2);
 &#125;</code></pre>
             <h3>Sharp corners</h3>
             <pre><code class="language-css">:root &#123;
-  --sage-r-sm: 0; --sage-r-md: 0;
-  --sage-r-lg: 0; --sage-r-pill: 0;
+  --fertig-r-sm: 0; --fertig-r-md: 0;
+  --fertig-r-lg: 0; --fertig-r-pill: 0;
 &#125;</code></pre>
             <p><small>Squares controls, cards, dialogs and pills too.</small></p>
             <h3>Flat, no depth</h3>
-            <pre><code class="language-css">:root &#123; --sage-shadow-1: none; --sage-shadow-2: none; --sage-shadow-3: none &#125;</code></pre>
+            <pre><code class="language-css">:root &#123; --fertig-shadow-1: none; --fertig-shadow-2: none; --fertig-shadow-3: none &#125;</code></pre>
           </div>
           <div>
             <h3>A different font</h3>
             <pre><code class="language-css">:root &#123;
-  --sage-font-sans:    "Inter", system-ui, sans-serif;
-  --sage-font-mono:    "Berkeley Mono", ui-monospace, monospace;
-  --sage-font-display: "Inter", system-ui, sans-serif;
+  --fertig-font-sans:    "Inter", system-ui, sans-serif;
+  --fertig-font-mono:    "Berkeley Mono", ui-monospace, monospace;
+  --fertig-font-display: "Inter", system-ui, sans-serif;
 &#125;</code></pre>
             <h3>Narrower content column</h3>
-            <pre><code class="language-css">:root &#123; --sage-content-width: 52rem &#125;</code></pre>
+            <pre><code class="language-css">:root &#123; --fertig-content-width: 52rem &#125;</code></pre>
             <h3>Force a scheme</h3>
-            <pre><code class="language-html">&lt;html data-theme="sage-dark"&gt;
-&lt;!-- or "sage-light"; omit to follow the OS --&gt;</code></pre>
+            <pre><code class="language-html">&lt;html data-theme="fertig-dark"&gt;
+&lt;!-- or "fertig-light"; omit to follow the OS --&gt;</code></pre>
           </div>
         </div>
       </section>
 
-      <section class="sage-doc-section" id="rtl">
+      <section class="fertig-doc-section" id="rtl">
         <h2>Right-to-left</h2>
         <p>Set the direction and the sheet mirrors. There is nothing to
           configure and no second file to load:</p>
@@ -308,7 +308,7 @@ const description = "Reference for fertig installation, layout, component behavi
           measuring, not by reading the source.</p>
       </section>
 
-      <section class="sage-doc-section" id="a11y">
+      <section class="fertig-doc-section" id="a11y">
         <h2>Accessibility</h2>
         <p>Every foreground and background pair clears WCAG 2.1 AA in both
           schemes, calculated from the computed token values rather than
@@ -334,7 +334,7 @@ const description = "Reference for fertig installation, layout, component behavi
         </ul>
       </section>
 
-      <section class="sage-doc-section" id="support">
+      <section class="fertig-doc-section" id="support">
         <h2>Browser support</h2>
         <p>The policy is a two-year window on <em>browsers</em>, not on CSS:
           fertig runs in anything released since August 2024. The CSS itself is

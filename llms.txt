@@ -1,8 +1,8 @@
 # fertig
 
-> A Sage-inspired plain-CSS interface system for semantic HTML.
+> A fertig plain-CSS interface system for semantic HTML.
 > Link one file, write ordinary semantic HTML, and the page is finished —
-> 42.7 KB raw, 9.1 KB gzipped, no build step, no dependencies, no JavaScript,
+> 43.7 KB raw, 9.1 KB gzipped, no build step, no dependencies, no JavaScript,
 > no classes required.
 >
 > Menus, dialogs, drawers, toasts, and tooltips use native browser behavior
@@ -60,23 +60,23 @@ Example:
 </section>
 ```
 
-## Optional Sage classes
+## Optional fertig classes
 
 `fertig-classes.css` provides class-based alternatives without changing the
 semantic base. Available families include:
 
-- `.sage-btn`, `.sage-btn--primary`, `.sage-btn--secondary`, `.sage-btn--ghost`,
-  `.sage-btn--outline`, `.sage-btn--destructive`, and size/block variants.
-- `.sage-icon-btn`, `.sage-pill`, `.sage-input`, `.sage-textarea`, `.sage-field`.
-- `.sage-card`, `.sage-data-card`, `.sage-banner`, `.sage-empty`.
-- `.sage-tabs`, `.sage-tab`, `.sage-table`, `.sage-dialog`, `.sage-popover`.
-- `.sage-switch`, `.sage-tooltip`, `.sage-avatar`, `.sage-skeleton`, `.sage-item`, `.sage-menu`.
+- `.fertig-btn`, `.fertig-btn--primary`, `.fertig-btn--secondary`, `.fertig-btn--ghost`,
+  `.fertig-btn--outline`, `.fertig-btn--destructive`, and size/block variants.
+- `.fertig-icon-btn`, `.fertig-pill`, `.fertig-input`, `.fertig-textarea`, `.fertig-field`.
+- `.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`.
+- `.fertig-tabs`, `.fertig-tab`, `.fertig-table`, `.fertig-dialog`, `.fertig-popover`.
+- `.fertig-switch`, `.fertig-tooltip`, `.fertig-avatar`, `.fertig-skeleton`, `.fertig-item`, `.fertig-menu`.
 - Syntax highlighting for hljs and Prism token classes.
 
 ```html
-<button class="sage-btn sage-btn--primary">Save</button>
-<span class="sage-pill sage-pill--pos">Active</span>
-<div class="sage-card">Content</div>
+<button class="fertig-btn fertig-btn--primary">Save</button>
+<span class="fertig-pill fertig-pill--pos">Active</span>
+<div class="fertig-card">Content</div>
 ```
 
 ## Utilities with Tailwind
@@ -101,8 +101,8 @@ The base follows the operating system color scheme. For an explicit scheme,
 load `fertig-themes.css` and set one of these attributes on `<html>`:
 
 ```html
-<html data-theme="sage-light">
-<html data-theme="sage-dark">
+<html data-theme="fertig-light">
+<html data-theme="fertig-dark">
 ```
 
 No legacy named themes or token aliases are included. Override tokens in your
@@ -110,24 +110,24 @@ own unlayered CSS:
 
 ```css
 :root {
-  --sage-accent-solid: #5b6a3e;
-  --sage-r-sm: 8px;
-  --sage-content-width: 72rem;
+  --fertig-accent-solid: #5b6a3e;
+  --fertig-r-sm: 8px;
+  --fertig-content-width: 72rem;
 }
 ```
 
 Core tokens:
 
-- Surfaces and text: `--sage-bg`, `--sage-surface`, `--sage-surface-2`,
-  `--sage-ink`, `--sage-ink-2`, `--sage-muted`, `--sage-hairline`.
-- Accent and status: `--sage-accent`, `--sage-accent-deep`,
-  `--sage-accent-ink`, `--sage-accent-solid`, and the `--sage-pos-*`,
-  `--sage-neg-*`, `--sage-warn-*`, and `--sage-info-*` families.
-- Shape and focus: `--sage-r-xs`, `--sage-r-sm`, `--sage-r-md`, `--sage-r-lg`,
-  `--sage-r-pill`, and `--sage-focus-ring`.
-- Elevation: `--sage-shadow-1`, `--sage-shadow-2`, and `--sage-shadow-3`.
-- Layout and type: `--sage-content-width`, `--sage-gutter`,
-  `--sage-font-sans`, `--sage-font-mono`, and `--sage-font-display`.
+- Surfaces and text: `--fertig-bg`, `--fertig-surface`, `--fertig-surface-2`,
+  `--fertig-ink`, `--fertig-ink-2`, `--fertig-muted`, `--fertig-hairline`.
+- Accent and status: `--fertig-accent`, `--fertig-accent-deep`,
+  `--fertig-accent-ink`, `--fertig-accent-solid`, and the `--fertig-pos-*`,
+  `--fertig-neg-*`, `--fertig-warn-*`, and `--fertig-info-*` families.
+- Shape and focus: `--fertig-r-xs`, `--fertig-r-sm`, `--fertig-r-md`, `--fertig-r-lg`,
+  `--fertig-r-pill`, and `--fertig-focus-ring`.
+- Elevation: `--fertig-shadow-1`, `--fertig-shadow-2`, and `--fertig-shadow-3`.
+- Layout and type: `--fertig-content-width`, `--fertig-gutter`,
+  `--fertig-font-sans`, `--fertig-font-mono`, and `--fertig-font-display`.
 
 ## Components and behavior
 
@@ -158,10 +158,10 @@ button { background: hotpink; }
 
 - `fertig.css`: commented base source.
 - `fertig.min.css`: minified base for production.
-- `fertig-classes.css` and `fertig-classes.min.css`: optional Sage classes.
-- `fertig-themes.css` and `fertig-themes.min.css`: explicit Sage schemes.
+- `fertig-classes.css` and `fertig-classes.min.css`: optional fertig classes.
+- `fertig-themes.css` and `fertig-themes.min.css`: explicit fertig schemes.
 
-The Astro documentation site uses the same Sage tokens, semantic hooks, and
+The Astro documentation site uses the same fertig tokens, semantic hooks, and
 optional classes as this package.
 
 ## Browser support
