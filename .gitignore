@@ -6,3 +6,6 @@ dist/
 .astro/
 .astro-public/
 __pycache__/
+
+# Browser test artifacts
+.playwright-cli/
