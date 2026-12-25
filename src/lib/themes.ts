@@ -22,4 +22,10 @@ export const themes: SiteTheme[] = [
   { name: "fertig-blush", label: "fertig blush", scheme: "light", color: "#faf1f2" },
   { name: "fertig-sky", label: "fertig sky", scheme: "light", color: "#f0f5fa" },
   { name: "fertig-fog", label: "fertig fog", scheme: "light", color: "#f2f4f5" },
+  { name: "fertig-sakura", label: "fertig sakura", scheme: "dark", color: "#1d1218" },
+  { name: "fertig-moss", label: "fertig moss", scheme: "dark", color: "#101a10" },
+  { name: "fertig-noir", label: "fertig noir", scheme: "dark", color: "#000000" },
+  { name: "fertig-solar", label: "fertig solar", scheme: "light", color: "#faf5e8" },
+  { name: "fertig-arctic", label: "fertig arctic", scheme: "light", color: "#eef7f8" },
+  { name: "fertig-terracotta", label: "fertig terracotta", scheme: "light", color: "#faf0e9" },
 ];

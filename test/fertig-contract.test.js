@@ -21,11 +21,12 @@ test('the theme entry point exists', () => {
   assert.match(themes, /data-theme="fertig-dark"/);
 });
 
-test('fourteen explicit themes ship', () => {
+test('twenty explicit themes ship', () => {
   for (const name of [
     'fertig-light', 'fertig-dark', 'fertig-ocean', 'fertig-ember', 'fertig-violet',
     'fertig-graphite', 'fertig-lagoon', 'fertig-obsidian', 'fertig-paper', 'fertig-mint',
-    'fertig-lavender', 'fertig-blush', 'fertig-sky', 'fertig-fog',
+    'fertig-lavender', 'fertig-blush', 'fertig-sky', 'fertig-fog', 'fertig-sakura',
+    'fertig-moss', 'fertig-noir', 'fertig-solar', 'fertig-arctic', 'fertig-terracotta',
   ]) {
     assert.match(themes, new RegExp(`data-theme="${name}"`), `${name} missing from fertig-themes.css`);
   }
@@ -87,7 +88,7 @@ test('every tinted theme clears WCAG AA', () => {
     }
     checked += 1;
   }
-  assert.equal(checked, 12, 'expected twelve tinted themes');
+  assert.equal(checked, 18, 'expected eighteen tinted themes');
 });
 
 test('v7 classless component hooks are present', () => {

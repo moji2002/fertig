@@ -1,41 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 5 55 55" role="img" aria-label="fertig">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!--
-    [f — an attribute selector holding the initial.
-
-    Not a checkmark: every to-do app owns that shape, and at 16px a tick in a
-    box reads as a checkbox rather than a stylesheet. The square bracket is
-    this library's own idiom — its component layer is addressed by attribute
-    selectors (role=switch, popover, data-tone), not by class names — so the
-    mark says what the sheet actually is.
-
-    Drawn with the bracket pulled clear of the f's stem. At 16px a brace that
-    touches the stem closes up into a blob; the clearance is the whole reason
-    this reads at favicon size. Stroke weight is deliberately heavy for the
-    same reason — thinning is what kills a mark when it is small.
-
-    The viewBox is cropped to the ink rather than left at 0 0 64 64: the glyph
-    would otherwise sit in a third of empty box and render small beside a
-    wordmark, and waste pixels it cannot spare at 16px.
-
-    Colours are the sheet's own tokens, written in oklch because that is what
-    the stylesheet uses; a favicon gets no legacy either. currentColor is
-    meaningless in a file loaded as an image, so both tones are explicit and
-    swap on prefers-color-scheme.
+    The Fertig mark: a lowercase f cut from the brand gradient squircle.
+    The sheet's own accent-solid tokens (#8aa05a on dark, #5b6a3e on light)
+    form the gradient; the glyph is the base background ink. A filled tile
+    stays legible at 16px in a browser tab, unlike a bare stroked glyph.
   -->
-  <style>
-    :root { --ink: oklch(22% .008 75); --ac: oklch(50% .19 275) }
-    @media (prefers-color-scheme: dark) {
-      :root { --ink: oklch(95% .004 75); --ac: oklch(78% .11 275) }
-    }
-  </style>
-
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <!-- the selector -->
-    <path d="M19 18H13V46h6" stroke="var(--ink)" stroke-width="5.5"/>
-    <!-- fertig -->
-    <g stroke="var(--ac)" stroke-width="7.5">
-      <path d="M49 20c0-5-3.5-8-7.5-8S35 15 35 20v32"/>
-      <path d="M29 31h16"/>
-    </g>
+  <defs>
+    <linearGradient id="fertig-mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8aa05a"/>
+      <stop offset="1" stop-color="#5b6a3e"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#fertig-mark)"/>
+  <g fill="none" stroke="#1a1c19" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 17c-7.5 0-12 4.5-12 12v22"/>
+    <path d="M27 34h18"/>
   </g>
 </svg>

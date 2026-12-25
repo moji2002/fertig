@@ -73,7 +73,7 @@ for (const kind of Object.keys(budgets)) {
 }
 
 const optionalBudgets = {
-  'fertig-themes.min.css': { raw: 6.5 * 1024, gzip: 1.6 * 1024, brotli: 1.2 * 1024 },
+  'fertig-themes.min.css': { raw: 9 * 1024, gzip: 2 * 1024, brotli: 1.5 * 1024 },
 };
 for (const [file, budget] of Object.entries(optionalBudgets)) {
   const bytes = Buffer.from(read(file));

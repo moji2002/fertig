@@ -1,8 +1,8 @@
-/*! fertig-themes v6.0.35 — explicit fertig schemes for fertig. MIT */
+/*! fertig-themes v6.0.36 — explicit fertig schemes for fertig. MIT */
 
 /* The base stylesheet follows the operating system by default. Load this
-   file when an explicit scheme is needed. Fourteen schemes ship: the two
-   base schemes plus twelve tinted variants. No legacy named themes or
+   file when an explicit scheme is needed. Twenty schemes ship: the two
+   base schemes plus eighteen tinted variants. No legacy named themes or
    token aliases are included. */
 
 @layer fertig {
@@ -216,6 +216,120 @@
     --fertig-accent-deep: #bcd6ea;
     --fertig-accent-ink: #16293c;
     --fertig-accent-solid: #3a6ea5;
+  }
+
+  :root[data-theme="fertig-sakura"] {
+    color-scheme: dark;
+    --fertig-bg: #1d1218;
+    --fertig-surface: #281a22;
+    --fertig-surface-2: #31202b;
+    --fertig-ink: #f5e9ee;
+    --fertig-ink-2: #d5bcc7;
+    --fertig-muted: #a98a99;
+    --fertig-muted-2: #755a68;
+    --fertig-hairline: #402a38;
+    --fertig-hairline-2: #35222e;
+    --fertig-pill-bg: #31202b;
+    --fertig-pill-bg-2: #402a38;
+    --fertig-accent: #4a2c3c;
+    --fertig-accent-deep: #5f3a4e;
+    --fertig-accent-ink: #f7e9f0;
+    --fertig-accent-solid: #d98aa8;
+  }
+
+  :root[data-theme="fertig-moss"] {
+    color-scheme: dark;
+    --fertig-bg: #101a10;
+    --fertig-surface: #182418;
+    --fertig-surface-2: #1f2e1f;
+    --fertig-ink: #e9f2e4;
+    --fertig-ink-2: #bfd0b4;
+    --fertig-muted: #8fa383;
+    --fertig-muted-2: #5f7355;
+    --fertig-hairline: #2a3d28;
+    --fertig-hairline-2: #223320;
+    --fertig-pill-bg: #1f2e1f;
+    --fertig-pill-bg-2: #2a3d28;
+    --fertig-accent: #2c4426;
+    --fertig-accent-deep: #3a5732;
+    --fertig-accent-ink: #e6f2dc;
+    --fertig-accent-solid: #8fbc6a;
+  }
+
+  :root[data-theme="fertig-noir"] {
+    color-scheme: dark;
+    --fertig-bg: #000000;
+    --fertig-surface: #0a0a0a;
+    --fertig-surface-2: #121212;
+    --fertig-ink: #fafafa;
+    --fertig-ink-2: #d4d4d4;
+    --fertig-muted: #a3a3a3;
+    --fertig-muted-2: #6e6e6e;
+    --fertig-hairline: #262626;
+    --fertig-hairline-2: #1c1c1c;
+    --fertig-pill-bg: #121212;
+    --fertig-pill-bg-2: #262626;
+    --fertig-accent: #262626;
+    --fertig-accent-deep: #333333;
+    --fertig-accent-ink: #f5f5f5;
+    --fertig-accent-solid: #d4d4d4;
+  }
+
+  :root[data-theme="fertig-solar"] {
+    color-scheme: light;
+    --fertig-bg: #faf5e8;
+    --fertig-surface: #fffdf4;
+    --fertig-surface-2: #fdf8ea;
+    --fertig-ink: #241c08;
+    --fertig-ink-2: #514222;
+    --fertig-muted: #7d6a38;
+    --fertig-muted-2: #b3a06a;
+    --fertig-hairline: #eee2c2;
+    --fertig-hairline-2: #f5ecd4;
+    --fertig-pill-bg: #f5ecd4;
+    --fertig-pill-bg-2: #eee2c2;
+    --fertig-accent: #f0e2b8;
+    --fertig-accent-deep: #e4d09a;
+    --fertig-accent-ink: #3d2f0c;
+    --fertig-accent-solid: #7d5f16;
+  }
+
+  :root[data-theme="fertig-arctic"] {
+    color-scheme: light;
+    --fertig-bg: #eef7f8;
+    --fertig-surface: #fbfeff;
+    --fertig-surface-2: #f2fafb;
+    --fertig-ink: #0c2226;
+    --fertig-ink-2: #31505a;
+    --fertig-muted: #4d6d77;
+    --fertig-muted-2: #8fafb8;
+    --fertig-hairline: #d5e9ec;
+    --fertig-hairline-2: #e4f1f3;
+    --fertig-pill-bg: #e4f1f3;
+    --fertig-pill-bg-2: #d5e9ec;
+    --fertig-accent: #d0e8ec;
+    --fertig-accent-deep: #b3d9e0;
+    --fertig-accent-ink: #0e2c33;
+    --fertig-accent-solid: #23707f;
+  }
+
+  :root[data-theme="fertig-terracotta"] {
+    color-scheme: light;
+    --fertig-bg: #faf0e9;
+    --fertig-surface: #fffaf5;
+    --fertig-surface-2: #fdf4ec;
+    --fertig-ink: #2a160e;
+    --fertig-ink-2: #55382a;
+    --fertig-muted: #7f5c49;
+    --fertig-muted-2: #b39280;
+    --fertig-hairline: #eedbcd;
+    --fertig-hairline-2: #f5e6da;
+    --fertig-pill-bg: #f5e6da;
+    --fertig-pill-bg-2: #eedbcd;
+    --fertig-accent: #eed6c4;
+    --fertig-accent-deep: #e2bfa4;
+    --fertig-accent-ink: #41200f;
+    --fertig-accent-solid: #94491f;
   }
 
   :root[data-theme="fertig-fog"] {

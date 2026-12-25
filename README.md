@@ -82,7 +82,9 @@ The base follows the operating system color scheme. Load `fertig-themes.css`
 and set a `data-theme` attribute on `<html>` for an explicit choice:
 `fertig-light`, `fertig-dark`, `fertig-ocean`, `fertig-ember`, `fertig-violet`,
 `fertig-graphite`, `fertig-lagoon`, `fertig-obsidian`, `fertig-paper`,
-`fertig-mint`, `fertig-lavender`, `fertig-blush`, `fertig-sky`, or `fertig-fog`.
+`fertig-mint`, `fertig-lavender`, `fertig-blush`, `fertig-sky`, `fertig-fog`,
+`fertig-sakura`, `fertig-moss`, `fertig-noir`, `fertig-solar`, `fertig-arctic`,
+or `fertig-terracotta`.
 No legacy named themes or token aliases are included.
 
 Override fertig tokens in your own unlayered CSS:
