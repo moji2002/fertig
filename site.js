@@ -141,10 +141,10 @@ addEventListener("DOMContentLoaded", () => {
    hit-testing, and it costs nothing while you are not scrolling.
    rootMargin (px only — it rejects rem) pulls the trigger line up under the
    sticky toolbar, so a heading counts as "current" once it reaches the top of
-   the reading area. It is deliberately shorter than the sections'
-   scroll-margin-top of 72px: matching it exactly puts a jumped-to heading
-   right on the boundary, where sub-pixel rounding decides whether it counts,
-   and the section above gets marked instead. */
+   the reading area. The line sits 8px past the sections' 80px scroll-margin:
+   matching it exactly puts a jumped-to heading right on the boundary, where
+   sub-pixel rounding decides whether it counts, and the section above gets
+   marked instead. */
 addEventListener("DOMContentLoaded", () => {
   const links = document.querySelectorAll('.doc-nav a[href^="#"]');
   if (!links.length) return;
@@ -169,12 +169,18 @@ addEventListener("DOMContentLoaded", () => {
      negative top, so "topmost visible" always picks the one above the one you
      are actually reading. The observer is only a cheap trigger; the decision is
      this comparison, which is what makes clicking a link mark the right entry. */
-  const LINE = 80;
+  const LINE = 88;
+  const lastLink = [...byId.values()].at(-1);
   const pick = () => {
     let current = null;
     byId.forEach((link, el) => {              // Map keeps document order
       if (el.getBoundingClientRect().top <= LINE) current = link;
     });
+    /* The last section can never reach the trigger line: once the scroll
+       ends at the bottom of a scrollable page, mark it explicitly. */
+    const doc = document.documentElement;
+    if (lastLink && doc.scrollHeight > innerHeight + 1 &&
+        innerHeight + scrollY >= doc.scrollHeight - 2) current = lastLink;
     mark(current || byId.values().next().value);
   };
 

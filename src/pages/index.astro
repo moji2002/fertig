@@ -55,16 +55,29 @@ const schema = {
 
 <section class="fertig-landing-section" id="quick-start" aria-labelledby="quick-start-title">
   <p class="fertig-sc">QUICK START</p>
-  <h2 id="quick-start-title">One stylesheet between you and a designed page</h2>
-  <p>Install from npm, link the stylesheet, and write ordinary semantic HTML. fertig does the rest.</p>
-  <pre><code class="language-bash">npm install fertig</code></pre>
-  <pre><code class="language-html">&lt;link rel="stylesheet" href="fertig.min.css"&gt;
-
-&lt;main&gt;
+  <h2 id="quick-start-title">Three steps to a designed page</h2>
+  <p>No build step, no runtime, no class names. Install, link, write.</p>
+  <div data-grid>
+    <div data-card>
+      <h3>1. Install</h3>
+      <p>Get the package from npm, or link the CDN build directly.</p>
+      <pre><code class="language-bash">npm install fertig</code></pre>
+    </div>
+    <div data-card>
+      <h3>2. Link the sheet</h3>
+      <p>One stylesheet in your head. That is the whole setup.</p>
+      <pre><code class="language-html">&lt;link rel="stylesheet" href="fertig.min.css"&gt;</code></pre>
+    </div>
+    <div data-card>
+      <h3>3. Write HTML</h3>
+      <p>Ordinary semantic markup comes out designed.</p>
+      <pre><code class="language-html">&lt;main&gt;
   &lt;h1&gt;Hello&lt;/h1&gt;
-  &lt;p&gt;A paragraph, already styled.&lt;/p&gt;
+  &lt;p&gt;Already styled.&lt;/p&gt;
   &lt;button&gt;Save&lt;/button&gt;
 &lt;/main&gt;</code></pre>
+    </div>
+  </div>
   <p class="fertig-actions">
     <a data-variant="outline" href="docs.html">Follow the guide</a>
   </p>
@@ -76,7 +89,7 @@ const schema = {
   <div data-grid>
     <div data-card>
       <h3>No class names</h3>
-      <p>Elements arrive styled by default. Add classes only when you want to override something.</p>
+      <p>Elements arrive styled by default. Add a data attribute only when you want to override something.</p>
     </div>
     <div data-card>
       <h3>Native by default</h3>
@@ -131,7 +144,7 @@ const schema = {
   <h2 id="questions-title">Questions, answered</h2>
   <details>
     <summary>Do I have to write utility classes?</summary>
-    <p>No. Semantic HTML comes out designed. Optional utility classes exist for one-off adjustments, not as a requirement.</p>
+    <p>No. Semantic HTML comes out designed. Optional utilities stay in Tailwind when you need one-off adjustments.</p>
   </details>
   <details>
     <summary>Does it need JavaScript?</summary>

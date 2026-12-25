@@ -10,14 +10,14 @@ const description = "Reference for fertig installation, layout, component behavi
   canonical="docs.html"
   active="docs"
   pageTitle="Documentation"
-  pageIntro="Installation, layout, component behavior, design tokens, accessibility and browser support. Visual examples live in the component catalogue."
+  pageIntro="Installation, layout, component behavior, design tokens, accessibility and browser support. Live previews and copyable markup live in the component catalogue."
   langs={["javascript", "bash"]}
 >
 <main id="main-content" class="fertig-page">
   <nav class="doc-nav" aria-label="Documentation sections">
     <a href="#install">Install</a>
     <a href="#layout">Layout</a>
-    <a href="#catalogue">Elements &amp; components</a>
+    <a href="#catalogue">Components</a>
     <a href="#tabs">Tab behavior</a>
     <a href="#hooks">Hooks &amp; utilities</a>
     <a href="#tokens">Tokens</a>
@@ -28,99 +28,96 @@ const description = "Reference for fertig installation, layout, component behavi
   </nav>
 
   <div class="fertig-docs-content doc-body">
-      <section class="fertig-doc-section" id="install">
-        <h2>Install</h2>
-        <div data-grid>
-          <div>
-            <h3>From npm</h3>
-            <pre><code class="language-bash">npm install fertig</code></pre>
-            <p><small>Then import it through your bundler:</small></p>
-            <pre><code class="language-css">@import "fertig";</code></pre>
-          </div>
-          <div>
-            <h3>From a CDN</h3>
-            <pre><code class="language-html">&lt;link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css"&gt;</code></pre>
-            <p><small>No tooling required at all.</small></p>
-          </div>
+    <section class="fertig-doc-section" id="install">
+      <h2>Install</h2>
+      <p>fertig is a stylesheet and nothing else. Pick a package manager or a plain link tag — both give you the same sheet.</p>
+      <div data-grid>
+        <div>
+          <h3>From npm</h3>
+          <pre><code class="language-bash">npm install fertig</code></pre>
+          <p><small>Then import it in your bundler:</small></p>
+          <pre><code class="language-css">@import "fertig";</code></pre>
         </div>
-        <p>The package ships four CSS files. <code>fertig.css</code> is commented
-          source meant to be read and edited, and <code>fertig.min.css</code> is
-          what you serve. The optional <code>fertig-themes.css</code> layer adds
-          the explicit schemes, with a minified twin.</p>
-        <table>
-          <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
-          <tbody>
-            <tr><td><code>fertig.min.css</code></td><td>44.0 KB</td><td>9.2 KB</td></tr>
-          </tbody>
-        </table>
-      </section>
+        <div>
+          <h3>From a CDN</h3>
+          <pre><code class="language-html">&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/fertig@6/fertig.min.css"&gt;</code></pre>
+          <p><small>No tooling required at all.</small></p>
+        </div>
+      </div>
+      <p>The package ships four CSS files. <code>fertig.css</code> is commented
+        source meant to be read and edited, and <code>fertig.min.css</code> is
+        what you serve. The optional <code>fertig-themes.css</code> layer adds
+        the two explicit schemes, each with a minified twin.</p>
+      <table>
+        <thead><tr><th>Build</th><th>Raw</th><th>Gzip</th></tr></thead>
+        <tbody>
+          <tr><td><code>fertig.min.css</code></td><td>44.0 KB</td><td>9.2 KB</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-      <section class="fertig-doc-section" id="layout">
-        <h2>Layout</h2>
-        <p>fertig has no <code>.container</code>. Direct children of
-          <code>&lt;body&gt;</code> are the containers, so page structure
-          <em>is</em> layout.</p>
-        <pre><code class="language-html">&lt;body&gt;
+    <section class="fertig-doc-section" id="layout">
+      <h2>Layout</h2>
+      <p>There is no <code>.container</code> class to reach for. Direct children of
+        <code>&lt;body&gt;</code> are the containers, so your page structure
+        <em>is</em> the layout.</p>
+      <pre><code class="language-html">&lt;body&gt;
   &lt;nav&gt;…&lt;/nav&gt;       &lt;!-- full-bleed toolbar, contents on the measure --&gt;
   &lt;header&gt;…&lt;/header&gt;  &lt;!-- the content canvas starts here --&gt;
   &lt;main&gt;…&lt;/main&gt;
   &lt;footer&gt;…&lt;/footer&gt;
 &lt;/body&gt;</code></pre>
-        <p><code>&lt;nav&gt;</code> becomes an opaque sticky toolbar. It spans the viewport while its contents stay on
-          the page column, so the bar reads full-width without the text sliding
-          out to the edges.</p>
+      <p><code>&lt;nav&gt;</code> becomes an opaque sticky toolbar: it spans the viewport while its contents stay on the page column, so the bar reads full-width without the text sliding to the edges.</p>
 
-        <h3>Frameworks</h3>
-        <p>One wrapper is fine. React, Vue, Svelte and Next render into a mount
-          node, so the shell matches <code>body</code>&rsquo;s children
-          <em>or</em> the children of a single <code>#root</code>,
-          <code>#app</code>, <code>#__next</code> or
-          <code>[data-fertig]</code> wrapper &mdash; no configuration:</p>
-        <pre><code class="language-html">&lt;body&gt;
+      <h3>Frameworks</h3>
+      <p>One wrapper is fine. React, Vue, Svelte, and Next render into a mount node, so the shell matches the children of
+        <code>&lt;body&gt;</code> or of a single <code>#root</code>,
+        <code>#app</code>, <code>#__next</code>, or
+        <code>[data-fertig]</code> wrapper — no configuration:</p>
+      <pre><code class="language-html">&lt;body&gt;
   &lt;div id="root"&gt;
-    &lt;nav&gt;&hellip;&lt;/nav&gt;
-    &lt;main&gt;&hellip;&lt;/main&gt;
+    &lt;nav&gt;…&lt;/nav&gt;
+    &lt;main&gt;…&lt;/main&gt;
   &lt;/div&gt;
 &lt;/body&gt;</code></pre>
-        <p>Deeper than that, or a mount node named something else, and you
-          re-point the shell yourself &mdash; it is the only place
-          <code>body &gt;</code> appears:</p>
-        <pre><code class="language-css">#shell &gt; * &#123; padding-inline: var(--fertig-gutter) &#125;
+      <p>Deeper nesting, or a mount node with another name, means re-pointing the shell yourself — it is the only place <code>body &gt;</code> appears:</p>
+      <pre><code class="language-css">#shell &gt; * &#123; padding-inline: var(--fertig-gutter) &#125;
 #shell &gt; header, #shell &gt; main, #shell &gt; footer &#123; background: var(--fertig-bg) &#125;</code></pre>
 
-        <h3>Width</h3>
-        <p>Body-level containers have no maximum width. Cap long-form copy
-          with <code>max-inline-size: 38rem</code> in your own CSS
-          &mdash; about seventy characters. The <code>--fertig-gutter</code> page
-          gutter responds from 1.15rem on narrow phones to 1.9rem on larger
-          screens. <code>--fertig-content-width</code> (72rem by default)
-          controls the content column, and <code>--fertig-nav-width</code>
-          follows it for the toolbar.</p>
-      </section>
+      <h3>Width</h3>
+      <p>Body-level containers have no maximum width. Cap long-form copy with
+        <code>max-inline-size: 38rem</code> in your own CSS — about seventy
+        characters. The <code>--fertig-gutter</code> page gutter flexes from
+        1.15rem on narrow phones to 1.9rem on larger screens,
+        <code>--fertig-content-width</code> (72rem by default) controls the
+        content column, and <code>--fertig-nav-width</code> follows it for the toolbar.</p>
+    </section>
 
-      <section class="fertig-doc-section" id="catalogue">
-        <h2>Elements and components</h2>
-        <p>This page is the reference for behavior, tokens, classes and
-          accessibility. Live previews and copyable markup have one home in
-          the component catalogue, so examples do not drift between pages.</p>
-        <table>
-          <thead><tr><th>Area</th><th>What is covered</th></tr></thead>
-          <tbody>
-            <tr><td>Content</td><td>Typography, lists, code and quotations</td></tr>
-            <tr><td>Controls</td><td>Forms, compound fields, input groups, one-time codes, switches and tabs</td></tr>
-            <tr><td>Display</td><td>Surfaces, cards, items, empty states, tables, pills and loading states</td></tr>
-            <tr><td>Navigation</td><td>Breadcrumbs, menus, listboxes and segmented controls</td></tr>
-            <tr><td>Feedback</td><td>Tones, tooltips, dialogs and disclosures</td></tr>
-          </tbody>
-        </table>
-        <p><a data-variant="primary" href="components.html">Browse the component catalogue</a></p>
+    <section class="fertig-doc-section" id="catalogue">
+      <h2>Components</h2>
+      <p>This page is the reference for behavior, tokens, hooks, and
+        accessibility. Live previews and copyable markup have one home in the
+        component catalogue, so examples never drift between pages.</p>
+      <table>
+        <thead><tr><th>Area</th><th>What is covered</th></tr></thead>
+        <tbody>
+          <tr><td>Content</td><td>Typography, lists, code and quotations</td></tr>
+          <tr><td>Controls</td><td>Forms, compound fields, input groups, one-time codes, switches and tabs</td></tr>
+          <tr><td>Display</td><td>Surfaces, cards, items, empty states, tables, badges and loading states</td></tr>
+          <tr><td>Navigation</td><td>Breadcrumbs, menus, listboxes and segmented controls</td></tr>
+          <tr><td>Feedback</td><td>Tones, tooltips, dialogs and disclosures</td></tr>
+        </tbody>
+      </table>
+      <p><a data-variant="primary" href="components.html">Browse the component catalogue</a></p>
+    </section>
 
-        <h3 id="tabs">Tabs need a controller</h3>
-        <p>CSS can style an ARIA tab widget, but it cannot update
-          <code>aria-selected</code>, switch the associated panel or manage
-          arrow-key focus. Use a small controller for those behaviors:</p>
-        <pre tabindex="0" aria-label="JavaScript tab controller"><code class="language-javascript">document.querySelectorAll('[role=tablist]').forEach(list =&gt; &#123;
+    <section class="fertig-doc-section" id="tabs">
+      <h2>Tab behavior</h2>
+      <p>CSS can style an ARIA tab widget, but it cannot update
+        <code>aria-selected</code>, switch the associated panel, or manage
+        arrow-key focus. A small controller covers those behaviors:</p>
+      <pre tabindex="0" aria-label="JavaScript tab controller"><code class="language-javascript">document.querySelectorAll('[role=tablist]').forEach(list =&gt; &#123;
   const tabs = [...list.querySelectorAll('[role=tab]')];
   const show = tab =&gt; tabs.forEach(t =&gt; &#123;
     const on = t === tab;
@@ -144,321 +141,196 @@ const description = "Reference for fertig installation, layout, component behavi
   &#125;);
   show(tabs.find(t =&gt; t.getAttribute('aria-selected') === 'true') || tabs[0]);
 &#125;);</code></pre>
-        <aside><code>&lt;details&gt;</code> is a disclosure control, not a tab.
-          Its semantics and keyboard behavior are different, so it should not
-          be given tab roles or tab-like styling.</aside>
-      </section>
+      <aside data-surface><code>&lt;details&gt;</code> is a disclosure control, not a tab.
+        Its semantics and keyboard behavior differ, so it should never be given
+        tab roles or tab-like styling.</aside>
+    </section>
 
-      <section class="fertig-doc-section" id="hooks">
-        <h2>Semantic hooks</h2>
-        <p>fertig ships no classes. Styling hooks are semantic HTML elements
-          and <code>data-*</code> or ARIA attributes &mdash; link one stylesheet
-          and write ordinary HTML.</p>
-        <table>
-          <thead><tr><th>Hook</th><th>Does</th></tr></thead>
-          <tbody>
-            <tr><td><code>[data-card]</code></td><td>Raised panel</td></tr>
-            <tr><td><code>[data-badge]</code></td><td>Small pill label</td></tr>
-            <tr><td><code>[data-variant]</code></td><td>Button and link variants</td></tr>
-            <tr><td><code>[data-field]</code></td><td>Compound text field</td></tr>
-            <tr><td><code>table</code></td><td>Data table</td></tr>
-          </tbody>
-        </table>
-        <p>Plus <code>data-variant="primary"</code> for a filled button, which
-          <code>type="submit"</code> already gets from the semantic base.</p>
+    <section class="fertig-doc-section" id="hooks">
+      <h2>Semantic hooks</h2>
+      <p>fertig ships no classes. Styling hooks are semantic HTML elements and
+        <code>data-*</code> or ARIA attributes — link one stylesheet and write
+        ordinary HTML.</p>
+      <table>
+        <thead><tr><th>Hook</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td><code>[data-card]</code></td><td>Raised panel, with <code>=flat</code> and <code>=outline</code> variants</td></tr>
+          <tr><td><code>[data-badge]</code></td><td>Small pill label, tinted by <code>data-tone</code></td></tr>
+          <tr><td><code>[data-variant]</code></td><td>Button and link variants</td></tr>
+          <tr><td><code>[data-field]</code></td><td>Compound field grouping</td></tr>
+          <tr><td><code>table</code></td><td>Data table, rounded and scrollable on small screens</td></tr>
+        </tbody>
+      </table>
 
-        <h3>Utilities with Tailwind</h3>
-        <p>fertig ships components, not utilities. For one-off layout, spacing,
-          and visibility utilities, pair it with Tailwind CSS. Load Tailwind
-          after fertig so its utilities layer follows fertig's
-          <code>@layer fertig, fertig-a11y</code> and wins the cascade:</p>
-        <pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css"&gt;
+      <h3>Utilities with Tailwind</h3>
+      <p>fertig ships components, not utilities. For one-off layout, spacing,
+        and visibility utilities, pair it with Tailwind CSS. Load Tailwind
+        after fertig so its utilities layer follows fertig's
+        <code>@layer fertig,fertig-a11y</code> and wins the cascade:</p>
+      <pre><code class="language-html">&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fertig/fertig.min.css"&gt;
 &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4/index.css"&gt;
 
 &lt;div data-card class="flex items-center gap-4"&gt;
   &lt;h2&gt;Invoices&lt;/h2&gt;
   &lt;span data-badge data-tone="warn"&gt;pending&lt;/span&gt;
 &lt;/div&gt;</code></pre>
-      </section>
+    </section>
 
-      <section class="fertig-doc-section" id="tokens">
-        <h2>Tokens</h2>
-        <p>The core tokens cover most theming. Set them in your own
-          <code>:root</code> after the sheet &mdash; unlayered CSS wins over the
-          layered sheet.</p>
-        <table>
-          <thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead>
-          <tbody>
-            <tr><td><code>--fertig-bg</code></td><td><code>light-dark(#f4f4f3, #1a1c19)</code></td><td>Page ground</td></tr>
-            <tr><td><code>--fertig-surface</code></td><td><code>light-dark(#ffffff, #232620)</code></td><td>Content and field surfaces</td></tr>
-            <tr><td><code>--fertig-surface-2</code></td><td><code>light-dark(#fafafa, #2a2d27)</code></td><td>Quiet surfaces, code blocks, table headers</td></tr>
-            <tr><td><code>--fertig-ink</code></td><td><code>light-dark(#0a0a0a, #f0eee8)</code></td><td>Primary text; filled buttons sit on it</td></tr>
-            <tr><td><code>--fertig-ink-2</code></td><td><code>light-dark(#404040, #c4c1b6)</code></td><td>Secondary text and button labels</td></tr>
-            <tr><td><code>--fertig-muted</code></td><td><code>light-dark(#6f6f6f, #999790)</code></td><td>Muted text, AA-corrected; <code>--fertig-muted-2</code> is decorative only</td></tr>
-            <tr><td><code>--fertig-hairline</code></td><td><code>light-dark(#ececea, #353830)</code></td><td>Hairline borders</td></tr>
-            <tr><td><code>--fertig-pill-bg</code></td><td><code>light-dark(#f1f1ef, #2a2d27)</code></td><td>Buttons, badges, tabs, switches</td></tr>
-            <tr><td><code>--fertig-accent</code></td><td><code>light-dark(#dde3cf, #4a5c34)</code></td><td>Accent wash: selection, soft buttons, pressed states</td></tr>
-            <tr><td><code>--fertig-accent-ink</code></td><td><code>light-dark(#2a3318, #e2e8d2)</code></td><td>Text sitting on the accent wash</td></tr>
-            <tr><td><code>--fertig-accent-solid</code></td><td><code>light-dark(#5b6a3e, #8aa05a)</code></td><td>Accent: links, focus rings, caret, checkboxes, progress</td></tr>
-            <tr><td><code>--fertig-focus-ring</code></td><td>surface and accent-solid rings</td><td><code>:focus-visible</code> outline</td></tr>
-            <tr><td><code>--fertig-r-sm</code> / <code>--fertig-r-md</code> / <code>--fertig-r-lg</code></td><td>8 / 10 / 14px</td><td>Control, card and dialog radii</td></tr>
-            <tr><td><code>--fertig-r-xs</code> / <code>--fertig-r-pill</code></td><td>6px / 999px</td><td>Inline code radius and pill radius</td></tr>
-            <tr><td><code>--fertig-shadow-1</code> … <code>--fertig-shadow-3</code></td><td>soft elevation</td><td>Cards, popovers, dialogs</td></tr>
-            <tr><td><code>--fertig-font-sans</code> / <code>--fertig-font-mono</code> / <code>--fertig-font-display</code></td><td>Inter / Geist Mono / Geist</td><td>Text, code and display type</td></tr>
-            <tr><td><code>--fertig-content-width</code></td><td>72rem</td><td>Content column; <code>--fertig-nav-width</code> follows it</td></tr>
-            <tr><td><code>--fertig-gutter</code></td><td><code>clamp(1.15rem, 4vw, 1.9rem)</code></td><td>Responsive page gutter</td></tr>
-          </tbody>
-        </table>
-        <p>Status tones ship as four families &mdash; <code>--fertig-pos-*</code>,
-          <code>--fertig-neg-*</code>, <code>--fertig-warn-*</code> and
-          <code>--fertig-info-*</code> &mdash; each with <code>-bg</code>,
-          <code>-ink</code> and <code>-line</code> parts, used directly by
-          <code>data-tone</code> badges, banners and asides.</p>
+    <section class="fertig-doc-section" id="tokens">
+      <h2>Tokens</h2>
+      <p>The core tokens cover most theming. Set them in your own
+        <code>:root</code> after the sheet — unlayered CSS wins over the
+        layered sheet.</p>
+      <table>
+        <thead><tr><th>Token</th><th>Default</th><th>Controls</th></tr></thead>
+        <tbody>
+          <tr><td><code>--fertig-bg</code></td><td><code>light-dark(#f4f4f3, #1a1c19)</code></td><td>Page ground</td></tr>
+          <tr><td><code>--fertig-surface</code></td><td><code>light-dark(#ffffff, #232620)</code></td><td>Content and field surfaces</td></tr>
+          <tr><td><code>--fertig-surface-2</code></td><td><code>light-dark(#fafafa, #2a2d27)</code></td><td>Quiet surfaces, code blocks, table headers</td></tr>
+          <tr><td><code>--fertig-ink</code></td><td><code>light-dark(#0a0a0a, #f0eee8)</code></td><td>Primary text; filled buttons sit on it</td></tr>
+          <tr><td><code>--fertig-ink-2</code></td><td><code>light-dark(#404040, #c4c1b6)</code></td><td>Secondary text and button labels</td></tr>
+          <tr><td><code>--fertig-muted</code></td><td><code>light-dark(#6f6f6f, #999790)</code></td><td>Muted text, AA-corrected; <code>--fertig-muted-2</code> is decorative only</td></tr>
+          <tr><td><code>--fertig-hairline</code></td><td><code>light-dark(#ececea, #353830)</code></td><td>Hairline borders</td></tr>
+          <tr><td><code>--fertig-pill-bg</code></td><td><code>light-dark(#f1f1ef, #2a2d27)</code></td><td>Buttons, badges, tabs, switches</td></tr>
+          <tr><td><code>--fertig-accent</code></td><td><code>light-dark(#dde3cf, #4a5c34)</code></td><td>Accent wash: selection, soft buttons, pressed states</td></tr>
+          <tr><td><code>--fertig-accent-ink</code></td><td><code>light-dark(#2a3318, #e2e8d2)</code></td><td>Text sitting on the accent wash</td></tr>
+          <tr><td><code>--fertig-accent-solid</code></td><td><code>light-dark(#5b6a3e, #8aa05a)</code></td><td>Accent: links, focus rings, caret, checkboxes, progress</td></tr>
+          <tr><td><code>--fertig-focus-ring</code></td><td>surface and accent-solid rings</td><td><code>:focus-visible</code> outline</td></tr>
+          <tr><td><code>--fertig-r-sm</code> / <code>--fertig-r-md</code> / <code>--fertig-r-lg</code></td><td>8 / 10 / 14px</td><td>Control, card and dialog radii</td></tr>
+          <tr><td><code>--fertig-r-xs</code> / <code>--fertig-r-pill</code></td><td>6px / 999px</td><td>Inline code radius and pill radius</td></tr>
+          <tr><td><code>--fertig-shadow-1</code> … <code>--fertig-shadow-3</code></td><td>soft elevation</td><td>Cards, popovers, dialogs</td></tr>
+          <tr><td><code>--fertig-font-sans</code> / <code>--fertig-font-mono</code> / <code>--fertig-font-display</code></td><td>Inter / Geist Mono / Geist</td><td>Text, code and display type</td></tr>
+          <tr><td><code>--fertig-content-width</code></td><td>72rem</td><td>Content column; <code>--fertig-nav-width</code> follows it</td></tr>
+          <tr><td><code>--fertig-gutter</code></td><td><code>clamp(1.15rem, 4vw, 1.9rem)</code></td><td>Responsive page gutter</td></tr>
+        </tbody>
+      </table>
+      <p>Status tones ship as four families — <code>--fertig-pos-*</code>,
+        <code>--fertig-neg-*</code>, <code>--fertig-warn-*</code>, and
+        <code>--fertig-info-*</code> — each with <code>-bg</code>,
+        <code>-ink</code>, and <code>-line</code> parts, used by
+        <code>data-tone</code> badges and asides.</p>
 
-        <h3 id="themes">Themes</h3>
-        <p>Two explicit schemes ship: <code>fertig-light</code> and
-          <code>fertig-dark</code>. Load <code>fertig-themes.css</code> and put
-          one on <code>&lt;html&gt;</code>; omit it and the base follows the
-          operating system.</p>
-        <pre><code class="language-html">&lt;html data-theme="fertig-light"&gt;
+      <h3 id="themes">Themes</h3>
+      <p>Two explicit schemes ship: <code>fertig-light</code> and
+        <code>fertig-dark</code>. Load <code>fertig-themes.css</code> and put
+        one on <code>&lt;html&gt;</code>; omit it and the base follows the
+        operating system.</p>
+      <pre><code class="language-html">&lt;html data-theme="fertig-light"&gt;
 &lt;!-- or "fertig-dark"; omit to follow the OS --&gt;</code></pre>
-        <p>There are no named accents and no legacy theme values. To retint a
-          region, override the fertig tokens on that element &mdash; or use
-          <code>data-tone="ok|warn|err|info"</code>, which repoints the accent
-          tokens locally.</p>
+      <p>There are no named accents and no legacy theme values. To retint a
+        region, override the fertig tokens on that element — or use
+        <code>data-tone="ok|warn|err|info"</code>, which repoints the accent
+        tokens locally.</p>
+      <p><a href="playground.html">Try these live in the playground →</a>
+        Change the accent and radius and watch real components restyle.</p>
+      <aside data-surface>If you override <code>--fertig-accent-solid</code>,
+        check it against <code>--fertig-bg</code> and <code>--fertig-surface</code>:
+        links and focus rings read it directly, and it needs at least 4.5:1 to
+        stay readable. The default pairs are measured in
+        <a href="#a11y">Accessibility</a>.</aside>
+    </section>
 
-        <p><a href="index.html#customize">Try these live on the homepage →</a>
-          Move the accent and the radius and watch real components restyle.</p>
-
-        <aside data-tone="warn">If you override <code>--fertig-accent-solid</code>,
-          check it against <code>--fertig-bg</code> and <code>--fertig-surface</code>:
-          links and focus rings read it directly, and it needs at least 4.5:1
-          to stay readable. The default pairs are measured in
-          <a href="#a11y">Accessibility</a>.</aside>
-      </section>
-
-      <section class="fertig-doc-section" id="recipes">
-        <h2>Recipes</h2>
-        <div data-grid>
-          <div>
-            <h3>Your brand accent</h3>
-            <pre><code class="language-css">:root &#123;
+    <section class="fertig-doc-section" id="recipes">
+      <h2>Recipes</h2>
+      <div data-grid>
+        <div>
+          <h3>Your brand accent</h3>
+          <pre><code class="language-css">:root &#123;
   --fertig-accent-solid: light-dark(#5b6a3e, #8aa05a);
   --fertig-accent:       light-dark(#dde3cf, #4a5c34);
   --fertig-accent-ink:   light-dark(#2a3318, #e2e8d2);
 &#125;</code></pre>
-            <h3>Sharp corners</h3>
-            <pre><code class="language-css">:root &#123;
+          <h3>Sharp corners</h3>
+          <pre><code class="language-css">:root &#123;
   --fertig-r-sm: 0; --fertig-r-md: 0;
   --fertig-r-lg: 0; --fertig-r-pill: 0;
 &#125;</code></pre>
-            <p><small>Squares controls, cards, dialogs and pills too.</small></p>
-            <h3>Flat, no depth</h3>
-            <pre><code class="language-css">:root &#123; --fertig-shadow-1: none; --fertig-shadow-2: none; --fertig-shadow-3: none &#125;</code></pre>
-          </div>
-          <div>
-            <h3>A different font</h3>
-            <pre><code class="language-css">:root &#123;
+          <p><small>Squares controls, cards, dialogs, and pills too.</small></p>
+          <h3>Flat, no depth</h3>
+          <pre><code class="language-css">:root &#123; --fertig-shadow-1: none; --fertig-shadow-2: none; --fertig-shadow-3: none &#125;</code></pre>
+        </div>
+        <div>
+          <h3>A different font</h3>
+          <pre><code class="language-css">:root &#123;
   --fertig-font-sans:    "Inter", system-ui, sans-serif;
   --fertig-font-mono:    "Berkeley Mono", ui-monospace, monospace;
   --fertig-font-display: "Inter", system-ui, sans-serif;
 &#125;</code></pre>
-            <h3>Narrower content column</h3>
-            <pre><code class="language-css">:root &#123; --fertig-content-width: 52rem &#125;</code></pre>
-            <h3>Force a scheme</h3>
-            <pre><code class="language-html">&lt;html data-theme="fertig-dark"&gt;
+          <h3>Narrower content column</h3>
+          <pre><code class="language-css">:root &#123; --fertig-content-width: 52rem &#125;</code></pre>
+          <h3>Force a scheme</h3>
+          <pre><code class="language-html">&lt;html data-theme="fertig-dark"&gt;
 &lt;!-- or "fertig-light"; omit to follow the OS --&gt;</code></pre>
-          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="fertig-doc-section" id="rtl">
-        <h2>Right-to-left</h2>
-        <p>Set the direction and the sheet mirrors. There is nothing to
-          configure and no second file to load:</p>
-        <pre><code class="language-html">&lt;html lang="fa" dir="rtl"&gt;</code></pre>
-        <p>Every inline-direction rule is flow-relative —
-          <code>padding-inline-start</code>, <code>border-inline-start</code>,
-          <code>margin-inline-end</code>, <code>text-align: start</code>,
-          <code>border-start-end-radius</code> — so list markers, blockquote
-          rules, table gutters, breadcrumb
-          separators, the segmented control's rounded ends and the toolbar's
-          trailing control all move to the correct side.</p>
-        <p>Two things cannot be said logically: <code>translate</code>, which
-          moves the switch knob, and the fallback
-          <code>&lt;select&gt;</code> chevron's background position. Both carry
-          a <code>:dir(rtl)</code> rule. The layout hooks follow the same
-          discipline &mdash; <code>data-row</code> and <code>data-grid</code>
-          use flow-relative properties throughout.</p>
-        <p>Verified by rendering a Persian page in both directions and
-          measuring, not by reading the source.</p>
-      </section>
+    <section class="fertig-doc-section" id="rtl">
+      <h2>Right-to-left</h2>
+      <p>Set the direction and the sheet mirrors. There is nothing to configure
+        and no second file to load:</p>
+      <pre><code class="language-html">&lt;html lang="fa" dir="rtl"&gt;</code></pre>
+      <p>Every inline-direction rule is flow-relative —
+        <code>padding-inline-start</code>, <code>border-inline-start</code>,
+        <code>margin-inline-end</code>, <code>text-align: start</code>,
+        <code>border-start-end-radius</code> — so list markers, blockquote
+        rules, table gutters, breadcrumb separators, the segmented control's
+        rounded ends, and the toolbar's trailing control all move to the correct
+        side.</p>
+      <p>Two things cannot be expressed logically: <code>translate</code>, which
+        moves the switch knob, and the fallback <code>&lt;select&gt;</code>
+        chevron's background position. Both carry a <code>:dir(rtl)</code> rule.
+        The layout hooks follow the same discipline — <code>data-row</code> and
+        <code>data-grid</code> use flow-relative properties throughout.</p>
+    </section>
 
-      <section class="fertig-doc-section" id="a11y">
-        <h2>Accessibility</h2>
-        <p>Every foreground and background pair clears WCAG 2.1 AA in both
-          schemes, calculated from the computed token values rather than
-          assumed from the palette.</p>
-        <table>
-          <thead><tr><th>Pair</th><th>Light</th><th>Dark</th></tr></thead>
-          <tbody>
-            <tr><td>Body text on page ground</td><td>17.99</td><td>14.79</td></tr>
-            <tr><td>Muted text on page ground</td><td>4.57</td><td>5.87</td></tr>
-            <tr><td>Links on page ground</td><td>5.34</td><td>5.93</td></tr>
-            <tr><td>Muted text on surface</td><td>5.02</td><td>5.25</td></tr>
-            <tr><td>Primary button text</td><td>19.80</td><td>13.22</td></tr>
-            <tr><td>Text on accent wash</td><td>10.07</td><td>5.82</td></tr>
-            <tr><td>Status tones (ok / warn / err / info)</td><td>5.33–7.17</td><td>6.86–8.62</td></tr>
-          </tbody>
-        </table>
-        <ul>
-          <li>Motion sits behind <code>prefers-reduced-motion</code></li>
-          <li>Focus is visible via <code>:focus-visible</code>, never removed</li>
-          <li>Components read the same ARIA attributes screen readers do</li>
-          <li>Errors use explicit <code>aria-invalid</code>, or
-            <code>:user-invalid</code> after native validation runs</li>
-        </ul>
-      </section>
+    <section class="fertig-doc-section" id="a11y">
+      <h2>Accessibility</h2>
+      <p>Every foreground and background pair clears WCAG 2.1 AA in both
+        schemes, calculated from the computed token values rather than assumed
+        from the palette.</p>
+      <table>
+        <thead><tr><th>Pair</th><th>Light</th><th>Dark</th></tr></thead>
+        <tbody>
+          <tr><td>Body text on page ground</td><td>17.99</td><td>14.79</td></tr>
+          <tr><td>Muted text on page ground</td><td>4.57</td><td>5.87</td></tr>
+          <tr><td>Links on page ground</td><td>5.34</td><td>5.93</td></tr>
+          <tr><td>Muted text on surface</td><td>5.02</td><td>5.25</td></tr>
+          <tr><td>Primary button text</td><td>19.80</td><td>13.22</td></tr>
+          <tr><td>Text on accent wash</td><td>10.07</td><td>5.82</td></tr>
+          <tr><td>Status tones (ok / warn / err / info)</td><td>5.33–7.17</td><td>6.86–8.62</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Motion sits behind <code>prefers-reduced-motion</code></li>
+        <li>Focus is visible via <code>:focus-visible</code>, never removed</li>
+        <li>Components read the same ARIA attributes screen readers do</li>
+        <li>Errors use explicit <code>aria-invalid</code>, or
+          <code>:user-invalid</code> after native validation runs</li>
+      </ul>
+    </section>
 
-      <section class="fertig-doc-section" id="support">
-        <h2>Browser support</h2>
-        <p>The policy is a two-year window on <em>browsers</em>, not on CSS:
-          fertig runs in anything released since August 2024. The CSS itself is
-          older and duller than that — <code>@layer</code> has been cross-engine
-          since 2022, <code>color-mix()</code> since 2023,
-          <code>light-dark()</code> since May 2024. The newest thing the sheet
-          asks for is <code>transition-behavior: allow-discrete</code> for
-          dialog and popover transitions, cross-engine since August 2024 — and
-          it is decorative: an engine without it simply skips the transition.
-          Floor: <strong>Chrome 123+, Safari 17.5+, Firefox 129+</strong>. There
-          is no polyfill, no fallback build and no vendor prefix, with three
-          exceptions that no engine has replaced yet:
-          <code>-webkit-text-size-adjust</code>, the
-          <code>-webkit-text-fill-color</code> autofill repaint, and the
-          <code>progress</code> pseudo-elements.</p>
-        <p>Below the floor there is no fallback palette. Every colour token is a
-          <code>light-dark()</code>, and an engine without it gets invalid
-          tokens rather than a restated palette — the sheet targets evergreen
-          engines only, matching its no-legacy stance.</p>
-
-        <h3>Where the floor comes from</h3>
-        <table>
-          <thead><tr><th>Engine</th><th align="center">Minimum</th><th>Set by</th></tr></thead>
-          <tbody>
-            <tr><td>Chrome / Edge</td><td align="center">123</td><td><code>light-dark()</code> (123)</td></tr>
-            <tr><td>Safari</td><td align="center">17.5</td><td><code>light-dark()</code>, <code>text-wrap: balance</code> (17.5)</td></tr>
-            <tr><td>Firefox</td><td align="center">129</td><td><code>transition-behavior</code> (129); <code>light-dark()</code> is 120</td></tr>
-          </tbody>
-        </table>
-
-        <h3>Which component needs which version</h3>
-        <p>No component asks for more than the floor. Anything a component
-          would <em>like</em> to have, it asks for through <code>@supports</code>,
-          so this table is short on purpose:</p>
-        <table>
-          <thead><tr><th>Feature</th><th align="center">Chrome</th><th align="center">Safari</th><th align="center">Firefox</th><th>Because</th></tr></thead>
-          <tbody>
-            <tr><td>Type, tables, cards, pills, avatars, skeletons, tones, layout utilities</td>
-                <td align="center">123</td><td align="center">17.5</td><td align="center">129</td><td>floor only</td></tr>
-            <tr><td>Forms, buttons, switch, segmented control, tabs</td>
-                <td align="center">123</td><td align="center">17.5</td><td align="center">129</td><td>floor only — <code>:dir()</code> is 120 / 16.4 / 49</td></tr>
-            <tr><td><code>field-sizing: content</code> textareas</td>
-                <td align="center">123</td><td align="center">26.2</td><td align="center">152</td><td><code>@supports (field-sizing: content)</code></td></tr>
-            <tr><td><code>appearance: base-select</code> dropdowns</td>
-                <td align="center">135</td><td align="center">27</td><td align="center">—</td><td><code>@supports (appearance: base-select)</code></td></tr>
-            <tr><td>Anchored <code>[popover]</code> menus</td>
-                <td align="center">129</td><td align="center">26</td><td align="center">147</td><td><code>@supports (position-area: …)</code></td></tr>
-            <tr><td>Menu sizing and visibility</td>
-                <td align="center">125</td><td align="center">26.2</td><td align="center">147</td><td>nested <code>@supports (min-width: anchor-size(width))</code></td></tr>
-            <tr><td><code>&lt;dialog&gt;</code>, drawer, sheet</td>
-                <td align="center">123</td><td align="center">17.5</td><td align="center">129</td><td><code>dialog</code>: 37 / 15.4 / 98</td></tr>
-            <tr><td>Animated disclosures</td>
-                <td align="center">131</td><td align="center">18.4</td><td align="center">143</td><td><code>@supports selector(::details-content)</code> + <code>interpolate-size</code> (129 / — / —)</td></tr>
-          </tbody>
-        </table>
-        <p>Everything else the base sheet styles — cascade layers,
-          <code>color-mix()</code>, <code>:has()</code>, <code>light-dark()</code>,
-          logical properties, <code>popover</code>, <code>dialog</code>,
-          <code>accent-color</code>, <code>caret-color</code> — is at or below
-          the floor.</p>
-
-        <h3>Tested, not assumed</h3>
-        <p>Every release is loaded in Chromium, WebKit and Firefox, every button
-          on every page is clicked, and each page is checked for overflow,
-          broken anchors, duplicate ids, unlabelled inputs and console errors.
-          This is what the current three engines — Chrome 152, Safari 26.6,
-          Firefox 154 — report today:</p>
-        <table>
-          <thead><tr><th>Feature</th><th align="center">Chromium</th><th align="center">WebKit</th><th align="center">Firefox</th></tr></thead>
-          <tbody>
-            <tr><td><code>light-dark()</code>, <code>color-mix()</code>, <code>:has()</code></td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td><code>@layer</code>, logical properties, <code>text-wrap: balance</code></td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td>Anchor positioning, <code>position-area</code></td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td><code>field-sizing</code>, <code>::details-content</code></td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td><code>command</code>/<code>commandfor</code>, <code>closedby</code>, popover</td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td><code>accent-color</code>, <code>caret-color</code></td><td align="center">✓</td><td align="center">✓</td><td align="center">✓</td></tr>
-            <tr><td><code>appearance: base-select</code></td><td align="center">✓</td><td align="center">—</td><td align="center">—</td></tr>
-            <tr><td><code>interpolate-size</code></td><td align="center">✓</td><td align="center">—</td><td align="center">—</td></tr>
-          </tbody>
-        </table>
-        <p>A dash means that engine misses a flourish, not that anything breaks:
-          every one of those sits behind <code>@supports</code>.</p>
-
-        <h3>Cascade layers</h3>
-        <p>The sheet declares two layers,
-          <code>@layer fertig, fertig-a11y</code>. Anything you write outside a
-          layer beats both regardless of specificity, so overriding a rule
-          never turns into a specificity fight and never needs
-          <code>!important</code>:</p>
-        <pre><code class="language-css">/* this wins over everything in the sheet */
-button &#123; background: hotpink &#125;</code></pre>
-
-        <h3>Progressive enhancement</h3>
-        <p>Everything newer than that floor is strictly additive — if the
-          browser has it the page is better, and if not nothing breaks. The
-          gated features and the versions that buy them are in the tables
-          above; the rest of the sheet uses features at or below the floor, so
-          an engine that lacks a declaration simply ignores it.</p>
-
-        <h3>It answers to user and device preferences</h3>
-        <ul>
-          <li><code>prefers-reduced-motion</code> — all transitions and the
-            disclosure animation stop</li>
-          <li><code>prefers-contrast: more</code> — hairlines and secondary
-            text darken</li>
-          <li><code>forced-colors</code> — shadows drop and borders switch to
-            system colours for Windows High Contrast</li>
-          <li><code>pointer: coarse</code> — controls grow to a 44px minimum
-            target, per WCAG 2.5.8</li>
-          <li><code>env(safe-area-inset-*)</code> — the sticky toolbar clears
-            the notch</li>
-          <li><code>update: fast</code> — e-ink and other slow displays never
-            enter a transition in the first place</li>
-          <li><code>inverted-colors</code> — images are re-inverted so the OS
-            does not invert them twice</li>
-        </ul>
-
-        <h3>Content it cannot predict</h3>
-        <p>A classless sheet styles markup it has never seen, so it has to
-          survive the awkward cases:</p>
-        <ul>
-          <li>A pasted URL wraps instead of widening the page
-            (<code>overflow-wrap</code>)</li>
-          <li>Tables scroll themselves below 40rem rather than pushing the
-            layout sideways</li>
-          <li>Autofilled fields are repainted, so the browser’s yellow never
-            appears — least of all in dark mode</li>
-          <li>Required fields are marked, read-only fields look inert
-            (<code>:required</code>, <code>:read-only</code>)</li>
-          <li>Numerals are tabular, so columns of figures line up</li>
-          <li>Print gets real page margins, no stranded lines, and URLs only
-            for external links</li>
-        </ul>
-
-        <p>The demo pages additionally use <code>command</code> /
-          <code>commandfor</code> and <code>closedby</code> to drive dialogs
-          with no JavaScript at all.</p>
-      </section>
+    <section class="fertig-doc-section" id="support">
+      <h2>Browser support</h2>
+      <p>The policy is a two-year window on <em>browsers</em>, not on CSS:
+        fertig runs in anything released since August 2024. The CSS itself is
+        older and duller than that — <code>@layer</code> has been cross-engine
+        since 2022, <code>color-mix()</code> since 2023, and
+        <code>light-dark()</code> since May 2024. The newest thing the sheet
+        asks for is <code>transition-behavior: allow-discrete</code> for dialog
+        and popover transitions, cross-engine since August 2024 — and it is
+        decorative: an engine without it simply skips the transition.
+        Floor: <strong>Chrome 123+, Safari 17.5+, Firefox 129+</strong>. There is
+        no polyfill, no fallback build, and no vendor prefix, with three
+        exceptions no engine has replaced yet:
+        <code>-webkit-text-size-adjust</code>, the
+        <code>-webkit-text-fill-color</code> autofill repaint, and the
+        <code>progress</code> pseudo-elements.</p>
+      <p>Below the floor there is no fallback palette. Every color token is a
+        <code>light-dark()</code>, and an engine without it gets invalid tokens
+        rather than a restated palette — the sheet targets evergreen engines
+        only, matching its no-legacy stance.</p>
+    </section>
   </div>
 </main>
 </SiteLayout>
