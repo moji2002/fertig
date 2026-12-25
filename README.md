@@ -7,7 +7,7 @@ A Sage-inspired plain-CSS interface system for semantic HTML. Link one file and
 write ordinary markup; fertig styles typography, forms, tables, dialogs,
 popovers, navigation, feedback, and common layout patterns.
 
-**37.9 KB raw · 8.6 KB gzipped · no build step · no dependencies · no JavaScript.**
+**42.8 KB raw · 9.4 KB gzipped · no build step · no dependencies · no JavaScript.**
 
 ## Use
 

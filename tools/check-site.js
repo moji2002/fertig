@@ -39,7 +39,10 @@ for (const page of pages) {
   expect(/<meta name="twitter:card" content="summary_large_image">/.test(html),
     `${page} does not request a large social preview`);
   expect((html.match(/<h1\b/g) || []).length === 1, `${page} must have one h1`);
-  expect((html.match(/aria-current="page"/g) || []).length === 1,
+  // Scope to the site shell: component demos in <main> may legitimately use
+  // aria-current="page" inside their own nav elements (breadcrumbs, pagination).
+  const sidebar = html.match(/<aside class="sage-sidebar"[\s\S]*?<\/aside>/)?.[0] ?? '';
+  expect((sidebar.match(/aria-current="page"/g) || []).length === 1,
     `${page} must identify one current navigation item`);
   expect(duplicateIds.length === 0,
     `${page} has duplicate ids: ${duplicateIds.join(', ')}`);
