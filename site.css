@@ -272,7 +272,7 @@ body > * { margin: 0; padding-inline: 0; }
 .fertig-component-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: start; }
 .fertig-component-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 1rem; gap: .75rem; }
 .fertig-component-card[hidden], .fertig-component-empty[hidden] { display: none; }
-.fertig-component-card__head { display: flex; align-items: center; justify-content: flex-start; gap: .75rem; padding-inline-end: 4.5rem; }
+.fertig-component-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .75rem; padding-inline-end: 4.5rem; }
 .fertig-component-card__head .fertig-pill { margin-inline-start: auto; }
 .fertig-component-card__head h3 { margin: 0; }
 .fertig-component-card__preview {

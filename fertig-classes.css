@@ -1,4 +1,4 @@
-/*! fertig-classes v6.0.14 — optional fertig classes for fertig. MIT */
+/*! fertig-classes v6.0.15 — optional fertig classes for fertig. MIT */
 
 /* Optional class-based components. Every rule uses the fertig tokens from
    fertig.css; semantic HTML remains the default when this file is omitted. */
@@ -21,8 +21,9 @@
   }
   .fertig-btn:focus-visible { outline: 0; box-shadow: var(--fertig-focus-ring); }
   .fertig-btn:disabled { cursor: not-allowed; opacity: .5; }
+  .fertig-btn:hover:not(:disabled) { background: var(--fertig-pill-bg-2); color: var(--fertig-ink); }
   .fertig-btn--primary { background: var(--fertig-ink); color: var(--fertig-surface); }
-  .fertig-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-ink) 86%, var(--fertig-surface) 14%); }
+  .fertig-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
   .fertig-btn--secondary { background: var(--fertig-pill-bg); color: var(--fertig-ink-2); }
   .fertig-btn--secondary:hover:not(:disabled) { background: var(--fertig-pill-bg-2); color: var(--fertig-ink); }
   .fertig-btn--ghost { background: transparent; color: var(--fertig-ink-2); }
@@ -30,7 +31,9 @@
   .fertig-btn--outline { background: var(--fertig-surface); color: var(--fertig-ink); border-color: var(--fertig-hairline); }
   .fertig-btn--outline:hover:not(:disabled) { background: var(--fertig-pill-bg); border-color: var(--fertig-muted-2); }
   .fertig-btn--destructive { background: var(--fertig-neg-ink); color: var(--fertig-surface); }
+  .fertig-btn--destructive:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-neg-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
   .fertig-btn--success { background: var(--fertig-pos-ink); color: var(--fertig-surface); }
+  .fertig-btn--success:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-pos-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
   .fertig-btn--sm { font-size: 12px; padding: 6px 10px; }
   .fertig-btn--lg { font-size: 15px; padding: 12px 22px; }
   .fertig-btn--xl { font-size: 16px; padding: 16px 28px; }
@@ -53,6 +56,7 @@
   .fertig-icon-btn--sm { width: 28px; height: 28px; }
   .fertig-icon-btn--lg { width: 40px; height: 40px; }
   .fertig-icon-btn--dark { background: var(--fertig-ink); color: var(--fertig-surface); }
+  .fertig-icon-btn--dark:hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
   .fertig-icon-btn--ghost { background: transparent; }
 
   .fertig-pill {

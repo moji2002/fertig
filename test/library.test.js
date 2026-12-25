@@ -87,6 +87,14 @@ test('focus ring outranks component box-shadows', () => {
   assert.match(css, /:focus-visible:focus-visible \{ outline: 0; box-shadow: var\(--fertig-focus-ring\); \}/);
 });
 
+test('generic button hover cannot override variant text colors', () => {
+  assert.match(css, /:where\(button, \[type=submit\], \[type=button\], \[type=reset\]\):hover:where\(:not\(:disabled\)\)/);
+  assert.doesNotMatch(css, /:is\(button, \[type=submit\], \[type=button\], \[type=reset\]\):hover:not\(:disabled\)/);
+  assert.match(classes, /\.fertig-btn:hover:not\(:disabled\)/);
+  assert.match(classes, /\.fertig-btn--primary:hover:not\(:disabled\)[^}]*color:\s*var\(--fertig-surface\)/);
+  assert.match(classes, /\.fertig-btn--destructive:hover:not\(:disabled\)[^}]*color:\s*var\(--fertig-surface\)/);
+});
+
 test('additional classless components are present', () => {
   for (const selector of [
     'input[type=color]', ':user-invalid', '[data-swap]', '[data-swap-on]',

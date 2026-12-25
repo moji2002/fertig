@@ -1,4 +1,4 @@
-/*! fertig v6.0.14 — fertig plain-CSS interface system. MIT */
+/*! fertig v6.0.15 — fertig plain-CSS interface system. MIT */
 
 /* A clean fertig contract for semantic HTML. No legacy token aliases,
    named-theme compatibility, runtime code, or consumer build step. */
@@ -312,7 +312,7 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  :is(button, [type=submit], [type=button], [type=reset]):hover:not(:disabled) { background: var(--fertig-pill-bg-2); color: var(--fertig-ink); }
+  :where(button, [type=submit], [type=button], [type=reset]):hover:where(:not(:disabled)) { background: var(--fertig-pill-bg-2); color: var(--fertig-ink); }
   :is(button, [type=submit], [type=button], [type=reset]):active:not(:disabled) { translate: 0 1px; }
   [type=submit], button[data-variant=primary] { background: var(--fertig-ink); color: var(--fertig-surface); border-color: transparent; }
   :is([type=submit], button[data-variant=primary]):hover:not(:disabled) { background: color-mix(in srgb, var(--fertig-ink) 86%, var(--fertig-surface) 14%); color: var(--fertig-surface); }
@@ -326,6 +326,9 @@
   :is(button, a, input)[data-variant=soft] { background: var(--fertig-accent); color: var(--fertig-accent-ink); }
   :is(button, a, input)[data-variant=outline] { background: var(--fertig-surface); border-color: var(--fertig-hairline); color: var(--fertig-ink); }
   :is(button, a, input)[data-variant=link] { background: none; border: 0; color: var(--fertig-accent-solid); text-decoration: underline; min-width: 0; padding-inline: .2em; }
+  :is(button, a, input)[data-variant=soft]:hover:not(:disabled) { background: var(--fertig-accent-deep); }
+  :is(button, a, input)[data-variant=outline]:hover:not(:disabled) { background: var(--fertig-pill-bg); border-color: var(--fertig-muted-2); }
+  :is(button, a, input)[data-variant=link]:hover:not(:disabled) { color: var(--fertig-ink); }
   button[aria-pressed=true] { background: var(--fertig-accent); color: var(--fertig-accent-ink); font-weight: 600; }
 
   details { border: 1px solid var(--fertig-hairline); border-radius: var(--fertig-r-lg); padding: .8rem 1rem; background: var(--fertig-surface); box-shadow: var(--fertig-shadow-1); }

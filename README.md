@@ -7,7 +7,7 @@ A fertig plain-CSS interface system for semantic HTML. Link one file and
 write ordinary markup; fertig styles typography, forms, tables, dialogs,
 popovers, navigation, feedback, and common layout patterns.
 
-**43.7 KB raw · 9.1 KB gzipped · no build step · no dependencies · no JavaScript.**
+**44.0 KB raw · 9.2 KB gzipped · no build step · no dependencies · no JavaScript.**
 
 ## Use
 
