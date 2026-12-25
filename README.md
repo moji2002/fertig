@@ -65,7 +65,7 @@ when a component needs additional behavior or anatomy:
 
 Load `fertig-classes.css` when class-based markup is more convenient. The layer
 includes `.fertig-btn`, `.fertig-icon-btn`, `.fertig-pill`, `.fertig-input`,
-`.fertig-field`, `.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`,
+`.fertig-card`, `.fertig-data-card`, `.fertig-banner`, `.fertig-empty`,
 `.fertig-tabs`, and `.fertig-table`. The layer also carries syntax highlighting
 for hljs and Prism token classes, since highlighting requires classes from a
 highlighter anyway.

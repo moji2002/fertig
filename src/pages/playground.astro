@@ -53,18 +53,18 @@ import { site } from "../lib/site";
     &lt;div class="fertig-card"&gt;
       &lt;h2&gt;Form elements&lt;/h2&gt;
       &lt;div data-grid&gt;
-        &lt;div class="fertig-field"&gt;
-          &lt;label class="fertig-field__label" for="pg-name"&gt;Your name&lt;/label&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;&lt;label for="pg-name"&gt;Your name&lt;/label&gt;&lt;/legend&gt;
           &lt;input id="pg-name" type="text" placeholder="Ada Lovelace" required&gt;
-        &lt;/div&gt;
-        &lt;div class="fertig-field"&gt;
-          &lt;label class="fertig-field__label" for="pg-colour"&gt;Favourite colour&lt;/label&gt;
+        &lt;/fieldset&gt;
+        &lt;fieldset&gt;
+          &lt;legend&gt;&lt;label for="pg-colour"&gt;Favourite colour&lt;/label&gt;&lt;/legend&gt;
           &lt;select id="pg-colour"&gt;
             &lt;option&gt;fertig&lt;/option&gt;
             &lt;option&gt;Moss&lt;/option&gt;
             &lt;option&gt;Clay&lt;/option&gt;
           &lt;/select&gt;
-        &lt;/div&gt;
+        &lt;/fieldset&gt;
       &lt;/div&gt;
     &lt;/div&gt;
 
@@ -102,8 +102,8 @@ import { site } from "../lib/site";
   gap: .6rem;
   align-items: center;
 &#125;
-.fertig-field &#123;
-  gap: var(--fertig-r-xs);
+legend &#123;
+  color: var(--fertig-accent-solid);
 &#125;</textarea>
         </div>
       </div>

@@ -98,7 +98,7 @@ test('the catalogue retains accessible form and list primitives', () => {
   assert.match(source, /data-name="checkbox radio switch toggle"/);
   assert.match(source, /<input type="checkbox" role="switch" checked> Email updates/);
   assert.match(source, /&lt;input type="checkbox" role="switch" checked&gt;/);
-  assert.match(source, /<div class="fertig-field">[\s\S]*?<label[^>]*for="c-workspace"[\s\S]*?<div data-input-group>/);
+  assert.match(source, /<fieldset>[\s\S]*?<label[^>]*for="c-workspace"[\s\S]*?<div data-input-group>/);
   assert.match(source, /<input\b[^>]*\bdata-otp\b[^>]*>/);
   assert.match(source, /autocomplete="one-time-code"/);
   assert.match(source, /inputmode="numeric"/);

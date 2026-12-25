@@ -174,12 +174,12 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
         </div>
       </div>
       <div class="block-preview">
-        <form class="fertig-field">
+        <form>
           <fieldset>
             <legend>Sign in</legend>
-            <label class="fertig-field__label" for="bem">Email</label>
+            <label for="bem">Email</label>
             <input id="bem" type="email" required autocomplete="email" placeholder="you@example.com">
-            <label class="fertig-field__label" for="bpw">Password</label>
+            <label for="bpw">Password</label>
             <input id="bpw" type="password" required autocomplete="current-password">
             <p><label><input type="checkbox"> Remember me</label></p>
             <p data-row><button type="submit" class="fertig-btn fertig-btn--primary fertig-btn--block">Sign in</button></p>
@@ -202,7 +202,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
           <legend>Notifications</legend>
           <p><label><input type="checkbox" role="switch" checked> Email digests</label></p>
           <p><label><input type="checkbox" role="switch"> Push notifications</label></p>
-          <label class="fertig-field__label" for="bfreq">Frequency</label>
+          <label for="bfreq">Frequency</label>
           <select id="bfreq"><option>Daily</option><option>Weekly</option></select>
         </fieldset>
       </div>
@@ -262,7 +262,7 @@ const description = "Ready-to-use semantic HTML and fertig blocks for heroes, pr
       </div>
       <div class="block-preview">
         <p data-row><button class="fertig-btn" aria-busy="true">Saving</button><button class="fertig-btn" disabled>Disabled</button></p>
-        <label class="fertig-field__label" for="bup">Uploading</label>
+        <label for="bup">Uploading</label>
         <progress id="bup" value="0.6"></progress>
       </div>
       <details class="block-code"><summary><svg class="icon" aria-hidden="true"><use href="icons.svg#file-code"></use></svg>Markup</summary><pre><code class="language-html"></code></pre></details>

@@ -29,7 +29,7 @@ const description = "Browse every element, component, and utility fertig styles,
         <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="overlay">Overlay</button>
         <button class="fertig-btn fertig-btn--sm fertig-component-filter" aria-pressed="false" data-filter="layout">Layout</button>
       </div>
-      <div class="fertig-field fertig-component-search-wrap">
+      <div class="fertig-component-search-wrap">
         <input type="search" class="fertig-component-search" placeholder="Search components…" aria-label="Search components" autocomplete="off">
       </div>
     </div>
@@ -267,17 +267,17 @@ const description = "Browse every element, component, and utility fertig styles,
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
-            <div class="fertig-field">
-              <label class="fertig-field__label" for="c-email">Email</label>
+            <fieldset>
+              <legend><label for="c-email">Email</label></legend>
               <input id="c-email" type="email" placeholder="you@example.com">
-            </div>
+            </fieldset>
           </form>
         </div>
         <p class="fertig-component-card__desc">Single-line text fields with labels, placeholders, hints, and validation. Errors fire on :user-invalid after input.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-field"&gt;
-  &lt;label class="fertig-field__label" for="e"&gt;Email&lt;/label&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;&lt;label for="e"&gt;Email&lt;/label&gt;&lt;/legend&gt;
   &lt;input id="e" type="email" required&gt;
-&lt;/div&gt;</code></div>
+&lt;/fieldset&gt;</code></div>
       </article>
 
       <!-- Field and input group -->
@@ -287,26 +287,26 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="fertig-pill">forms</span>
         </div>
         <div class="fertig-component-card__preview">
-          <div data-field>
-            <label for="c-workspace">Workspace URL</label>
+          <fieldset>
+            <legend><label for="c-workspace">Workspace URL</label></legend>
             <div data-input-group>
               <span>https://</span>
               <input id="c-workspace" aria-describedby="c-workspace-help" placeholder="acme">
               <span>.com</span>
             </div>
             <small id="c-workspace-help">Lowercase letters and numbers work best.</small>
-          </div>
+          </fieldset>
         </div>
-        <p class="fertig-component-card__desc">data-field keeps labels, help, and errors together. data-input-group gives fields, addons, and compact actions one focus surface.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div data-field&gt;
-  &lt;label for="workspace"&gt;Workspace URL&lt;/label&gt;
+        <p class="fertig-component-card__desc">fieldset and legend group the label, help, and errors semantically. data-input-group gives fields, addons, and compact actions one focus surface.</p>
+        <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;&lt;label for="workspace"&gt;Workspace URL&lt;/label&gt;&lt;/legend&gt;
   &lt;div data-input-group&gt;
     &lt;span&gt;https://&lt;/span&gt;
     &lt;input id="workspace" aria-describedby="workspace-help"&gt;
     &lt;span&gt;.com&lt;/span&gt;
   &lt;/div&gt;
   &lt;small id="workspace-help"&gt;Lowercase letters and numbers.&lt;/small&gt;
-&lt;/div&gt;</code></div>
+&lt;/fieldset&gt;</code></div>
       </article>
 
       <!-- One-time code -->
@@ -316,18 +316,18 @@ const description = "Browse every element, component, and utility fertig styles,
           <span class="fertig-pill">forms</span>
         </div>
         <div class="fertig-component-card__preview">
-          <div class="fertig-field">
-            <label class="fertig-field__label" for="c-code">Verification code</label>
+          <fieldset>
+            <legend><label for="c-code">Verification code</label></legend>
             <input id="c-code" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" aria-describedby="c-code-help">
-            <small class="fertig-field__msg fertig-field__help" id="c-code-help">Enter the six-digit code.</small>
-          </div>
+            <small id="c-code-help">Enter the six-digit code.</small>
+          </fieldset>
         </div>
         <p class="fertig-component-card__desc">A single native input styled like a code control, preserving paste, password-manager, autofill, and screen-reader behavior.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-field"&gt;
-  &lt;label class="fertig-field__label" for="code"&gt;Verification code&lt;/label&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;&lt;label for="code"&gt;Verification code&lt;/label&gt;&lt;/legend&gt;
   &lt;input id="code" data-otp inputmode="numeric"
     autocomplete="one-time-code" maxlength="6"&gt;
-&lt;/div&gt;</code></div>
+&lt;/fieldset&gt;</code></div>
       </article>
 
       <!-- Select -->
@@ -338,17 +338,17 @@ const description = "Browse every element, component, and utility fertig styles,
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
-            <div class="fertig-field">
-              <label class="fertig-field__label" for="c-plan">Plan</label>
+            <fieldset>
+              <legend><label for="c-plan">Plan</label></legend>
               <select id="c-plan"><option>Free</option><option>Pro</option></select>
-            </div>
+            </fieldset>
           </form>
         </div>
         <p class="fertig-component-card__desc">Native select dropdown with a CSS-drawn chevron. Supports appearance: base-select on Chromium for full styling.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-field"&gt;
-  &lt;label class="fertig-field__label" for="s"&gt;Plan&lt;/label&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;&lt;label for="s"&gt;Plan&lt;/label&gt;&lt;/legend&gt;
   &lt;select id="s"&gt;&lt;option&gt;Free&lt;/option&gt;&lt;/select&gt;
-&lt;/div&gt;</code></div>
+&lt;/fieldset&gt;</code></div>
       </article>
 
       <!-- Listbox -->
@@ -380,17 +380,17 @@ const description = "Browse every element, component, and utility fertig styles,
         </div>
         <div class="fertig-component-card__preview">
           <form style="margin:0">
-            <div class="fertig-field">
-              <label class="fertig-field__label" for="c-notes">Notes</label>
+            <fieldset>
+              <legend><label for="c-notes">Notes</label></legend>
               <textarea class="fertig-textarea" id="c-notes" placeholder="Grows as you type…" rows="2"></textarea>
-            </div>
+            </fieldset>
           </form>
         </div>
         <p class="fertig-component-card__desc">Multi-line text input with optional resizing and field-sizing: content for auto-grow.</p>
-        <div class="fertig-component-card__code"><code class="language-html">&lt;div class="fertig-field"&gt;
-  &lt;label class="fertig-field__label" for="t"&gt;Notes&lt;/label&gt;
+        <div class="fertig-component-card__code"><code class="language-html">&lt;fieldset&gt;
+  &lt;legend&gt;&lt;label for="t"&gt;Notes&lt;/label&gt;&lt;/legend&gt;
   &lt;textarea class="fertig-textarea" id="t" placeholder="Type here…"&gt;&lt;/textarea&gt;
-&lt;/div&gt;</code></div>
+&lt;/fieldset&gt;</code></div>
       </article>
 
       <!-- Checkbox, Radio & Switch -->

@@ -18,7 +18,7 @@ test('fertig semantic hooks and optional classes are present', () => {
   }
   for (const selector of [
     '.fertig-btn', '.fertig-btn--primary', '.fertig-icon-btn', '.fertig-pill',
-    '.fertig-input', '.fertig-field', '.fertig-card', '.fertig-data-card',
+    '.fertig-input', '.fertig-card', '.fertig-data-card',
     '.fertig-banner', '.fertig-empty', '.fertig-tabs', '.fertig-table',
   ]) {
     assert.ok(classes.includes(selector), `missing ${selector}`);

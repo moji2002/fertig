@@ -1,4 +1,4 @@
-/*! fertig v6.0.18 — fertig plain-CSS interface system. MIT */
+/*! fertig v6.0.21 — fertig plain-CSS interface system. MIT */
 
 /* A clean fertig contract for semantic HTML. No legacy token aliases,
    named-theme compatibility, runtime code, or consumer build step. */
@@ -228,7 +228,7 @@
   }
   caption { text-align: start; color: var(--fertig-muted); font-size: .85em; padding-bottom: .35rem; }
 
-  button, input, select, textarea { font: inherit; color: inherit; }
+  button, input, select, textarea, legend label { font: inherit; color: inherit; }
   label { display: block; font-size: .85em; color: var(--fertig-muted); }
   label:has(input) { font-size: 1rem; color: var(--fertig-ink); }
   :is(input, select, textarea) + label { margin-top: .8rem; }
