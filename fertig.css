@@ -513,6 +513,18 @@
   [data-divider]:empty::after { display: none; }
   hr[data-divider] { border: 0; }
 
+  [data-breadcrumbs] ol { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; list-style: none; padding: 0; margin: 0; font-size: .9em; }
+  [data-breadcrumbs] li { display: inline-flex; align-items: center; gap: .4rem; color: var(--sage-muted); }
+  [data-breadcrumbs] li + li::before { content: "/"; color: var(--sage-muted-2); }
+  [data-breadcrumbs] a { color: var(--sage-ink-2); text-decoration: none; }
+  [data-breadcrumbs] a:hover { color: var(--sage-accent-solid); text-decoration: underline; }
+  [data-breadcrumbs] [aria-current] { color: var(--sage-ink); font-weight: 500; }
+  [data-pagination] ul { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; padding: 0; margin: 0; }
+  [data-pagination] :is(a, button) { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: .35rem .6rem; border: 1px solid var(--sage-hairline); border-radius: var(--sage-r-sm); background: var(--sage-surface); color: var(--sage-ink-2); font: 500 13px/1 var(--sage-font-sans); text-decoration: none; cursor: pointer; }
+  [data-pagination] :is(a, button):hover:not(:disabled) { background: var(--sage-pill-bg); color: var(--sage-ink); }
+  [data-pagination] [aria-current] { background: var(--sage-accent); border-color: transparent; color: var(--sage-accent-ink); font-weight: 600; }
+  [data-pagination] :disabled { opacity: .5; cursor: not-allowed; }
+
   [hidden]:not([hidden=until-found]) { display: none; }
   @media (prefers-reduced-motion: no-preference) and (update: fast) { html { scroll-behavior: smooth; } }
   :target { scroll-margin-block-start: 4rem; }
